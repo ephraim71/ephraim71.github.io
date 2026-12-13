@@ -180,28 +180,92 @@ function render() {
   }
   drawLabels();
 }
-function drawLabels() {
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  // one label per polity (or per larger state it belongs to), at its biggest piece
+// Labels. Where a state's own label point is off screen (zoomed into part of it),
+// the name moves to the part that is on screen. Visible size is measured by sampling
+// the screen on a grid and finding which state is on top at each sample.
+const CELL = 26;
+let lay = null, layKey = '', layAt = 0, layT = null, layTimer = 0;
+function layout() {
   const ent = new Map();
   for (const r of active) {
     const e = entityOf(r), a = R[r][3];
     const cur = ent.get(e);
-    if (!cur) ent.set(e, { e, area: a, row: r, ra: a });
+    if (!cur) ent.set(e, { e, area: a, row: r, ra: a, hits: 0, sx: 0, sy: 0, pts: [] });
     else { cur.area += a; if (a > cur.ra) { cur.ra = a; cur.row = r; } }
   }
-  const list = [...ent.values()].sort((a, b) => b.area - a.area);
+  // rows on screen, with their bounds in screen pixels
+  const vis = [];
+  for (const r of active) {
+    const p = pathOf(r); if (!p) continue;
+    const b = p.b;
+    const x0 = b[0][0] * T.k + T.x, y0 = b[0][1] * T.k + T.y, x1 = b[1][0] * T.k + T.x, y1 = b[1][1] * T.k + T.y;
+    if (x1 < 0 || x0 > Wc || y1 < 0 || y0 > Hc) continue;
+    vis.push([r, x0, y0, x1, y1, p.p]);
+  }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let sy = CELL / 2; sy < Hc; sy += CELL) {
+    for (let sx = CELL / 2; sx < Wc; sx += CELL) {
+      const bx = (sx - T.x) / T.k, by = (sy - T.y) / T.k;
+      // smallest states are drawn last (on top), so search from the end
+      for (let i = vis.length - 1; i >= 0; i--) {
+        const v = vis[i];
+        if (sx < v[1] || sx > v[3] || sy < v[2] || sy > v[4]) continue;
+        if (ctx.isPointInPath(v[5], bx, by)) {
+          const it = ent.get(entityOf(v[0]));
+          it.hits++; it.sx += bx; it.sy += by; it.pts.push(bx, by);
+          break;
+        }
+      }
+    }
+  }
+  ctx.restore();
+  const out = [];
+  for (const it of ent.values()) {
+    const q = proj([R[it.row][5], R[it.row][6]]);
+    let x = q ? q[0] : NaN, y = q ? q[1] : NaN;
+    // size in base units: what is on screen if we sampled it, else the biggest piece
+    let size = Math.sqrt(it.ra) / KM_PER_UNIT;
+    if (it.hits) {
+      const seen = Math.sqrt(it.hits) * CELL / T.k;
+      const sxp = x * T.k + T.x, syp = y * T.k + T.y;
+      const onScreen = q && sxp > 20 && sxp < Wc - 20 && syp > 20 && syp < Hc - 20;
+      if (!onScreen) {
+        // move the name to the sampled spot nearest the middle of what is visible
+        const mx = it.sx / it.hits, my = it.sy / it.hits;
+        let best = Infinity;
+        for (let i = 0; i < it.pts.length; i += 2) {
+          const d = (it.pts[i] - mx) ** 2 + (it.pts[i + 1] - my) ** 2;
+          if (d < best) { best = d; x = it.pts[i]; y = it.pts[i + 1]; }
+        }
+        size = seen;
+      } else size = Math.max(Math.min(size, seen * 1.6), seen);
+    } else if (!q) continue;
+    out.push({ e: it.e, area: it.area, x, y, size });
+  }
+  out.sort((a, b) => b.area - a.area);
+  return out;
+}
+function drawLabels() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const key = year + '|' + follow + '|' + active.length + '|' + Wc + 'x' + Hc;
+  const now = performance.now();
+  const moved = !layT || layT.k !== T.k || layT.x !== T.x || layT.y !== T.y;
+  if (!lay || key !== layKey || (moved && now - layAt > 160)) {
+    lay = layout(); layKey = key; layAt = now; layT = T;
+  } else if (moved) {
+    // while panning fast, redo the layout once things settle
+    clearTimeout(layTimer); layTimer = setTimeout(() => { layT = null; draw(); }, 170);
+  }
   const placed = [];
   let n = 0;
-  for (const it of list) {
-    if (n > 60) break;
-    const size = Math.sqrt(it.ra) / KM_PER_UNIT * T.k;        // rough on-screen width of the piece
+  for (const it of lay) {
+    if (n > 80) break;
+    const size = it.size * T.k;
     const followed = it.e === follow;
     if (size < 34 && !followed) continue;
     const fs = Math.max(10, Math.min(17, size / 9 + 7)) + (followed ? 2 : 0);
-    const q = proj([R[it.row][5], R[it.row][6]]); if (!q) continue;
-    const x = q[0] * T.k + T.x, y = q[1] * T.k + T.y;
+    const x = it.x * T.k + T.x, y = it.y * T.k + T.y;
     if (x < -50 || x > Wc + 50 || y < -20 || y > Hc + 20) continue;
     const name = P[it.e].n;
     ctx.font = `${it.area > 2e6 ? 700 : 600} ${fs}px system-ui,-apple-system,sans-serif`;

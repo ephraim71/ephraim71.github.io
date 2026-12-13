@@ -1,6 +1,6 @@
 // Offline cache for the empires map. Bump VERSION when any file changes.
 // The app shell is cached on install; era files are cached the first time they are used.
-const VERSION = 'empires-v3';
+const VERSION = 'empires-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'd3.min.js', 'manifest.webmanifest',
   'data/meta.json', 'data/land.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
