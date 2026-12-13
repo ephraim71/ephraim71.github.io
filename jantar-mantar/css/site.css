@@ -43,7 +43,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 /* readings */
 .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; align-items: end; }
 .big .k { display: block; color: var(--mute); font-size: 14px; }
-.big b { display: block; font: 700 clamp(24px, 7vw, 50px)/1.1 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.big b { display: block; font: 700 clamp(22px, 6vw, 50px)/1.1 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
 .big.hi b { color: var(--blue); }
 .diff { grid-column: 1 / -1; margin: 2px 0 0; font-size: 17px; }
 .facts {
