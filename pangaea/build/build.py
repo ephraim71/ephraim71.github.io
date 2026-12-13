@@ -7,6 +7,9 @@ Inputs (download them first, see build/README.md):
   --countries  countries.json from the world-countries 5.1.0 npm package
   --features   features.json in this folder (mountain belts and fossils)
   --out        where to write pangaea.json (default: ../pangaea.json)
+  --rotations-only
+               keep the shapes in the existing --out file and only recompute the
+               time steps and plate rotations (use after changing TMAX)
 """
 import argparse, json, math, os
 import pygplates
@@ -16,16 +19,50 @@ from shapely.validation import make_valid
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--model', required=True)
-ap.add_argument('--atlas', required=True)
-ap.add_argument('--countries', required=True)
+ap.add_argument('--atlas')
+ap.add_argument('--countries')
 ap.add_argument('--features', default=os.path.join(HERE, 'features.json'))
 ap.add_argument('--out', default=os.path.join(HERE, '..', 'pangaea.json'))
+ap.add_argument('--rotations-only', action='store_true')
 args = ap.parse_args()
+if not args.rotations_only and not (args.atlas and args.countries):
+    ap.error('--atlas and --countries are needed unless --rotations-only is given')
 
 rot = pygplates.RotationModel(os.path.join(args.model, 'CombinedRotations.rot'))
 static = pygplates.FeatureCollection(os.path.join(args.model, 'static_polygons.shp'))
-TMAX, STEP = 300, 5
+# The Zahirovic et al. (2022) model runs from 410 million years ago to today.
+TMAX, STEP = 410, 5
 TIMES = list(range(0, TMAX + 1, STEP))
+
+# ---------- rotations as quaternions ----------
+def quat(r):
+    lat, lon, ang = r.get_lat_lon_euler_pole_and_angle_degrees()
+    a = math.radians(ang) / 2
+    la, lo = math.radians(lat), math.radians(lon)
+    w, s = math.cos(a), math.sin(a)
+    x, y, z = s * math.cos(la) * math.cos(lo), s * math.cos(la) * math.sin(lo), s * math.sin(la)
+    return [round(w, 4), round(x, 4), round(y, 4), round(z, 4)]
+
+def rotations(plate_ids):
+    out = {}
+    for p in sorted(plate_ids):
+        arr = []
+        for t in TIMES:
+            r = rot.get_rotation(float(t), int(p), use_identity_for_missing_plate_ids=False)
+            # a plate with no rotation this far back keeps its oldest known position
+            # (its land is hidden by then anyway, because the land is younger than that)
+            arr.append(quat(r) if r is not None else (arr[-1] if arr else [1.0, 0.0, 0.0, 0.0]))
+        out[str(p)] = arr
+    return out
+
+if args.rotations_only:
+    out = json.load(open(args.out, encoding='utf-8'))
+    out['times'] = TIMES
+    out['rot'] = rotations(int(p) for p in out['rot'])
+    with open(args.out, 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, separators=(',', ':'), ensure_ascii=False)
+    print('wrote', args.out, os.path.getsize(args.out), 'bytes')
+    raise SystemExit
 
 partitioner = pygplates.PlatePartitioner(static, rot)
 
@@ -147,21 +184,7 @@ for f in extra['fossils']:
         sites.append([lon, lat, p, label])
     fossils.append({**f, 'sites': sites})
 
-# ---------- rotations as quaternions ----------
-rots = {}
-for p in sorted(pids):
-    arr = []
-    for t in TIMES:
-        r = rot.get_rotation(t, p)
-        lat, lon, ang = r.get_lat_lon_euler_pole_and_angle_degrees()
-        a = math.radians(ang) / 2
-        la, lo = math.radians(lat), math.radians(lon)
-        w, s = math.cos(a), math.sin(a)
-        x, y, z = s * math.cos(la) * math.cos(lo), s * math.cos(la) * math.sin(lo), s * math.sin(la)
-        arr.append([round(w, 5), round(x, 5), round(y, 5), round(z, 5)])
-    rots[str(p)] = arr
-
-out = {'times': TIMES, 'rot': rots, 'countries': countries, 'crust': crust,
+out = {'times': TIMES, 'rot': rotations(pids), 'countries': countries, 'crust': crust,
        'mountains': mountains, 'fossils': fossils, 'labels': extra.get('labels', []),
        'mgroups': extra.get('mgroups', {})}
 with open(args.out, 'w', encoding='utf-8') as fh:

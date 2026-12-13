@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pangaea explorer</title>
-<meta name="description" content="An interactive map of the supercontinent Pangaea with today's countries placed where they sat about 250 million years ago. Pan and zoom like a web map, switch to a globe, and drag a time slider to watch the continents drift apart. Major cities are marked approximately. Shows mountain belts and fossils (Mesosaurus, Glossopteris, Lystrosaurus, Cynognathus) shared across continents, as evidence for continental drift.">
+<meta name="description" content="An interactive map of the supercontinent Pangaea with today's countries placed where they sat about 250 million years ago. Pan and zoom like a web map, switch to a globe, and drag a time slider from 410 million years ago, before Pangaea formed, to today to watch the continents come together and drift apart. Major cities are marked approximately. Shows mountain belts and fossils (Mesosaurus, Glossopteris, Lystrosaurus, Cynognathus) shared across continents, as evidence for continental drift.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2233">
 <link rel="manifest" href="manifest.webmanifest">
@@ -140,7 +140,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0;direct
  <div class="time">
   <button id="play" aria-label="Play drift animation"><svg id="pi" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
   <div class="tl"><strong id="tv">250 Ma</strong><em id="tp">Permian–Triassic</em><span id="ts">Pangaea is one supercontinent</span></div>
-  <input type="range" id="slider" min="0" max="300" step="1" value="250" aria-label="Millions of years ago">
+  <input type="range" id="slider" min="0" max="410" step="1" value="250" aria-label="Millions of years ago">
   <div class="presets" id="presets"></div>
  </div>
 </footer>
@@ -155,7 +155,8 @@ const canvas = $('#map'), ctx = canvas.getContext('2d');
 const CONT = {na:['North America','#55b487'],sa:['South America','#a782db'],eu:['Europe','#5d8fe0'],af:['Africa','#e3b04f'],as:['Asia','#e06e5c'],oc:['Oceania','#e489bd'],an:['Antarctica','#c9d7df'],xx:['Other','#9aa']};
 const GOND_AS = new Set(['India','Sri Lanka','Bangladesh','Nepal','Bhutan','Pakistan','Saudi Arabia','Yemen','Oman','United Arab Emirates','Qatar','Kuwait','Bahrain','Jordan','Israel','Palestine','Lebanon','Syria','Iraq']);
 const CIMM = new Set(['Iran','Afghanistan','Turkey','Myanmar','Thailand','Malaysia','Laos','Tajikistan']);
-const PRESETS = [[300,'300 Ma'],[250,'Pangaea · 250'],[200,'Breakup · 200'],[150,'150 Ma'],[100,'100 Ma'],[66,'Dinosaurs end · 66'],[0,'Today']];
+let TMAX = 410;
+const PRESETS = [[400,'Before Pangaea · 400'],[330,'Collision · 330'],[250,'Pangaea · 250'],[200,'Breakup · 200'],[150,'150 Ma'],[100,'100 Ma'],[66,'Dinosaurs end · 66'],[0,'Today']];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R = Math.PI/180, EARTH = 6371;
 const CITIES = [
@@ -600,10 +601,12 @@ $('#lay').onclick = e => { e.stopPropagation(); const o = $('#layers').hidden; c
 document.querySelectorAll('#layers input').forEach(i => i.onchange = () => { S.layers[i.dataset.l] = i.checked ? 1 : 0; try{ localStorage.setItem('pg-layers', JSON.stringify(S.layers)); }catch(e){} draw(); });
 
 function period(t){
-  if(t > 298.9) return 'Carboniferous'; if(t > 251.9) return 'Permian'; if(t > 201.4) return 'Triassic'; if(t > 145) return 'Jurassic';
+  if(t > 419.2) return 'Silurian'; if(t > 358.9) return 'Devonian'; if(t > 298.9) return 'Carboniferous'; if(t > 251.9) return 'Permian'; if(t > 201.4) return 'Triassic'; if(t > 145) return 'Jurassic';
   if(t > 66) return 'Cretaceous'; if(t > 23) return 'Paleogene'; if(t > 2.6) return 'Neogene'; return 'Quaternary';
 }
 function story(t){
+  if(t >= 345) return 'Gondwana and Laurussia are separate continents';
+  if(t >= 320) return 'Gondwana collides with Laurussia';
   if(t >= 280) return 'Pangaea is assembling';
   if(t >= 200) return 'Pangaea is one supercontinent';
   if(t >= 175) return 'Pangaea starts to rift; the central Atlantic opens';
@@ -633,14 +636,14 @@ $('#slider').oninput = e => { if(anim){ anim.stop(); anim = null; setPlay(false)
 function setPlay(on){ $('#pi').innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>'; $('#play').setAttribute('aria-label', on ? 'Pause' : 'Play drift animation'); }
 $('#play').onclick = () => {
   if(anim){ anim.stop(); anim = null; setPlay(false); return; }
-  const from = S.t <= 1 ? 300 : S.t; if(S.t <= 1) setTime(300);
+  const from = S.t <= 1 ? TMAX : S.t; if(S.t <= 1) setTime(TMAX);
   setPlay(true);
-  const d = from/300*14000;
+  const d = from/TMAX*19000;
   anim = d3.timer(el => { const f = Math.min(1, el/d); setTime(from*(1 - f)); if(f >= 1){ anim.stop(); anim = null; setPlay(false); } });
 };
 addEventListener('keydown', e => {
   if(e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
-  if(e.key === 'ArrowLeft' && e.target.type !== 'range') setTime(Math.min(300, S.t + 5));
+  if(e.key === 'ArrowLeft' && e.target.type !== 'range') setTime(Math.min(TMAX, S.t + 5));
   if(e.key === 'ArrowRight' && e.target.type !== 'range') setTime(Math.max(0, S.t - 5));
   if(e.key === 'Escape'){ closePanels(); $('#cx').click(); }
 });
@@ -683,7 +686,7 @@ $('#q').onkeydown = e => {
 /* ---------- start ---------- */
 new ResizeObserver(resize).observe(document.body);
 load().then(d => {
-  D = d; prep();
+  D = d; TMAX = D.times[D.times.length - 1]; $('#slider').max = TMAX; prep();
   try{ const l = JSON.parse(localStorage.getItem('pg-layers')); if(l) Object.assign(S.layers, l); }catch(e){}
   document.querySelectorAll('#layers input').forEach(i => i.checked = !!S.layers[i.dataset.l]);
   updChips(); resize(); setTime(250);

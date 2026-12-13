@@ -5,7 +5,7 @@ An interactive map of the supercontinent Pangaea, with today's countries placed 
 **Open it: https://ephraim71.github.io/pangaea/**
 
 - Pan and zoom like a web map, or switch to a globe
-- Drag the time slider from today back to 300 million years ago and watch the continents drift
+- Drag the time slider from today back to 410 million years ago, before Pangaea formed, and watch the continents come together and drift apart
 - Search any country, major city, fossil or mountain belt
 - See the evidence for continental drift: mountain belts and fossils (Mesosaurus, Glossopteris, Lystrosaurus, Cynognathus) that line up across oceans once the continents are put back together
 - Works offline and can be installed to your phone's home screen

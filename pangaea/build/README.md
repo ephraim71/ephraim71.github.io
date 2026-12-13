@@ -34,6 +34,14 @@ python3 build/build.py \
 
 This writes `pangaea.json` in the repository root. It takes a few seconds.
 
+To change only the time range (`TMAX` in `build.py`) without rebuilding the shapes, run
+
+```sh
+python3 build/build.py --model inputs/pbt/pybacktrack/bundle_data/reconstruction/Z22 --rotations-only
+```
+
+The Zahirovic et al. (2022) model runs from 410 million years ago to today, so 410 is as far back as this data goes.
+
 With pygplates 1.1.0 the result matches the published `pangaea.json` except for how Antarctica is cut into plate pieces
 (pygplates 1.1 changed how polygons are split across plates).
 
@@ -41,7 +49,7 @@ After rebuilding, bump `VERSION` in `sw.js` so people who installed the app get 
 
 ## What the file holds
 
-- `times`: the time steps in millions of years (0 to 300, every 5)
+- `times`: the time steps in millions of years (0 to 410, every 5)
 - `rot`: for each plate id, one rotation (a unit quaternion `[w, x, y, z]`) per time step
 - `countries`: today's countries, each cut into pieces by plate (`p` plate id, `a` age of the plate polygon, `r` outline as `[lon, lat]`)
 - `crust`: continental crust outlines from the static plate polygons
