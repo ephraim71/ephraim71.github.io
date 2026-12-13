@@ -32,7 +32,7 @@ Opening the pages straight from disk won't work, because browsers block JavaScri
 ## Making a change
 
 1. Open an issue first for anything bigger than a small fix, so we can agree on the approach.
-2. Fork the repo and make a branch.
+2. Fork the repo (ephraim71/ephraim71.github.io) and make a branch. This app lives in the `jantar-mantar/` folder.
 3. Keep pull requests focused on one thing, and describe what a user will see differently.
 4. Check it in a desktop browser and a phone-sized window.
 5. If you change a measurement or the sun model, say where the new value comes from, and check the result against an independent source such as Astropy or a published solar table.
