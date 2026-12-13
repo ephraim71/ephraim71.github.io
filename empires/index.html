@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rise and fall of empires</title>
+<meta name="description" content="Drag a slider from 3400 BCE to 2024 and watch empires and states rise and fall on one world map. Tap any land to see who held it then and who ruled it through history. Borders from the open Cliopatria dataset of the Seshat Global History Databank.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2a33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Empires">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" aria-label="World map of states and empires for the chosen year"></canvas>
+
+<header class="top">
+ <div class="title"><span class="t1">Rise and fall</span><span id="yearBig" class="t2">117 CE</span></div>
+ <div class="search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <input id="q" type="search" placeholder="Find an empire or state" autocomplete="off" aria-label="Find an empire or state">
+  <ul id="res" role="listbox"></ul>
+ </div>
+</header>
+
+<div class="ctrl">
+ <div class="grp">
+  <button id="zin" aria-label="Zoom in">+</button>
+  <button id="zout" aria-label="Zoom out">−</button>
+ </div>
+ <div class="grp">
+  <button id="home" aria-label="Reset view" title="Reset view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="infoBtn" aria-label="About this map" title="About"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+ </div>
+</div>
+
+<div id="loading" class="loading" hidden>Loading borders…</div>
+
+<section id="sheet" class="sheet" hidden aria-live="polite">
+ <button id="sheetClose" class="x" aria-label="Close">×</button>
+ <div id="sheetBody"></div>
+</section>
+
+<footer class="bar">
+ <div class="row1">
+  <button id="play" class="play" aria-label="Play" title="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+  <button id="prev" class="step" aria-label="One year back">‹</button>
+  <output id="yearOut" class="year">117 CE</output>
+  <button id="next" class="step" aria-label="One year forward">›</button>
+ </div>
+ <div class="sl">
+  <input id="slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Year">
+  <div id="ticks" class="ticks" aria-hidden="true"></div>
+ </div>
+</footer>
+
+<dialog id="about">
+ <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+ <h2>About this map</h2>
+ <p>Every border, name, date and area here comes from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a>, an open dataset of more than 1,600 states and empires from 3400 BCE to 2024 made by the <a href="https://seshatdatabank.info/" target="_blank" rel="noopener">Seshat Global History Databank</a>. Nothing has been added or redrawn by hand.</p>
+ <h3>Keep in mind</h3>
+ <ul>
+  <li>Borders are approximate. They are one reading of where each state's control lay, and historians often disagree.</li>
+  <li>Early periods have few snapshots, so borders jump in big steps and stay fixed in between.</li>
+  <li>The dataset leaves out states smaller than about 5,000 km² or that lasted less than about 50 years.</li>
+  <li>Steppe and nomadic empires, like the Xiongnu or the Mongols, are among the most disputed.</li>
+  <li>Empty land does not mean empty of people. It means no state in the dataset held it.</li>
+ </ul>
+ <h3>Changes made for this map</h3>
+ <p>Borders are simplified to about 5 km and rounded so a phone can draw them quickly. Parts of a larger state, like the provinces of the British Empire, share its colour. Areas in the charts are Cliopatria's own figures.</p>
+ <h3>Credit and licence</h3>
+ <p>Data: Cliopatria, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Described in Bennett et al., <a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">Scientific Data, 2025</a>. Coastlines: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Map code: <a href="https://github.com/ephraim71/ephraim71.github.io/tree/main/empires" target="_blank" rel="noopener">open source on GitHub</a>, MIT licence.</p>
+ <p class="mute">Found a wrong border? Cliopatria takes corrections, and they reach this map on the next rebuild.</p>
+</dialog>
+
+<script src="d3.min.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>

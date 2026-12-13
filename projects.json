@@ -12,5 +12,12 @@
     "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/jantar-mantar",
     "image": "/jantar-mantar/images/samrat.jpg",
     "description": "The giant stone instruments of Jaipur's 1734 observatory in 3D. Move the date and time and read the sun from their shadows: the Samrat Yantra, the twelve Rashivalayas and the Jai Prakash."
+  },
+  {
+    "name": "Rise and fall of empires",
+    "path": "/empires/",
+    "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/empires",
+    "image": "/empires/images/card.jpg",
+    "description": "One world map with a slider from 3400 BCE to 2024. Watch empires grow and fall, follow one through its whole history, or tap a place to see everyone who ruled it. Borders from the open Cliopatria dataset."
   }
 ]
