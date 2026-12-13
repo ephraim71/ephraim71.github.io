@@ -530,7 +530,8 @@ const fmtLat = v => `${Math.abs(v).toFixed(0)}°${v >= 0 ? 'N' : 'S'}`;
 const ma = t => t <= -0.5 ? `${Math.round(-t)} million years from now` : t < 0.5 ? 'today' : `${Math.round(t)} million years ago`;
 const moved = (what, t) => FUT && t < -FUT.max ? `how far ${what} would move by then in this illustration` : t < 0 ? `how far ${what} would move in the next ${Math.round(-t)} million years` : `how far ${what} has moved since ${ma(t)}`;
 const ILLUS = '<p class="proj"><strong>Beyond +50 this is an illustration, not data.</strong> Only Somalia, Madagascar and the rest of the Somali plate move, along a path set by hand to show the Somalaya thought experiment (van Hinsbergen &amp; Schouten 2021): Somalia ends up against India\'s west coast with Madagascar just behind. In the study Madagascar is caught in the collision too. Every other plate is held where the projection leaves it at +50.</p>';
-const PROJ = '<p class="proj">This is a projection, not a prediction: each plate keeps the speed and direction measured today (NNR-MORVEL56, Argus et al. 2011). Real plates change course over tens of millions of years.</p><p class="proj">Further ahead, one published thought experiment has Somalia and Madagascar break away along the East African Rift, cross the Indian Ocean and hit India\'s west coast about 200 million years from now, raising a new range, the Somalaya (van Hinsbergen &amp; Schouten 2021, American Journal of Science). Drag past +50 to see it drawn.</p>';
+const PROJ = '<p class="proj">This is a projection, not a prediction: each plate keeps the speed and direction measured today (NNR-MORVEL56, Argus et al. 2011). Real plates change course over tens of millions of years.</p>';
+const SOMALAYA = '<p class="proj">Further ahead, one published thought experiment has Somalia and Madagascar break away along the East African Rift, cross the Indian Ocean and hit India\'s west coast about 200 million years from now, raising a new range, the Somalaya (van Hinsbergen &amp; Schouten 2021, American Journal of Science). Drag past +50 to see it drawn.</p>';
 function showCard(h, quiet){
   const cb = $('#cb'); let html = '';
   if(h.type === 'country'){
@@ -572,7 +573,7 @@ function showCard(h, quiet){
     if(S.t < 180) html += `<p style="font-size:14px;color:var(--mute)">Slide back to Pangaea (250 Ma) to see the pieces line up.</p>`;
   }
   if(FUT && S.t < -FUT.max) html += ILLUS;
-  if(S.t <= -0.5) html += PROJ;
+  if(S.t <= -0.5) html += PROJ + (FUT && S.t < -FUT.max ? '' : SOMALAYA);
   cb.innerHTML = html; $('#card').hidden = false;
   cb.querySelectorAll('[data-f]').forEach(b => b.onclick = () => select({type:'fossilAll', f:fossils.find(f => f.id === b.dataset.f)}, true));
   cb.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.focusFossil = null; select({type:'mgroup', g:b.dataset.g}, true); });
