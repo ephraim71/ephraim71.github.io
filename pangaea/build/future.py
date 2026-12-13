@@ -36,7 +36,38 @@ FOLD = {
     'TO': 'AU', 'WL': 'AU', 'GP': 'NZ', 'JZ': 'AN', 'SL': 'AN', 'SW': 'SC', 'MA': 'PS',
     'OK': 'NA', 'ON': 'YA', 'PM': 'CA',
 }
+# Beyond MAX_MYR the app shows an illustration, not data: the "Somalaya" thought experiment of
+# van Hinsbergen & Schouten (2021, American Journal of Science 321(6), 955-1031), in which Somalia and
+# Madagascar cross the Indian Ocean and collide with India's west coast about 200 Myr from now.
+# The paper has no data files, so the path is set by hand: from where the projection leaves it at MAX_MYR, the
+# Somali plate is carried along the great circle that takes Mogadishu toward Kochi (both at their MAX_MYR
+# positions), by ILLUS_DEG degrees, the point where Somalia's coast is up against India's west coast.
+# Every other plate is held where the projection leaves it at MAX_MYR.
+ILLUS_TO = 200
+ILLUS_FROM, ILLUS_TOWARD, ILLUS_DEG = (45.34, 2.05), (76.27, 9.93), 30  # Mogadishu (Somali plate), Kochi (India)
 MIN_PART = 0.002  # square degrees; smaller split-off slivers are dropped
+
+def vec(lon, lat):
+    import math
+    a, b = math.radians(lon), math.radians(lat)
+    return [math.cos(b)*math.cos(a), math.cos(b)*math.sin(a), math.sin(b)]
+
+def qpole(code, t):
+    import math
+    la, lo, w = NNR[code]; h = math.radians(w*t)/2; v = vec(lo, la)
+    return [math.cos(h)] + [math.sin(h)*x for x in v]
+
+def qrot(q, v):
+    import numpy as np
+    w, u = q[0], np.array(q[1:]); v = np.array(v); t = 2*np.cross(u, v)
+    return v + w*t + np.cross(u, t)
+
+def illustration():
+    """Rotation (unit quaternion) taking the Somali plate from its MAX_MYR position to the collision."""
+    import numpy as np
+    p = np.array(qrot(qpole('SO', MAX_MYR), vec(*ILLUS_FROM))); t = np.array(qrot(qpole('IN', MAX_MYR), vec(*ILLUS_TOWARD)))
+    ax = np.cross(p, t); ax /= np.linalg.norm(ax); h = np.radians(ILLUS_DEG)/2
+    return [round(float(x), 6) for x in [np.cos(h), *(np.sin(h)*ax)]]
 
 def load_plates(path):
     G = json.load(open(path))
@@ -94,6 +125,10 @@ def main():
     a = ap.parse_args()
     codes, geoms, tree = load_plates(a.plates)
     D = json.load(open(a.json))
+    if 'future' in D:  # already split: only refresh the plate rates and the illustration
+        D['future'] = {'max': MAX_MYR, 'plates': {c: list(NNR[c]) for c in codes},
+                       'illus': {'to': ILLUS_TO, 'plate': 'SO', 'q': illustration()}}
+        json.dump(D, open(a.json, 'w'), separators=(',', ':')); print('refreshed future'); return
     for c in D['countries']:
         c['k'] = [q for k in c['k'] for q in split({x: k[x] for x in ('p', 'a', 'r')}, codes, geoms, tree)]
     D['crust'] = [q for k in D['crust'] for q in split({x: k[x] for x in ('p', 'a', 'r')}, codes, geoms, tree)]
@@ -101,7 +136,8 @@ def main():
         m['pts'] = [p[:3] + [plate_at(p[0], p[1], codes, geoms, tree)] for p in m['pts']]
     for f in D['fossils']:
         f['sites'] = [s[:4] + [plate_at(s[0], s[1], codes, geoms, tree)] for s in f['sites']]
-    D['future'] = {'max': MAX_MYR, 'plates': {c: list(NNR[c]) for c in codes}}
+    D['future'] = {'max': MAX_MYR, 'plates': {c: list(NNR[c]) for c in codes},
+                   'illus': {'to': ILLUS_TO, 'plate': 'SO', 'q': illustration()}}
     json.dump(D, open(a.json, 'w'), separators=(',', ':'))
     print('countries pieces', sum(len(c['k']) for c in D['countries']), 'crust', len(D['crust']), 'plates', codes)
 

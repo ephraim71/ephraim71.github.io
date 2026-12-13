@@ -20,4 +20,4 @@ It is made available under the [Open Database License 1.0](https://opendatacommo
 with attribution to Zahirovic et al. (2022), Natural Earth, world-countries, Bird (2003) with Hugo Ahlenius and Nordpil, and Argus et al. (2011) as listed above.
 If you publish something made from it, credit those sources and share your adapted database under the ODbL.
 
-Plate reconstructions are models, not exact history. The future section is a straight-line projection of today's plate motions, not a prediction. Positions of cities, mountain belts and fossil sites are approximate.
+Plate reconstructions are models, not exact history. The future section is a straight-line projection of today's plate motions, not a prediction. Beyond +50 the app shows a hand-set illustration of the Somalaya thought experiment (van Hinsbergen & Schouten 2021, [doi:10.2475/06.2021.09](https://doi.org/10.2475/06.2021.09)), not data from that study. Positions of cities, mountain belts and fossil sites are approximate.

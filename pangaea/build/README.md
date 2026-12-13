@@ -55,7 +55,8 @@ python3 build/future.py --plates inputs/PB2002_plates.json --json pangaea.json
 This cuts every piece again along today's plate boundaries (PB2002, Bird 2003), tags each piece and point with the plate it sits on today,
 and stores each plate's present-day rotation pole and rate from NNR-MORVEL56 (Argus et al. 2011, Table 1).
 Bird's small plates are carried on the large plate around them (`FOLD` in `future.py`), because their fast spin cannot be projected far ahead.
-Run it after every full build or `--rotations-only` run.
+It also stores the hand-set Somalaya illustration used beyond +50 (`ILLUS_*` in `future.py`).
+Run it after every full build or `--rotations-only` run. On a file that already has `future`, it only refreshes the plate rates and the illustration, because cutting the pieces twice would split them again.
 
 After rebuilding, bump `VERSION` in `sw.js` so people who installed the app get the new data.
 
@@ -67,4 +68,4 @@ After rebuilding, bump `VERSION` in `sw.js` so people who installed the app get 
 - `crust`: continental crust outlines from the static plate polygons
 - `mountains`, `mgroups`, `fossils`: from `features.json`, with a plate id added to every point
 - `f` on every piece, and a last element on every mountain and fossil point: the code of the plate it sits on today (`future.py`)
-- `future`: `max` (how many million years ahead the app goes) and `plates`, each `[pole latitude, pole longitude, degrees per million years]`
+- `future`: `max` (how many million years ahead the app goes) and `plates`, each `[pole latitude, pole longitude, degrees per million years]`, and `illus`: `to` (how far the illustration goes), `plate` (the one plate that moves) and `q` (its rotation from its `max` position to its `to` position; the app eases into it, and holds every other plate at `max`)

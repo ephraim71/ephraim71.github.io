@@ -89,7 +89,7 @@ button{cursor:pointer}
  <label><input type="checkbox" data-l="mountains" checked> Shared mountain belts</label>
  <label><input type="checkbox" data-l="fossils" checked> Shared fossils</label>
  <label><input type="checkbox" data-l="grid" checked> Latitude grid (of that time)</label>
- <p class="src">Past: Zahirovic et al. 2022 plate model. Future: a projection that keeps today's plate motions (NNR-MORVEL56, Argus et al. 2011) on today's plates (PB2002, Bird 2003). Further out: the Somalaya thought experiment (van Hinsbergen &amp; Schouten 2021). <a href="https://github.com/ephraim71/ephraim71.github.io/blob/main/pangaea/DATA-LICENSES.md" target="_blank" rel="noopener">All sources</a></p>
+ <p class="src">Past: Zahirovic et al. 2022 plate model. Future: a projection that keeps today's plate motions (NNR-MORVEL56, Argus et al. 2011) on today's plates (PB2002, Bird 2003). Beyond +50: a hand-drawn illustration of the Somalaya thought experiment (van Hinsbergen &amp; Schouten 2021), in which Somalia hits India's west coast. <a href="https://github.com/ephraim71/ephraim71.github.io/blob/main/pangaea/DATA-LICENSES.md" target="_blank" rel="noopener">All sources</a></p>
 </div>
 
 <style>
@@ -144,7 +144,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0;direct
  <div class="time">
   <button id="play" aria-label="Play drift animation"><svg id="pi" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
   <div class="tl"><strong id="tv">250 Ma</strong><em id="tp">Permian–Triassic</em><span id="ts">Pangaea is one supercontinent</span></div>
-  <input type="range" id="slider" min="-50" max="410" step="1" value="250" aria-label="Millions of years ago; values below zero are a projection into the future">
+  <input type="range" id="slider" min="-200" max="410" step="1" value="250" aria-label="Millions of years ago; values below zero are a projection into the future">
   <div class="presets" id="presets"></div>
  </div>
 </footer>
@@ -160,7 +160,7 @@ const CONT = {na:['North America','#55b487'],sa:['South America','#a782db'],eu:[
 const GOND_AS = new Set(['India','Sri Lanka','Bangladesh','Nepal','Bhutan','Pakistan','Saudi Arabia','Yemen','Oman','United Arab Emirates','Qatar','Kuwait','Bahrain','Jordan','Israel','Palestine','Lebanon','Syria','Iraq']);
 const CIMM = new Set(['Iran','Afghanistan','Turkey','Myanmar','Thailand','Malaysia','Laos','Tajikistan']);
 let TMAX = 410, TMIN = 0, FUT = null; const FQ = {};
-const PRESETS = [[400,'Before Pangaea · 400'],[330,'Collision · 330'],[250,'Pangaea · 250'],[200,'Breakup · 200'],[150,'150 Ma'],[100,'100 Ma'],[66,'Dinosaurs end · 66'],[0,'Today'],[-50,'Future · +50']];
+const PRESETS = [[400,'Before Pangaea · 400'],[330,'Collision · 330'],[250,'Pangaea · 250'],[200,'Breakup · 200'],[150,'150 Ma'],[100,'100 Ma'],[66,'Dinosaurs end · 66'],[0,'Today'],[-50,'Future · +50'],[-200,'Somalaya · +200']];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R = Math.PI/180, EARTH = 6371;
 const CITIES = [
@@ -276,6 +276,7 @@ function rot(q, x, y, z){
   return [Math.atan2(ry, rx)/R, Math.asin(Math.max(-1, Math.min(1, rz)))/R];
 }
 const ID = [1,0,0,0];
+const qmul = (a, b) => [a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3], a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2], a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1], a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];
 // past: the plate model's rotations. Future (t < 0): each of today's plates keeps turning about its present-day pole at its present-day rate
 const Q = (pid, fc) => S.t < 0 ? (FQ[fc] || ID) : (plates[pid] || plates['0']).cur;
 function setTime(t){
@@ -283,7 +284,12 @@ function setTime(t){
   const T = D.times, step = T[1]-T[0], tp = Math.max(0, t);
   const i = Math.min(T.length-2, Math.floor(tp/step)), f = (tp - T[i])/step;
   for(const k in plates){ const p = plates[k]; p.cur = slerp(p.q[i], p.q[i+1], f); }
-  if(t < 0 && FUT) for(const c in FUT.plates){ const [la, lo, w] = FUT.plates[c], a = w*(-t)*R/2, s = Math.sin(a), v = vec(lo, la); FQ[c] = [Math.cos(a), s*v[0], s*v[1], s*v[2]]; }
+  if(t < 0 && FUT){
+    const tf = Math.min(-t, FUT.max), I = FUT.illus;
+    for(const c in FUT.plates){ const [la, lo, w] = FUT.plates[c], a = w*tf*R/2, s = Math.sin(a), v = vec(lo, la); FQ[c] = [Math.cos(a), s*v[0], s*v[1], s*v[2]]; }
+    // beyond the projection: an illustration of one published thought experiment, only the Somali plate moves
+    if(I && -t > FUT.max) FQ[I.plate] = qmul(slerp(ID, I.q, (-t - FUT.max)/(I.to - FUT.max)), FQ[I.plate]);
+  }
   const doRing = p => { p.hide = p.age != null && p.age < t; if(p.hide) return; const q = Q(p.pid, p.fc), v = p.v; for(let j = 0; j < p.n; j++) p.out[j] = rot(q, v[j*3], v[j*3+1], v[j*3+2]); p.g = {type:'Polygon', coordinates:[p.out]}; if(p.small && d3.geoArea(p.g) > 2*Math.PI) p.out.reverse(); };
   crust.forEach(doRing);
   countries.forEach(C => { C.pieces.forEach(doRing); C.lab = C.main.hide ? null : rot(Q(C.main.pid, C.main.fc), ...C.cv); });
@@ -522,8 +528,9 @@ function select(h, fly){
 
 const fmtLat = v => `${Math.abs(v).toFixed(0)}°${v >= 0 ? 'N' : 'S'}`;
 const ma = t => t <= -0.5 ? `${Math.round(-t)} million years from now` : t < 0.5 ? 'today' : `${Math.round(t)} million years ago`;
-const moved = (what, t) => t < 0 ? `how far ${what} would move in the next ${Math.round(-t)} million years` : `how far ${what} has moved since ${ma(t)}`;
-const PROJ = '<p class="proj">This is a projection, not a prediction: each plate keeps the speed and direction measured today (NNR-MORVEL56, Argus et al. 2011). Real plates change course over tens of millions of years.</p><p class="proj">Further ahead, one published thought experiment has Somalia and Madagascar break away along the East African Rift, cross the Indian Ocean and hit India\'s west coast about 200 million years from now, raising a new range, the Somalaya (van Hinsbergen &amp; Schouten 2021, American Journal of Science).</p>';
+const moved = (what, t) => FUT && t < -FUT.max ? `how far ${what} would move by then in this illustration` : t < 0 ? `how far ${what} would move in the next ${Math.round(-t)} million years` : `how far ${what} has moved since ${ma(t)}`;
+const ILLUS = '<p class="proj"><strong>Beyond +50 this is an illustration, not data.</strong> Only Somalia, Madagascar and the rest of the Somali plate move, along a path set by hand to show the Somalaya thought experiment (van Hinsbergen &amp; Schouten 2021): Somalia ends up against India\'s west coast with Madagascar just behind. In the study Madagascar is caught in the collision too. Every other plate is held where the projection leaves it at +50.</p>';
+const PROJ = '<p class="proj">This is a projection, not a prediction: each plate keeps the speed and direction measured today (NNR-MORVEL56, Argus et al. 2011). Real plates change course over tens of millions of years.</p><p class="proj">Further ahead, one published thought experiment has Somalia and Madagascar break away along the East African Rift, cross the Indian Ocean and hit India\'s west coast about 200 million years from now, raising a new range, the Somalaya (van Hinsbergen &amp; Schouten 2021, American Journal of Science). Drag past +50 to see it drawn.</p>';
 function showCard(h, quiet){
   const cb = $('#cb'); let html = '';
   if(h.type === 'country'){
@@ -564,6 +571,7 @@ function showCard(h, quiet){
     if(ms.length && S.t > ms[0].start) html += `<p style="font-size:14px;color:var(--mute)">These mountains had not formed yet ${esc(ma(S.t))}. The faint line shows where they will rise.</p>`;
     if(S.t < 180) html += `<p style="font-size:14px;color:var(--mute)">Slide back to Pangaea (250 Ma) to see the pieces line up.</p>`;
   }
+  if(FUT && S.t < -FUT.max) html += ILLUS;
   if(S.t <= -0.5) html += PROJ;
   cb.innerHTML = html; $('#card').hidden = false;
   cb.querySelectorAll('[data-f]').forEach(b => b.onclick = () => select({type:'fossilAll', f:fossils.find(f => f.id === b.dataset.f)}, true));
@@ -631,6 +639,8 @@ function period(t){
   if(t > 66) return 'Cretaceous'; if(t > 23) return 'Paleogene'; if(t > 2.6) return 'Neogene'; return 'Quaternary';
 }
 function story(t){
+  if(t <= -190) return 'Illustration: Somalia hits India\'s west coast and raises the Somalaya';
+  if(t < -50) return 'Illustration: Somalia and Madagascar cross the Indian Ocean toward India';
   if(t <= -35) return 'Projection: Australia reaches the equator and pushes into Southeast Asia';
   if(t <= -15) return 'Projection: the Atlantic and Red Sea widen; East Africa pulls away';
   if(t <= -0.5) return "Projection: today's plate motions carried forward";
@@ -648,7 +658,7 @@ function story(t){
 function updTimeUI(){
   const t = Math.round(S.t);
   $('#tv').textContent = t === 0 ? 'Today' : t < 0 ? `+${-t} Myr` : `${t} Ma`; $('#brandT').textContent = t === 0 ? 'today' : t < 0 ? `+${-t} Myr` : `${t} Ma`;
-  $('#tp').textContent = t === 0 ? '' : t < 0 ? `${-t} million years from now` : period(S.t); $('#ts').textContent = story(S.t);
+  $('#tp').textContent = t === 0 ? '' : t < -50 ? `${-t} million years from now · illustration` : t < 0 ? `${-t} million years from now` : period(S.t); $('#ts').textContent = story(S.t);
   $('#slider').value = t;
   document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-current', +b.dataset.t === t));
 }
@@ -715,7 +725,7 @@ $('#q').onkeydown = e => {
 /* ---------- start ---------- */
 new ResizeObserver(resize).observe(document.body);
 load().then(d => {
-  D = d; TMAX = D.times[D.times.length - 1]; $('#slider').max = TMAX; FUT = D.future || null; TMIN = FUT ? -FUT.max : 0; $('#slider').min = TMIN; prep();
+  D = d; TMAX = D.times[D.times.length - 1]; $('#slider').max = TMAX; FUT = D.future || null; TMIN = FUT ? -(FUT.illus ? FUT.illus.to : FUT.max) : 0; $('#slider').min = TMIN; prep();
   try{ const l = JSON.parse(localStorage.getItem('pg-layers')); if(l) Object.assign(S.layers, l); }catch(e){}
   document.querySelectorAll('#layers input').forEach(i => i.checked = !!S.layers[i.dataset.l]);
   updChips(); resize(); setTime(250);
