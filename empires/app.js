@@ -284,11 +284,9 @@ function drawLabels() {
     ctx.font = `${it.area > 2e6 ? 700 : 600} ${fs}px system-ui,-apple-system,sans-serif`;
     const w = ctx.measureText(name).width;
     if (w > size * 2.2 && !followed) continue;
-    // nudge a name that runs off the edge of a big state back onto the screen
-    if (size > w) {
-      x = Math.max(Math.min(x, Wc - w / 2 - 6), w / 2 + 6);
-      y = Math.max(Math.min(y, Hc - fs), fs);
-    }
+    // nudge a name that runs off the edge of the screen back onto it
+    x = Math.max(Math.min(x, Wc - w / 2 - 6), w / 2 + 6);
+    y = Math.max(Math.min(y, Hc - fs), fs);
     const box = [x - w / 2 - 3, y - fs / 2 - 2, x + w / 2 + 3, y + fs / 2 + 2];
     if (placed.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
     placed.push(box); n++;
