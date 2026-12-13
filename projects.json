@@ -7,24 +7,10 @@
     "description": "Today's countries placed on the supercontinent Pangaea. Drag through 410 million years of continental drift, from before Pangaea formed to today, with the mountain belts and fossils that prove it."
   },
   {
-    "name": "Jantar Mantar in 3D",
-    "path": "/jantar-mantar/",
-    "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/jantar-mantar",
-    "image": "/jantar-mantar/images/samrat.jpg",
-    "description": "The giant stone instruments of Jaipur's 1734 observatory in 3D. Move the date and time and read the sun from their shadows: the Samrat Yantra, the twelve Rashivalayas and the Jai Prakash."
-  },
-  {
     "name": "Rise and fall of empires",
     "path": "/empires/",
     "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/empires",
     "image": "/empires/images/card.jpg",
     "description": "One world map with a slider from 3400 BCE to 2024. Watch empires grow and fall, follow one through its whole history, or tap a place to see everyone who ruled it. Borders from the open Cliopatria dataset."
-  },
-  {
-    "name": "Out of Africa",
-    "path": "/migration/",
-    "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/migration",
-    "image": "/migration/images/card.jpg",
-    "description": "How modern humans spread across the world, from 320,000 years ago to today. Drag the slider to see dated sites appear, beside Neanderthals and Denisovans and the times our ancestors mixed with them. Every point cites its paper."
   }
 ]

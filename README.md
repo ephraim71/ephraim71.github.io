@@ -7,7 +7,7 @@ Each visualization is a static site in its own folder, served by GitHub Pages at
 | Visualization | Live | Code |
 |---|---|---|
 | Pangaea explorer | https://ephraim71.github.io/pangaea/ | [`pangaea/`](pangaea/) |
-| Jantar Mantar in 3D | https://ephraim71.github.io/jantar-mantar/ | [`jantar-mantar/`](jantar-mantar/) |
+| Rise and fall of empires | https://ephraim71.github.io/empires/ | [`empires/`](empires/) |
 
 ## Contributing
 

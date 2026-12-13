@@ -3,7 +3,7 @@
 Thanks for helping. Each visualization has its own folder and its own guide:
 
 - [Pangaea explorer](pangaea/CONTRIBUTING.md)
-- [Jantar Mantar in 3D](jantar-mantar/CONTRIBUTING.md)
+- [Rise and fall of empires](empires/CONTRIBUTING.md)
 
 ## Making a change
 
