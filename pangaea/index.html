@@ -89,7 +89,7 @@ button{cursor:pointer}
  <label><input type="checkbox" data-l="mountains" checked> Shared mountain belts</label>
  <label><input type="checkbox" data-l="fossils" checked> Shared fossils</label>
  <label><input type="checkbox" data-l="grid" checked> Latitude grid (of that time)</label>
- <p class="src">Past: Zahirovic et al. 2022 plate model. Future: a projection that keeps today's plate motions (NNR-MORVEL56, Argus et al. 2011) on today's plates (PB2002, Bird 2003). <a href="https://github.com/ephraim71/ephraim71.github.io/blob/main/pangaea/DATA-LICENSES.md" target="_blank" rel="noopener">All sources</a></p>
+ <p class="src">Past: Zahirovic et al. 2022 plate model. Future: a projection that keeps today's plate motions (NNR-MORVEL56, Argus et al. 2011) on today's plates (PB2002, Bird 2003). Further out: the Somalaya thought experiment (van Hinsbergen &amp; Schouten 2021). <a href="https://github.com/ephraim71/ephraim71.github.io/blob/main/pangaea/DATA-LICENSES.md" target="_blank" rel="noopener">All sources</a></p>
 </div>
 
 <style>
@@ -523,7 +523,7 @@ function select(h, fly){
 const fmtLat = v => `${Math.abs(v).toFixed(0)}°${v >= 0 ? 'N' : 'S'}`;
 const ma = t => t <= -0.5 ? `${Math.round(-t)} million years from now` : t < 0.5 ? 'today' : `${Math.round(t)} million years ago`;
 const moved = (what, t) => t < 0 ? `how far ${what} would move in the next ${Math.round(-t)} million years` : `how far ${what} has moved since ${ma(t)}`;
-const PROJ = '<p class="proj">This is a projection, not a prediction: each plate keeps the speed and direction measured today (NNR-MORVEL56, Argus et al. 2011). Real plates change course over tens of millions of years.</p>';
+const PROJ = '<p class="proj">This is a projection, not a prediction: each plate keeps the speed and direction measured today (NNR-MORVEL56, Argus et al. 2011). Real plates change course over tens of millions of years.</p><p class="proj">Further ahead, one published thought experiment has Somalia and Madagascar break away along the East African Rift, cross the Indian Ocean and hit India\'s west coast about 200 million years from now, raising a new range, the Somalaya (van Hinsbergen &amp; Schouten 2021, American Journal of Science).</p>';
 function showCard(h, quiet){
   const cb = $('#cb'); let html = '';
   if(h.type === 'country'){

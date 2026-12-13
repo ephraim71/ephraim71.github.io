@@ -19,6 +19,7 @@ The data is prepared once by [`build/build.py`](build/README.md) into `pangaea.j
 
 For the future, each piece is also tagged with the plate it sits on today (PB2002, Bird 2003), and each plate keeps turning about its present-day pole at its present-day rate (NNR-MORVEL56, Argus et al. 2011).
 That is a straight-line projection, not a prediction: real plates change course over tens of millions of years, and new boundaries such as a full split of the Somali plate from Nubia are not modelled. The projection stops at 50 million years for that reason.
+Further out, the app mentions one published thought experiment: Somalia and Madagascar break off along the East African Rift, cross the Indian Ocean and collide with India's west coast about 200 million years from now, building the "Somalaya" mountains (van Hinsbergen & Schouten 2021, *American Journal of Science* 321(6), 955–1031, [doi:10.2475/06.2021.09](https://doi.org/10.2475/06.2021.09)). It is described in text only, because the scenario has no open data to draw from.
 
 Positions are model estimates. Cities, fossil sites and mountain belts are placed approximately.
 
