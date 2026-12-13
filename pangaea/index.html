@@ -204,6 +204,16 @@ async function load(){
 
 function vec(lon, lat){ const a = lon*R, b = lat*R, c = Math.cos(b); return [c*Math.cos(a), c*Math.sin(a), Math.sin(b)]; }
 function prepRing(r){
+  // a vertex exactly on a pole or on the 180° line makes d3 fill the whole map once the plates stop moving (today),
+  // so a pole vertex becomes two points just off the pole and the 180° line moves a hair inward
+  if(r.some(p => Math.abs(p[1]) >= 90 || Math.abs(p[0]) >= 180)){
+    const o = [], n = r.length;
+    r.forEach((p, i) => {
+      if(Math.abs(p[1]) >= 90){ const s = Math.sign(p[1])*89.99, a = r[(i - 1 + n) % n], b = r[(i + 1) % n]; o.push([a[0], s], [b[0], s]); }
+      else o.push(p);
+    });
+    r = o.map(p => Math.abs(p[0]) >= 180 ? [Math.sign(p[0])*179.999, p[1]] : p);
+  }
   if(r.length && (r[0][0] !== r[r.length-1][0] || r[0][1] !== r[r.length-1][1])) r = r.concat([r[0]]);
   if(d3.geoArea({type:'Polygon', coordinates:[r]}) > 2*Math.PI) r = r.slice().reverse();
   const v = new Float64Array(r.length*3);
