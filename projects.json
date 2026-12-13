@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Pangaea explorer",
+    "path": "/pangaea/",
+    "repo": "https://github.com/ephraim71/pangaea",
+    "image": "/pangaea/icons/icon-512.png",
+    "description": "Today's countries placed on the supercontinent Pangaea. Drag through 300 million years of continental drift, with the mountain belts and fossils that prove it."
+  }
+]

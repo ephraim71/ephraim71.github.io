@@ -1,44 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ephraim | Space Software Developer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="icon" href="https://avatars.githubusercontent.com/u/72279699?v=4" />
+<meta charset="utf-8">
+<title>Ephraim Raj · Interactive visualizations</title>
+<meta name="description" content="Interactive visualizations by Ephraim Raj. Open source and free to use.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f7f6f2;--fg:#1c1c1a;--muted:#5d5d58;--card:#fff;--line:#e2e0d8;--accent:#0b6e8a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1214;--fg:#ecebe6;--muted:#a3a39c;--card:#181c1f;--line:#2a2f33;--accent:#5cc3df}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 36px;max-width:40em}
+a{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b2233}
+.card .body{padding:14px 16px 16px}
+.card h2{font-size:1.1rem;margin:0 0 6px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.src{display:inline-block;margin-top:10px;font-size:.85rem}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+</style>
 </head>
-<body class="bg-gradient-to-br from-gray-900 to-gray-800 text-white min-h-screen flex items-center justify-center p-6">
-  <div class="max-w-xl w-full text-center space-y-6">
-    <h1 class="text-4xl font-bold mb-2">Hi there 👋</h1>
-    <p class="text-gray-300 text-lg">I'm <span class="text-white font-semibold">Ephraim</span> - building satellites & simulation software at 
-      <a href="https://www.pixxel.space/" class="text-indigo-400 hover:underline">Pixxel</a>.
-    </p>
-
-    <img
-      src="https://github-readme-stats.vercel.app/api?username=ephraim71&show_icons=true&theme=tokyonight"
-      alt="Ephraim's GitHub Stats"
-      class="rounded-lg shadow-lg mx-auto"
-    />
-
-    <div class="space-y-2">
-      <p>🌱 Currently learning <span class="font-semibold text-emerald-400">Rust</span></p>
-      <p>👯 Looking to collaborate on open source space projects 🚀</p>
-    </div>
-
-    <div class="flex justify-center gap-4 pt-4">
-      <a href="https://github.com/ephraim71" target="_blank" class="text-gray-400 hover:text-white transition">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .8.1-.7.3-1.1.6-1.4-2.5-.3-5.2-1.3-5.2-5.8 0-1.3.5-2.3 1.1-3.2-.1-.3-.5-1.5.1-3.1 0 0 .9-.3 3.2 1.1a10.9 10.9 0 0 1 5.8 0c2.3-1.4 3.2-1.1 3.2-1.1.6 1.6.2 2.8.1 3.1.7.9 1.1 2 1.1 3.2 0 4.5-2.7 5.5-5.2 5.8.4.3.7.9.7 1.9v2.8c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/>
-        </svg>
-      </a>
-      <a href="https://www.pixxel.space/" target="_blank" class="text-gray-400 hover:text-white transition">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M12 2l9 4-9 4-9-4 9-4zm0 8l9 4-9 4-9-4 9-4zm0 8l9 4-9 4-9-4 9-4z"/>
-        </svg>
-      </a>
-    </div>
-
-    <footer class="text-gray-500 text-sm pt-6">© 2025 Ephraim | Made with ❤️ and TailwindCSS</footer>
-  </div>
+<body>
+<main>
+  <h1>Interactive visualizations</h1>
+  <p class="lede">Things to explore, by Ephraim Raj. Each one is open source: use it, share it, and send fixes or ideas on GitHub.</p>
+  <div class="grid" id="list"></div>
+  <noscript><p><a href="/pangaea/">Pangaea explorer</a></p></noscript>
+  <footer>Code on <a href="https://github.com/ephraim71">GitHub</a>.</footer>
+</main>
+<script>
+fetch('projects.json').then(r => r.json()).then(list => {
+  const el = document.getElementById('list');
+  for (const p of list) {
+    const a = document.createElement('a');
+    a.className = 'card'; a.href = p.path;
+    const img = document.createElement('img'); img.src = p.image; img.alt = ''; img.loading = 'lazy';
+    const body = document.createElement('div'); body.className = 'body';
+    const h = document.createElement('h2'); h.textContent = p.name;
+    const d = document.createElement('p'); d.textContent = p.description;
+    body.append(h, d); a.append(img, body); el.append(a);
+  }
+});
+</script>
 </body>
 </html>
