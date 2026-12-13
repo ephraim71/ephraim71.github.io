@@ -279,7 +279,7 @@ function drawLabels() {
     if (size < 34 && !followed) continue;
     const fs = Math.max(10, Math.min(17, size / 9 + 7)) + (followed ? 2 : 0);
     let x = it.x * T.k + T.x, y = it.y * T.k + T.y;
-    if (x < -50 || x > Wc + 50 || y < -20 || y > Hc + 20) continue;
+    if (x < 0 || x > Wc || y < 0 || y > Hc) continue;
     const name = P[it.e].n;
     ctx.font = `${it.area > 2e6 ? 700 : 600} ${fs}px system-ui,-apple-system,sans-serif`;
     const w = ctx.measureText(name).width;
