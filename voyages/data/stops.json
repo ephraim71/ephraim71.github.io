@@ -1,0 +1,200 @@
+{
+  "ships": [
+    {"name": "Trinidad", "note": "Flagship, Magellan"},
+    {"name": "San Antonio", "note": "Largest ship"},
+    {"name": "Concepción", "note": ""},
+    {"name": "Victoria", "note": "The ship that came home"},
+    {"name": "Santiago", "note": "Smallest ship"}
+  ],
+  "stops": [
+    {
+      "title": "The first voyage around the world",
+      "date": "1519 to 1522",
+      "lat": 20, "lon": -40, "zoom": 1,
+      "overview": true,
+      "text": "Five Spanish ships under Ferdinand Magellan set out in 1519 to reach the Spice Islands by sailing west. Three years later one ship, the Victoria, came home under Juan Sebastián Elcano with 18 men. Tap Next to follow the voyage stop by stop."
+    },
+    {
+      "title": "Seville",
+      "date": "10 August 1519",
+      "lat": 37.38, "lon": -5.99, "zoom": 5,
+      "text": "The fleet, five ships and about 270 men, leaves Seville and sails down the Guadalquivir river. Magellan is Portuguese but sails for Charles I of Spain, looking for a western route to the Moluccas, the islands where cloves grow."
+    },
+    {
+      "title": "Sanlúcar de Barrameda",
+      "date": "20 September 1519",
+      "lat": 36.78, "lon": -6.4, "zoom": 5,
+      "path": [[-5.99,37.38],[-6.03,37.2],[-6.2,37.0],[-6.4,36.78]],
+      "text": "After weeks of loading at the river mouth, the fleet puts to sea: the Trinidad (Magellan's flagship), San Antonio, Concepción, Victoria and Santiago."
+    },
+    {
+      "title": "Canary Islands",
+      "date": "26 September to 3 October 1519",
+      "lat": 28.47, "lon": -16.2, "zoom": 3,
+      "path": [[-6.4,36.78],[-7.5,36.3],[-10,34],[-14,30],[-16.2,28.47]],
+      "text": "A last stop at Tenerife for wood, water and food before crossing the Atlantic."
+    },
+    {
+      "title": "Rio de Janeiro",
+      "date": "13 to 27 December 1519",
+      "lat": -22.93, "lon": -43.15, "zoom": 3,
+      "dashed": true,
+      "path": [[-16.2,28.47],[-18,22],[-21,14],[-22,6],[-26,-1],[-31,-6],[-34.3,-8.5],[-37.5,-13],[-38.5,-18],[-40.5,-22],[-43.15,-22.93]],
+      "text": "The ships first sight Brazil near Cape St Augustine on 29 November, then anchor in the bay of Rio de Janeiro for two weeks to rest and take on food."
+    },
+    {
+      "title": "Río de la Plata",
+      "date": "12 January 1520",
+      "lat": -35.0, "lon": -56.0, "zoom": 3,
+      "path": [[-43.15,-22.93],[-43.2,-23.3],[-46.5,-26],[-49.5,-30],[-53.5,-34.6],[-56.0,-35.0]],
+      "text": "Magellan hopes this wide estuary is the passage west. Boats explore it and find fresh water. It is a river, not a strait, and the fleet turns south."
+    },
+    {
+      "title": "Puerto San Julián",
+      "date": "31 March 1520",
+      "lat": -49.3, "lon": -67.6, "zoom": 3.5,
+      "path": [[-56.0,-35.0],[-55.6,-36.2],[-57,-38.6],[-61,-41],[-62.5,-43],[-65.6,-46],[-66.5,-48.5],[-67.6,-49.3]],
+      "text": "With winter coming, the fleet stops in this Patagonian bay for five months. On 1 and 2 April the captains of three ships mutiny. Magellan crushes it: Luis de Mendoza is killed, Gaspar de Quesada is executed, and Juan de Cartagena is later left ashore. Here the crew also meet the Tehuelche people, whom Pigafetta described as giants."
+    },
+    {
+      "title": "Río Santa Cruz",
+      "date": "May 1520",
+      "lat": -50.13, "lon": -68.25, "zoom": 3.5,
+      "lost": "Santiago",
+      "path": [[-67.6,-49.3],[-67.8,-49.7],[-68.25,-50.13]],
+      "text": "The Santiago, sent south to scout, is wrecked in a storm at the mouth of this river (on 22 May, though some accounts say late April). Its crew survive and are brought back to the fleet. The four remaining ships later wait here from late August to 18 October."
+    },
+    {
+      "title": "Cape Vírgenes",
+      "date": "21 October 1520",
+      "lat": -52.33, "lon": -68.3, "zoom": 4,
+      "path": [[-68.25,-50.13],[-68.0,-51],[-68.15,-52.0],[-68.3,-52.33]],
+      "text": "At 52° south the fleet finds a cape and a deep inlet behind it. On 1 November, All Saints' Day, the ships go in. This is the strait Magellan has been looking for."
+    },
+    {
+      "title": "Strait of Magellan",
+      "date": "Around 1 November 1520",
+      "lat": -53.6, "lon": -70.95, "zoom": 6,
+      "lost": "San Antonio",
+      "path": [[-68.3,-52.33],[-68.6,-52.45],[-69.55,-52.52],[-70.3,-52.72],[-70.75,-53.1],[-70.95,-53.6]],
+      "text": "Sent to scout a side channel, the San Antonio, the largest ship and full of supplies, never comes back. Its crew had turned on their captain and sailed home to Spain, arriving in May 1521."
+    },
+    {
+      "title": "Into the Pacific",
+      "date": "28 November 1520",
+      "lat": -52.72, "lon": -74.65, "zoom": 6,
+      "path": [[-70.95,-53.6],[-71.15,-53.9],[-71.7,-53.85],[-72.4,-53.5],[-73.2,-53.1],[-73.9,-52.85],[-74.65,-52.72]],
+      "text": "After about four weeks in the strait's maze of channels, three ships come out into an open ocean. It is so calm that Magellan names it the Pacific, the peaceful sea."
+    },
+    {
+      "title": "San Pablo island",
+      "date": "24 January 1521",
+      "lat": -14.82, "lon": -138.81, "zoom": 1.6,
+      "uncertain": true,
+      "dashed": true,
+      "path": [[-74.65,-52.72],[-76.5,-50],[-78,-42],[-80,-33],[-95,-27],[-115,-20],[-138.81,-14.82]],
+      "text": "In two months at sea the fleet sees only two small islands with no people, food or water. This one, which they named San Pablo, is probably Puka-Puka in today's French Polynesia. Which islands they saw is still debated."
+    },
+    {
+      "title": "Guam",
+      "date": "6 March 1521",
+      "lat": 13.29, "lon": 144.65, "zoom": 2,
+      "dashed": true,
+      "path": [[-138.81,-14.82],[-152,-8],[-170,2],[172,10],[150,13],[144.65,13.29]],
+      "text": "After 98 days on the open ocean, eating rotten biscuit, soaked leather, sawdust and rats, the crew reach Guam. Pigafetta says 19 men died on the crossing and many more were sick with scurvy. A clash with the Chamorro people over the ships' goods ends with Magellan's men burning houses and killing seven men."
+    },
+    {
+      "title": "Homonhon",
+      "date": "16 March 1521",
+      "lat": 10.73, "lon": 125.75, "zoom": 6,
+      "dashed": true,
+      "path": [[144.65,13.29],[135,12.3],[127,11],[125.75,10.73]],
+      "text": "The first landing in what are now the Philippines, on a small island with no one living on it. The crew rest here for about ten days and meet fishermen from nearby Suluan."
+    },
+    {
+      "title": "Limasawa",
+      "date": "28 March 1521",
+      "lat": 9.93, "lon": 125.1, "zoom": 8,
+      "path": [[125.75,10.73],[125.65,10.4],[125.45,10.05],[125.1,9.93]],
+      "text": "Magellan's Malay-speaking servant Enrique can talk with the people here, a sign the fleet has reached the world of the spice trade. Magellan makes a blood compact with Rajah Kolambu, and on Easter Sunday, 31 March, the first Mass in the Philippines is said."
+    },
+    {
+      "title": "Cebu",
+      "date": "7 April 1521",
+      "lat": 10.29, "lon": 123.92, "zoom": 8,
+      "path": [[125.1,9.93],[124.85,9.95],[124.55,10.2],[124.2,10.3],[124.05,10.36],[123.92,10.29]],
+      "text": "Cebu is a busy trading port. Rajah Humabon agrees to an alliance, and he and many of his people are baptised on 14 April."
+    },
+    {
+      "title": "Mactan",
+      "date": "27 April 1521",
+      "lat": 10.27, "lon": 124.03, "zoom": 10,
+      "path": [[123.92,10.29],[123.97,10.33],[124.03,10.27]],
+      "text": "Magellan tries to force Lapulapu, a chief on Mactan island, to submit. He wades ashore with 49 men against a far larger force and is killed in the battle."
+    },
+    {
+      "title": "Off Bohol",
+      "date": "2 May 1521",
+      "lat": 9.75, "lon": 123.8, "zoom": 7,
+      "lost": "Concepción",
+      "path": [[124.03,10.27],[123.97,10.22],[123.9,10.0],[123.8,9.75]],
+      "text": "On 1 May Humabon turns on the Spanish at a feast, and about 27 men are killed, including the new commanders Duarte Barbosa and João Serrão. About 115 men are left, too few for three ships, so the Concepción is emptied and burned."
+    },
+    {
+      "title": "Brunei",
+      "date": "Mid 1521",
+      "lat": 5.05, "lon": 114.95, "zoom": 4,
+      "dashed": true,
+      "path": [[123.8,9.75],[123.3,9.2],[122.4,8.7],[120.5,7.6],[118.5,7.2],[117.3,7.85],[116.2,7.3],[115.4,6.2],[114.95,5.05]],
+      "text": "With no clear plan, the two remaining ships drift through the region for months, stopping at Palawan and at Brunei, a rich sultanate, and seizing other ships at sea."
+    },
+    {
+      "title": "Tidore, the Spice Islands",
+      "date": "8 November to 21 December 1521",
+      "lat": 0.7, "lon": 127.35, "zoom": 5,
+      "lost": "Trinidad",
+      "dashed": true,
+      "path": [[114.95,5.05],[115.4,6.2],[116.6,7.5],[119.0,7.0],[121.0,6.6],[122.6,6.0],[124.5,5.5],[125.6,4.5],[126.2,2.5],[127.1,1.0],[127.35,0.7]],
+      "text": "At last, the Moluccas. Sultan al-Mansur of Tidore welcomes them and the ships fill with cloves. But the Trinidad is leaking badly. On 21 December the Victoria sails west alone under Juan Sebastián Elcano. The Trinidad stays for repairs, tries in April 1522 to sail east to Panama, is forced back, and is taken by the Portuguese."
+    },
+    {
+      "title": "Timor",
+      "date": "25 January 1522",
+      "lat": -8.95, "lon": 124.3, "zoom": 5,
+      "dashed": true,
+      "path": [[127.35,0.7],[127.3,-0.5],[127.6,-3.0],[127.0,-5.0],[125.7,-7.4],[124.9,-8.2],[124.3,-8.95]],
+      "text": "The Victoria's last stop in Asia. To keep clear of Portuguese ports and ships, Elcano heads out across the open Indian Ocean, far to the south."
+    },
+    {
+      "title": "Cape of Good Hope",
+      "date": "May 1522",
+      "lat": -34.6, "lon": 18.4, "zoom": 3,
+      "dashed": true,
+      "path": [[124.3,-8.95],[123.0,-9.8],[122.0,-10.7],[105,-20],[75,-35],[50,-38],[30,-37.5],[18.4,-34.6]],
+      "text": "With only rice left to eat, the Victoria rounds the southern tip of Africa through storms. Sources give dates from 6 to 22 May. Men keep dying of hunger as it sails north."
+    },
+    {
+      "title": "Cape Verde",
+      "date": "9 July 1522",
+      "lat": 14.92, "lon": -23.5, "zoom": 3.5,
+      "dashed": true,
+      "path": [[18.4,-34.6],[13,-30],[5,-20],[-5,-5],[-15,5],[-21,12],[-23.5,14.92]],
+      "text": "About 20 men have died of hunger since the Cape. The crew stop at the Portuguese island of Santiago for food. Their log says 9 July, but the people ashore say it is 10 July: by sailing west around the world they have lost a day. When the Portuguese find spices on board they hold about a dozen men, and the Victoria slips away."
+    },
+    {
+      "title": "Sanlúcar de Barrameda",
+      "date": "6 September 1522",
+      "lat": 36.78, "lon": -6.4, "zoom": 5,
+      "dashed": true,
+      "path": [[-23.5,14.92],[-28,24],[-30,32],[-27,37.5],[-18,38],[-10,37],[-7.5,36.4],[-6.4,36.78]],
+      "text": "Almost three years after leaving, the Victoria comes back with 18 men and a hold full of cloves. It is the first ship known to have sailed all the way around the world."
+    },
+    {
+      "title": "Seville",
+      "date": "8 September 1522",
+      "lat": 37.38, "lon": -5.99, "zoom": 5,
+      "path": [[-6.4,36.78],[-6.2,37.0],[-6.03,37.2],[-5.99,37.38]],
+      "text": "The Victoria is brought back up the river to Seville. The next day Elcano and the survivors walk barefoot to church to give thanks. Of about 270 men who set out, 18 came home on the Victoria. Others reached Spain separately: the San Antonio's crew in 1521 and five survivors of the Trinidad in 1525 and 1526."
+    }
+  ]
+}

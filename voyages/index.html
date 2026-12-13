@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The first voyage around the world, 1519 to 1522</title>
+<meta name="description" content="Follow Magellan and Elcano's 1519 to 1522 voyage stop by stop on a globe: the strait, the Pacific, Mactan, the Spice Islands and the Victoria's return.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1a22">
+<meta property="og:title" content="The first voyage around the world">
+<meta property="og:description" content="Magellan and Elcano's voyage, 1519 to 1522, stop by stop.">
+<meta property="og:image" content="https://ephraim71.github.io/voyages/images/card.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="map" aria-label="Globe showing the route of the voyage"></canvas>
+
+  <header id="top">
+    <div class="ships" id="ships" aria-label="Ships still sailing"></div>
+    <div class="tools">
+      <button id="viewBtn" class="pill" type="button" aria-label="Switch between globe and flat map">Flat map</button>
+      <button id="aboutBtn" class="pill" type="button" aria-label="About and sources">i</button>
+    </div>
+  </header>
+
+  <section id="card" aria-live="polite">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="meta"><span id="count"></span><span id="date"></span></div>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <p id="flag" class="flag" hidden></p>
+    <nav class="nav">
+      <button id="prev" type="button">Back</button>
+      <button id="next" type="button" class="primary">Next</button>
+    </nav>
+  </section>
+</div>
+
+<dialog id="about">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2>About this map</h2>
+  <p>The Magellan expedition, also called the Armada de Molucca, left Seville in August 1519 and the Victoria returned in September 1522. Dates and stops follow the published accounts, mainly Antonio Pigafetta's journal and Francisco Albo's logbook, as summarised by Wikipedia.</p>
+  <h3>What is exact and what is not</h3>
+  <ul>
+    <li><b>Dots</b> are the documented stops. Their positions are modern places, so they are close but not the exact anchorages.</li>
+    <li><b>Solid lines</b> follow coasts and channels where the route is clear.</li>
+    <li><b>Dashed lines</b> cross open sea where the exact track is not known. They are drawn as a likely route, not a record.</li>
+    <li>San Pablo island is a probable identification. Sources disagree on a few dates; the cards say so where it matters.</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Magellan_expedition" target="_blank" rel="noopener">Magellan expedition</a>, Wikipedia, and the works it cites (Pigafetta, Albo, Bergreen 2003, Cameron 1974).</li>
+    <li><a href="https://en.wikipedia.org/wiki/Timeline_of_the_Magellan_expedition" target="_blank" rel="noopener">Timeline of the Magellan expedition</a>, Wikipedia.</li>
+    <li>Coastlines: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 1:50m land (public domain), through world-atlas.</li>
+  </ul>
+  <p>Code is open source under the MIT licence. Fixes and better sources are welcome on <a href="https://github.com/ephraim71/ephraim71.github.io/tree/main/voyages" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p><a href="/">More visualizations</a></p>
+</dialog>
+
+<script src="d3.min.js"></script>
+<script src="topojson-client.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

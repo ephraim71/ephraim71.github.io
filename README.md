@@ -8,6 +8,7 @@ Each visualization is a static site in its own folder, served by GitHub Pages at
 |---|---|---|
 | Pangaea explorer | https://ephraim71.github.io/pangaea/ | [`pangaea/`](pangaea/) |
 | Rise and fall of empires | https://ephraim71.github.io/empires/ | [`empires/`](empires/) |
+| The first voyage around the world | https://ephraim71.github.io/voyages/ | [`voyages/`](voyages/) |
 
 ## Contributing
 

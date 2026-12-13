@@ -12,5 +12,12 @@
     "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/empires",
     "image": "/empires/images/card.jpg",
     "description": "One world map with a slider from 3400 BCE to 2024. Watch empires grow and fall, follow one through its whole history, or tap a place to see everyone who ruled it. Borders from the open Cliopatria dataset."
+  },
+  {
+    "name": "The first voyage around the world",
+    "path": "/voyages/",
+    "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/voyages",
+    "image": "/voyages/images/card.jpg",
+    "description": "Magellan and Elcano's 1519 to 1522 voyage on a globe. Step through it stop by stop, from Seville through the strait and across the Pacific to the Spice Islands and home, and see the fleet shrink from five ships to one."
   }
 ]
