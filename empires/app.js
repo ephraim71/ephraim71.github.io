@@ -498,6 +498,11 @@ function readHash() {
 
 // ---------- start ----------
 addEventListener('resize', resize);
+addEventListener('hashchange', () => {
+  const h = readHash();
+  if (h.f) { const i = P.findIndex(p => p.n === h.f); if (i >= 0 && i !== follow) { follow = i; sheet.hidden = false; } }
+  if (h.y !== null && h.y !== year) setYear(h.y); else { updateSheet(); draw(); }
+});
 (async function start() {
   setColours();
   makeTicks();
