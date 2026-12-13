@@ -220,8 +220,9 @@ function prep(){
     return C;
   }).sort((a, b) => b.area - a.area);
   countries.forEach(C => C.pieces.forEach(p => p.C = C));
-  mountains = D.mountains.map(m => ({...m, v:m.pts.map(p => [vec(p[0], p[1]), String(p[2])]), out:[]}));
-  fossils = D.fossils.map(f => ({...f, s:f.sites.map(s => ({v:vec(s[0], s[1]), pid:String(s[2]), name:s[3], ll:[s[0], s[1]], out:null}))}));
+  const firstAge = txt => { const m = /~(\d+)/.exec(txt || ''); return m ? +m[1] : Infinity; };
+  mountains = D.mountains.map(m => ({...m, start:firstAge((D.mgroups[m.group] || {}).when), v:m.pts.map(p => [vec(p[0], p[1]), String(p[2])]), out:[]}));
+  fossils = D.fossils.map(f => ({...f, start:firstAge(f.age), s:f.sites.map(s => ({v:vec(s[0], s[1]), pid:String(s[2]), name:s[3], ll:[s[0], s[1]], out:null}))}));
   // where things are today
   // point-in-piece test on today's outline, with a cheap bounding-box filter first
   const inPiece = (p, ll) => {
@@ -365,7 +366,8 @@ function draw(){
 function drawMountains(k){
   const selG = S.sel && S.sel.type === 'mgroup' ? S.sel.g : null;
   for(const m of mountains){
-    const on = !S.focusFossil && (!selG || selG === m.group);
+    // a belt that has not formed yet at this time is drawn faintly, without peaks
+    const on = !S.focusFossil && (!selG || selG === m.group) && m.start >= S.t;
     ctx.beginPath(); path(m.g);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.strokeStyle = on ? 'rgba(40,20,5,.85)' : 'rgba(40,20,5,.3)'; ctx.lineWidth = (selG === m.group ? 9 : 5) + Math.min(k, 6)*0.6; ctx.stroke();
@@ -524,6 +526,7 @@ function showCard(h, quiet){
     html = `<h2><span class="dot" style="background:${f.color};width:14px;height:14px;border-radius:7px"></span>${esc(f.name)}</h2><div class="sub">${esc(f.kind)} · ${esc(f.age)}</div>`;
     if(h.site) html += `<p><strong>${esc(h.site.name)}</strong></p>`;
     html += `<p>${esc(f.note)}</p><div class="sub" style="margin-bottom:2px">Found today in</div><div class="tags">${lands.map(n => `<button data-c="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+    if(S.t > f.start) html += `<p style="margin-top:12px;font-size:14px;color:var(--mute)">${esc(f.name)} had not appeared yet ${esc(ma(S.t))}. The markers show where its fossils are found.</p>`;
     if(S.t < 170) html += `<p style="margin-top:12px;font-size:14px;color:var(--mute)">Slide back past 170 Ma to see these sites close up into one zone.</p>`;
   } else if(h.type === 'city'){
     const c = h.c, then = c.out, now = c.ll;
@@ -537,6 +540,7 @@ function showCard(h, quiet){
   } else if(h.type === 'mgroup'){
     const G = D.mgroups[h.g], ms = mountains.filter(m => m.group === h.g);
     html = `<h2>${esc(G.name)}</h2><div class="sub">Formed ${esc(G.when)}</div><p>${esc(G.text)}</p><div class="sub" style="margin-bottom:2px">Pieces today</div><ul>${ms.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul>`;
+    if(ms.length && S.t > ms[0].start) html += `<p style="font-size:14px;color:var(--mute)">These mountains had not formed yet ${esc(ma(S.t))}. The faint line shows where they will rise.</p>`;
     if(S.t < 180) html += `<p style="font-size:14px;color:var(--mute)">Slide back to Pangaea (250 Ma) to see the pieces line up.</p>`;
   }
   cb.innerHTML = html; $('#card').hidden = false;
