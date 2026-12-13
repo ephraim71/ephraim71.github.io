@@ -59,8 +59,8 @@ function resize() {
 }
 function homeTransform() {
   const narrow = Wc < 700;
-  const k = narrow ? Wc / (W0 * 0.36) : Math.min(Wc / W0, (Hc - 150) / H0) * 0.98;
-  const c = proj(narrow ? [52, 33] : [15, 12]);
+  const k = narrow ? Wc / (W0 * 0.3) : Math.min(Wc / W0, (Hc - 150) / H0) * 0.98;
+  const c = proj(narrow ? [50, 32] : [15, 12]);
   const cy = narrow ? (Hc - 120) * 0.46 + 20 : (Hc - 100) / 2;
   return d3.zoomIdentity.translate(Wc / 2 - c[0] * k, cy - c[1] * k).scale(k);
 }
@@ -158,7 +158,7 @@ function render() {
     const p = pathOf(r); if (!p) continue;
     const on = follow < 0 || entityOf(r) === follow || R[r][0] === follow;
     if (on) { ctx.globalAlpha = C.alpha; ctx.fillStyle = colourOf(r); }
-    else { ctx.globalAlpha = 1; ctx.fillStyle = C.dim; }
+    else { ctx.globalAlpha = C.alpha * 0.3; ctx.fillStyle = colourOf(r); }
     ctx.fill(p.p);
   }
   ctx.globalAlpha = 1;
@@ -231,7 +231,7 @@ async function setYear(y, opts = {}) {
     if (eraOf(year) !== e) return;
     computeActive();
   }
-  if (loadingShown) { $('loading').hidden = true; loadingShown = false; }
+  $('loading').hidden = true; loadingShown = false;
   draw();
   updateSheet();
   saveHash();
@@ -267,7 +267,7 @@ $('play').onclick = () => {
 };
 function makeTicks() {
   const el = $('ticks');
-  for (const [y, t] of [[-3000, '3000 BCE'], [-1000, '1000 BCE'], [1, '1 CE'], [1000, '1000'], [1500, '1500'], [2000, '2000']]) {
+  for (const [y, t] of [[-3000, '3000 BCE'], [1, '1 CE'], [1000, '1000'], [1500, '1500'], [2000, '2000']]) {
     const s = document.createElement('span');
     s.style.left = `calc(${year2pos(y) / 10}% + ${(0.5 - year2pos(y) / 1000) * 16}px)`;
     s.textContent = t; el.appendChild(s);
@@ -362,6 +362,7 @@ function updateSheet() {
     else {
       h += '<ul class="rulers">';
       let last = null;
+      if (picked.hist[0].from > MINY + 50) h += `<li class="gap">No state recorded before ${esc(fmtY(picked.hist[0].from))}</li>`;
       for (const s of picked.hist) {
         if (last !== null && s.from - last > 50) h += `<li class="gap">No state recorded, ${esc(fmtRange(last + 1, s.from - 1))}</li>`;
         const now = s.from <= year && year <= s.to;
@@ -369,6 +370,7 @@ function updateSheet() {
         h += `<li data-e="${s.e}" data-y="${Math.max(s.from, Math.min(s.to, year))}" class="${now ? 'now' : ''}"><span><span class="sw" style="background:${P[s.e].c}"></span>${esc(P[s.e].n)}${sub}</span><span class="yrs">${esc(fmtRange(s.from, s.to))}</span></li>`;
         last = Math.max(last ?? -1e9, s.to);
       }
+      if (last < MAXY - 50) h += `<li class="gap">No state recorded after ${esc(fmtY(last))}</li>`;
       h += '</ul>';
     }
   }
@@ -394,16 +396,21 @@ function drawChart() {
   const X = y => pad.l + (y - x0) / (x1 - x0) * (w - pad.l - pad.r);
   const Y = a => hgt - pad.b - a / max * (hgt - pad.t - pad.b);
   const ink = getComputedStyle(document.body).color;
-  c.fillStyle = P[e].c; c.globalAlpha = .55;
-  for (const [f, t, a] of s) c.fillRect(X(f), Y(a), Math.max(1, X(t + 1) - X(f)), Y(0) - Y(a));
-  c.globalAlpha = 1; c.strokeStyle = ink; c.lineWidth = 1.5; c.beginPath();
-  let prevT = null;
+  // step line through Cliopatria's areas; gaps in the record drop to zero
+  const line = new Path2D(), area = new Path2D();
+  let prevT = null, startX = 0;
   for (const [f, t, a] of s) {
-    if (prevT === null || f > prevT + 1) { c.moveTo(X(f), Y(0)); }
-    c.lineTo(X(f), Y(a)); c.lineTo(X(t + 1), Y(a));
+    if (prevT === null || f > prevT + 1) {
+      if (prevT !== null) { line.lineTo(X(prevT + 1), Y(0)); area.lineTo(X(prevT + 1), Y(0)); area.closePath(); }
+      line.moveTo(X(f), Y(0)); area.moveTo(X(f), Y(0));
+    }
+    line.lineTo(X(f), Y(a)); line.lineTo(X(t + 1), Y(a));
+    area.lineTo(X(f), Y(a)); area.lineTo(X(t + 1), Y(a));
     prevT = t;
   }
-  c.stroke();
+  line.lineTo(X(prevT + 1), Y(0)); area.lineTo(X(prevT + 1), Y(0)); area.closePath();
+  c.fillStyle = P[e].c; c.globalAlpha = .55; c.fill(area);
+  c.globalAlpha = 1; c.strokeStyle = ink; c.lineWidth = 1.5; c.lineJoin = 'round'; c.stroke(line);
   c.fillStyle = ink; c.font = '11px system-ui,sans-serif'; c.textBaseline = 'top';
   c.textAlign = 'left'; c.fillText(fmtYs(x0), pad.l, hgt - pad.b + 4);
   c.textAlign = 'right'; c.fillText(fmtYs(x1), w - pad.r, hgt - pad.b + 4);
@@ -425,10 +432,10 @@ async function fitTo(e) {
   if (!rows.length) return;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const r of rows) { const b = pathOf(r).b; x0 = Math.min(x0, b[0][0]); y0 = Math.min(y0, b[0][1]); x1 = Math.max(x1, b[1][0]); y1 = Math.max(y1, b[1][1]); }
-  const top = 64, bottom = sheet.hidden ? 130 : Math.min(Hc * 0.46, 420) + 130;
-  const availH = Math.max(120, Hc - top - bottom), availW = Wc - 40;
+  const top = 70, low = (sheet.hidden ? document.querySelector('.bar') : sheet).getBoundingClientRect().top;
+  const availH = Math.max(120, low - top - 10), availW = Wc - (Wc < 640 ? 70 : 140);
   const k = Math.min(availW / (x1 - x0), availH / (y1 - y0), 40) * 0.9;
-  const t = d3.zoomIdentity.translate(Wc / 2 - (x0 + x1) / 2 * k, top + availH / 2 - (y0 + y1) / 2 * k).scale(k);
+  const t = d3.zoomIdentity.translate(availW / 2 + 10 - (x0 + x1) / 2 * k, top + availH / 2 - (y0 + y1) / 2 * k).scale(k);
   sel.transition().duration(600).call(zoom.transform, t);
 }
 
