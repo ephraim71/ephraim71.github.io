@@ -278,12 +278,17 @@ function drawLabels() {
     const followed = it.e === follow;
     if (size < 34 && !followed) continue;
     const fs = Math.max(10, Math.min(17, size / 9 + 7)) + (followed ? 2 : 0);
-    const x = it.x * T.k + T.x, y = it.y * T.k + T.y;
+    let x = it.x * T.k + T.x, y = it.y * T.k + T.y;
     if (x < -50 || x > Wc + 50 || y < -20 || y > Hc + 20) continue;
     const name = P[it.e].n;
     ctx.font = `${it.area > 2e6 ? 700 : 600} ${fs}px system-ui,-apple-system,sans-serif`;
     const w = ctx.measureText(name).width;
     if (w > size * 2.2 && !followed) continue;
+    // nudge a name that runs off the edge of a big state back onto the screen
+    if (size > w) {
+      x = Math.max(Math.min(x, Wc - w / 2 - 6), w / 2 + 6);
+      y = Math.max(Math.min(y, Hc - fs), fs);
+    }
     const box = [x - w / 2 - 3, y - fs / 2 - 2, x + w / 2 + 3, y + fs / 2 + 2];
     if (placed.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
     placed.push(box); n++;
