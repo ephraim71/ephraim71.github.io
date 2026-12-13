@@ -110,8 +110,8 @@ try {
     let diff = tc.min - s.solarMin; if (diff > 720) diff -= 1440; if (diff < -720) diff += 1440;
     $('rDiff').textContent = sh ? `The stone is ${fmtDur(diff)} ${diff >= 0 ? 'behind' : 'ahead of'} your watch. Add that to its reading to get IST.` : 'No shadow on the scale right now.';
     $('fLon').textContent = `+${fmtDur((IST_MERIDIAN - LON) * 4)}`;
-    $('fEot').textContent = `${s.eot >= 0 ? '−' : '+'}${fmtDur(s.eot)}`;
-    $('fEotK').textContent = s.eot >= 0 ? 'the sun runs fast today' : 'the sun runs slow today';
+    $('fEot').textContent = `${s.eot >= 0 ? '+' : '−'}${fmtDur(s.eot)}`;
+    $('fEotK').textContent = s.eot >= 0 ? 'the sun runs fast today, so this comes off' : 'the sun runs slow today, so this is added';
     $('fSun').textContent = `${alt.toFixed(1)}° up, ${az.toFixed(0)}° ${compass(az)}`;
     $('fDec').textContent = `${Math.abs(s.dec / D).toFixed(1)}° ${s.dec >= 0 ? 'N' : 'S'}`;
     statusEl.textContent = alt <= 0 ? 'The sun is below the horizon, so there is no shadow to read. Drag the time slider or press Play the day.'
