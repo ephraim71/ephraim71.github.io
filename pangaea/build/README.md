@@ -45,6 +45,18 @@ The Zahirovic et al. (2022) model runs from 410 million years ago to today, so 4
 With pygplates 1.1.0 the result matches the published `pangaea.json` except for how Antarctica is cut into plate pieces
 (pygplates 1.1 changed how polygons are split across plates).
 
+## 4. Add the future projection
+
+```sh
+curl -sSL -o inputs/PB2002_plates.json https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_plates.json
+python3 build/future.py --plates inputs/PB2002_plates.json --json pangaea.json
+```
+
+This cuts every piece again along today's plate boundaries (PB2002, Bird 2003), tags each piece and point with the plate it sits on today,
+and stores each plate's present-day rotation pole and rate from NNR-MORVEL56 (Argus et al. 2011, Table 1).
+Bird's small plates are carried on the large plate around them (`FOLD` in `future.py`), because their fast spin cannot be projected far ahead.
+Run it after every full build or `--rotations-only` run.
+
 After rebuilding, bump `VERSION` in `sw.js` so people who installed the app get the new data.
 
 ## What the file holds
@@ -54,3 +66,5 @@ After rebuilding, bump `VERSION` in `sw.js` so people who installed the app get 
 - `countries`: today's countries, each cut into pieces by plate (`p` plate id, `a` age of the plate polygon, `r` outline as `[lon, lat]`)
 - `crust`: continental crust outlines from the static plate polygons
 - `mountains`, `mgroups`, `fossils`: from `features.json`, with a plate id added to every point
+- `f` on every piece, and a last element on every mountain and fossil point: the code of the plate it sits on today (`future.py`)
+- `future`: `max` (how many million years ahead the app goes) and `plates`, each `[pole latitude, pole longitude, degrees per million years]`
