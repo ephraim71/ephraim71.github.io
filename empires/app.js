@@ -184,8 +184,20 @@ function render() {
 // the name moves to the part that is on screen. Visible size is measured by sampling
 // the screen on a grid and finding which state is on top at each sample.
 const CELL = 26;
-let lay = null, layKey = '', layAt = 0, layT = null, layTimer = 0;
+let lay = null, layKey = '', layAt = 0, layT = null, layTimer = 0, ui = [];
+// screen areas covered by the search bar, buttons, year bar and card
+function uiRects() {
+  ui = [];
+  for (const q of ['header.top', '.ctrl', 'footer.bar', '#sheet']) {
+    const el = document.querySelector(q);
+    if (!el || el.hidden) continue;
+    const b = el.getBoundingClientRect();
+    if (b.width && b.height) ui.push([b.left - 4, b.top - 4, b.right + 4, b.bottom + 4]);
+  }
+}
+const underUi = (x, y) => ui.some(b => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]);
 function layout() {
+  uiRects();
   const ent = new Map();
   for (const r of active) {
     const e = entityOf(r), a = R[r][3];
@@ -205,6 +217,7 @@ function layout() {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (let sy = CELL / 2; sy < Hc; sy += CELL) {
     for (let sx = CELL / 2; sx < Wc; sx += CELL) {
+      if (underUi(sx, sy)) continue;
       const bx = (sx - T.x) / T.k, by = (sy - T.y) / T.k;
       // smallest states are drawn last (on top), so search from the end
       for (let i = vis.length - 1; i >= 0; i--) {
@@ -228,7 +241,7 @@ function layout() {
     if (it.hits) {
       const seen = Math.sqrt(it.hits) * CELL / T.k;
       const sxp = x * T.k + T.x, syp = y * T.k + T.y;
-      const onScreen = q && sxp > 20 && sxp < Wc - 20 && syp > 20 && syp < Hc - 20;
+      const onScreen = q && sxp > 20 && sxp < Wc - 20 && syp > 20 && syp < Hc - 20 && !underUi(sxp, syp);
       if (!onScreen) {
         // move the name to the sampled spot nearest the middle of what is visible
         const mx = it.sx / it.hits, my = it.sy / it.hits;
@@ -248,7 +261,7 @@ function layout() {
 function drawLabels() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  const key = year + '|' + follow + '|' + active.length + '|' + Wc + 'x' + Hc;
+  const key = year + '|' + follow + '|' + active.length + '|' + Wc + 'x' + Hc + '|' + $('sheet').hidden;
   const now = performance.now();
   const moved = !layT || layT.k !== T.k || layT.x !== T.x || layT.y !== T.y;
   if (!lay || key !== layKey || (moved && now - layAt > 160)) {
@@ -257,7 +270,7 @@ function drawLabels() {
     // while panning fast, redo the layout once things settle
     clearTimeout(layTimer); layTimer = setTimeout(() => { layT = null; draw(); }, 170);
   }
-  const placed = [];
+  const placed = ui.slice();
   let n = 0;
   for (const it of lay) {
     if (n > 80) break;
