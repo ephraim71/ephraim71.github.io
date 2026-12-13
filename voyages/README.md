@@ -7,7 +7,7 @@ Live: https://ephraim71.github.io/voyages/
 - **Step through:** Back and Next move between 24 stops, each with its date and a short note. Tap a stop on the map to jump to it.
 - **Ships:** the bar at the top shows which of the five ships are still sailing.
 - **Globe or flat map:** drag to turn, pinch or scroll to zoom.
-- Works offline once loaded and can be added to a phone's home screen. Link to a stop with `#n`, for example `#15`.
+- Works offline once loaded and can be added to a phone's home screen. Link to a stop with `#n`, for example `#16` for Mactan.
 
 ## What is exact and what is not
 
