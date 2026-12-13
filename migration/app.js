@@ -175,13 +175,15 @@ function drawPoints() {
     diamond(x, y, rBase * 1.6, C.mix);
   }
   // modern humans
+  const away = [];                    // new arrivals outside the visible map
   if (show.modern) {
     const nowPos = pos;
     const vis = SITES.filter(s => s.kind === 'modern' && s.d.kya != null && s.d.kya >= t - 1e-9);
     vis.sort((a, b) => b.d.kya - a.d.kya);
     for (const s of vis) {
-      const [x, y] = scr(s); if (off(x, y)) continue;
+      const [x, y] = scr(s);
       const age = nowPos - t2pos(s.d.kya);                 // how long ago (in slider units) it appeared
+      if (outside(x, y)) { if (age >= 0 && age < NEW_WINDOW) away.push({ s, x, y }); if (off(x, y)) continue; }
       if (age >= 0 && age < NEW_WINDOW) {
         const f = age / NEW_WINDOW;
         ctx.globalAlpha = 0.55 * (1 - f);
@@ -200,6 +202,46 @@ function drawPoints() {
     if (h) { ctx.beginPath(); ctx.arc(h.x, h.y, h.r + 5, 0, 7); ctx.lineWidth = 2; ctx.strokeStyle = C.text; ctx.stroke(); }
   }
   drawLabels(labels);
+  drawAway(away);
+}
+// Visible map area: below the top buttons, above the time bar.
+function viewBox() {
+  const top = (document.querySelector('.top')?.getBoundingClientRect().bottom || 50) + 8;
+  const bar = document.querySelector('.bar').getBoundingClientRect().top - 10;
+  return [12, top, Wc - 12, Math.max(top + 60, bar)];
+}
+function outside(x, y) { const v = viewBox(); return x < v[0] || x > v[2] || y < v[1] || y > v[3]; }
+// Arrows at the edge pointing to new arrivals that are off screen; tap one to go there.
+let awayMarks = [];
+function drawAway(list) {
+  awayMarks = [];
+  if (!list.length) return;
+  const v = viewBox(), cx = (v[0] + v[2]) / 2, cy = (v[1] + v[3]) / 2, m = 22;
+  for (const a of list) {
+    const dx = a.x - cx, dy = a.y - cy;
+    const sx = dx ? ((dx > 0 ? v[2] - m : v[0] + m) - cx) / dx : Infinity;
+    const sy = dy ? ((dy > 0 ? v[3] - m : v[1] + m) - cy) / dy : Infinity;
+    const f = Math.min(sx, sy);
+    const ex = cx + dx * f, ey = cy + dy * f;
+    const g = awayMarks.find(o => (o.x - ex) ** 2 + (o.y - ey) ** 2 < 34 * 34);
+    if (g) { g.items.push(a); continue; }
+    awayMarks.push({ x: ex, y: ey, ang: Math.atan2(dy, dx), items: [a] });
+  }
+  for (const o of awayMarks) {
+    ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.ang);
+    ctx.beginPath(); ctx.arc(0, 0, 13, 0, 7); ctx.fillStyle = C.modern; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = C.ring; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-3, -5.5); ctx.lineTo(-3, 5.5); ctx.closePath(); ctx.fillStyle = C.ring; ctx.fill();
+    ctx.restore();
+  }
+}
+function panTo(items) {
+  stop();
+  const xs = items.map(a => a.s.x), ys = items.map(a => a.s.y);
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const v = viewBox();
+  const tr = d3.zoomIdentity.translate((v[0] + v[2]) / 2 - mx * T.k, (v[1] + v[3]) / 2 - my * T.k).scale(T.k);
+  sel.transition().duration(500).call(zoom.transform, tr);
 }
 function off(x, y) { return x < -30 || y < -30 || x > Wc + 30 || y > Hc + 30; }
 function layerOn(s) {
@@ -475,6 +517,8 @@ $('infoBtn').onclick = () => $('about').showModal();
 // ---------- tapping the map ----------
 canvas.addEventListener('click', ev => {
   const x = ev.clientX, y = ev.clientY;
+  const mark = awayMarks.find(o => (o.x - x) ** 2 + (o.y - y) ** 2 < 26 * 26);
+  if (mark) { panTo(mark.items); return; }
   let best = null, bd = 24 * 24;
   for (let i = drawn.length - 1; i >= 0; i--) {
     const o = drawn[i]; const d = (o.x - x) ** 2 + (o.y - y) ** 2;
