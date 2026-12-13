@@ -1,5 +1,5 @@
 // Offline cache for Jantar Mantar in 3D. Bump VERSION when any file changes.
-const VERSION = 'jantar-mantar-v6';
+const VERSION = 'jantar-mantar-v7';
 const FILES = ['./', 'index.html', 'samrat.html', 'rashivalaya.html', 'jai-prakash.html', 'about.html',
   'css/site.css', 'js/astro.js', 'js/common.js', 'js/samrat.js', 'js/samrat-geom.js', 'js/rashivalaya.js',
   'js/rashi-geom.js', 'js/jai-prakash.js', 'vendor/three.module.min.js', 'vendor/OrbitControls.js',
