@@ -99,3 +99,5 @@ footer { color: var(--mute); font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 .mute { color: var(--mute); font-weight: 400; }
+
+.nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:1.05rem;color:#2b1d14;background:#f3e6d6}

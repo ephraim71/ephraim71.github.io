@@ -16,10 +16,20 @@ export const COLORS = {
 
 // A WebGL stage with orbit controls, a sun light and sky colours that follow the sun.
 export function createStage(el, { camPos, target, shadowExtent, near = 0.1, far = 1500, minDist = 1, maxDist = 300 }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  } catch (err) {
+    // No WebGL: keep the readings and controls working, show a note in place of the 3D view.
+    console.error(err);
+    const note = document.createElement('div');
+    note.className = 'nogl';
+    note.textContent = "This browser can't show the 3D view (WebGL is off or not supported). The readings below still work.";
+    renderer = { domElement: note, shadowMap: {}, setSize() {}, render() {}, noGL: true };
+  }
   el.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
