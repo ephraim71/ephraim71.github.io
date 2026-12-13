@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pangaea explorer</title>
+<meta name="description" content="An interactive map of the supercontinent Pangaea with today's countries placed where they sat about 250 million years ago. Pan and zoom like a web map, switch to a globe, and drag a time slider to watch the continents drift apart. Major cities are marked approximately. Shows mountain belts and fossils (Mesosaurus, Glossopteris, Lystrosaurus, Cynognathus) shared across continents, as evidence for continental drift.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2233">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Pangaea">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0b2233;--panel:light-dark(rgba(255,255,255,.94),rgba(16,30,42,.92));--ink:light-dark(#10202c,#eaf1f5);--mute:light-dark(#53626d,#9db0bd);--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));--acc:#ff8a3d;--sh:0 6px 24px rgba(0,0,0,.28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+#map:active{cursor:grabbing}
+.top{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(70px + env(safe-area-inset-right));display:flex;gap:8px;align-items:flex-start;z-index:5;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{background:var(--panel);border-radius:22px;padding:0 16px;height:44px;display:flex;align-items:center;font-weight:800;font-stretch:118%;font-size:17px;box-shadow:var(--sh);white-space:nowrap}
+.brand b{color:var(--acc);font-weight:800;margin-inline-start:6px}
+.search{position:relative;flex:0 1 380px}
+.search input{width:100%;height:44px;border:0;border-radius:22px;padding:0 18px 0 42px;background:var(--panel);box-shadow:var(--sh);font-size:16px}
+.search svg{position:absolute;left:15px;top:13px;opacity:.6}
+#res{list-style:none;margin:6px 0 0;padding:6px;background:var(--panel);border-radius:14px;box-shadow:var(--sh);max-height:50vh;overflow:auto}
+#res:empty{display:none}
+#res li{padding:9px 12px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#res li small{color:var(--mute)}
+#res li[aria-selected=true],#res li:hover{background:var(--line)}
+@media(max-width:600px){.brand{display:none}.search{flex:1}}
+</style>
+<canvas id="map" aria-label="Map of Pangaea"></canvas>
+<header class="top">
+ <div class="brand">Pangaea<b id="brandT">250 Ma</b></div>
+ <div class="search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <input id="q" type="search" placeholder="Search a country, city, fossil or mountain" autocomplete="off" aria-label="Search">
+  <ul id="res" role="listbox"></ul>
+ </div>
+</header>
+
+<style>
+.ctrl{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;z-index:5}
+.ctrl .grp{display:flex;flex-direction:column;background:var(--panel);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.ctrl button{width:48px;height:46px;border:0;background:none;display:grid;place-items:center;font-size:22px;font-weight:600}
+.ctrl .grp button+button{border-top:1px solid var(--line)}
+.ctrl button[aria-pressed=true]{color:var(--acc)}
+.ctrl button span{font-size:11px;font-weight:700}
+.panel{position:fixed;right:calc(66px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));background:var(--panel);border-radius:14px;box-shadow:var(--sh);padding:8px 6px;z-index:6;width:230px}
+.panel[hidden]{display:none}
+.panel h3{margin:4px 10px 6px;font-size:13px;color:var(--mute);font-weight:600}
+.panel label{display:flex;gap:10px;align-items:center;padding:0 10px;min-height:40px;border-radius:8px;cursor:pointer}
+.panel label:hover{background:var(--line)}
+.panel input{width:18px;height:18px;accent-color:var(--acc)}
+</style>
+<div class="ctrl">
+ <div class="grp">
+  <button id="zin" aria-label="Zoom in">+</button>
+  <button id="zout" aria-label="Zoom out">−</button>
+ </div>
+ <div class="grp">
+  <button id="home" aria-label="Fit Pangaea in view" title="Fit view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="mode" aria-label="Switch to globe" aria-pressed="false" title="Globe / map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+  <button id="lay" aria-label="Map layers" aria-expanded="false" title="Layers"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></button>
+ </div>
+</div>
+<div class="panel" id="layers" hidden>
+ <h3>Show on map</h3>
+ <label><input type="checkbox" data-l="labels" checked> Country names</label>
+ <label><input type="checkbox" data-l="cities" checked> Major cities</label>
+ <label><input type="checkbox" data-l="borders" checked> Borders</label>
+ <label><input type="checkbox" data-l="shelf" checked> Continental shelf</label>
+ <label><input type="checkbox" data-l="mountains" checked> Shared mountain belts</label>
+ <label><input type="checkbox" data-l="fossils" checked> Shared fossils</label>
+ <label><input type="checkbox" data-l="grid" checked> Latitude grid (of that time)</label>
+</div>
+
+<style>
+.card{position:fixed;z-index:7;background:var(--panel);box-shadow:var(--sh);border-radius:16px;padding:16px 18px 18px;left:calc(10px + env(safe-area-inset-left));top:64px;width:350px;max-height:calc(100% - 64px - var(--fh,150px) - 20px);overflow:auto}
+.card[hidden]{display:none}
+.card h2{margin:0 34px 2px 0;font-size:24px;line-height:1.1;font-weight:800;font-stretch:112%}
+.card .sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.card .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:20px;background:var(--line);font-size:20px;line-height:1}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 10px;font-size:14px}
+.card dt{color:var(--mute)}
+.card dd{margin:0;font-weight:600}
+.card p{margin:0 0 10px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.card .tags button{border:1px solid var(--line);background:none;border-radius:16px;padding:5px 11px;font-size:13px;min-height:32px}
+.card .big{font-size:30px;font-weight:800;font-stretch:115%;color:var(--acc);line-height:1}
+.card ul{margin:4px 0 10px;padding-left:18px;font-size:14px}
+.card .dot{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px;vertical-align:1px}
+@media(max-width:600px){.card{left:8px;right:8px;width:auto;top:auto;bottom:calc(var(--fh,150px) + 4px);max-height:36vh;padding:12px 14px 14px;font-size:14px}.card h2{font-size:20px}.card .big{font-size:24px}.card p{margin-bottom:8px}}
+</style>
+<aside class="card" id="card" hidden aria-live="polite"><button class="x" id="cx" aria-label="Close">×</button><div id="cb"></div></aside>
+
+<style>
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));pointer-events:none}
+.foot>*{pointer-events:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;background:var(--panel);box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:18px;height:36px;padding:0 13px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}
+.chips button i{width:11px;height:11px;border-radius:6px;display:block}
+.chips button[aria-pressed=true]{background:var(--acc);color:#1a0d02}
+.chips button[aria-pressed=true] i{box-shadow:0 0 0 2px #1a0d02}
+.time{background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:10px 14px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;max-width:980px;margin:0 auto}
+#play{width:48px;height:48px;border-radius:24px;border:0;background:var(--acc);color:#1a0d02;display:grid;place-items:center;grid-row:span 2}
+.tl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tl strong{font-size:26px;font-weight:800;font-stretch:118%;line-height:1}
+.tl span{color:var(--mute);font-size:14px}
+.tl em{font-style:normal;font-weight:600;font-size:14px}
+input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0;direction:rtl}
+.presets{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.presets button{flex:none;border:0;background:none;border-radius:8px;padding:6px 9px;font-size:13px;color:var(--mute);font-weight:600;min-height:32px}
+.presets button[aria-current=true]{background:var(--line);color:var(--ink)}
+.load{position:fixed;inset:0;display:grid;place-items:center;color:#cfe0ea;font-size:15px;z-index:9;text-align:center;background:#0b2233}
+.load b{display:block;font-size:30px;font-stretch:120%;margin-bottom:6px;color:#fff}
+.load[hidden]{display:none}
+.tip{position:fixed;z-index:4;pointer-events:none;background:rgba(10,20,28,.9);color:#fff;font-size:13px;padding:4px 9px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-140%)}
+.tip[hidden]{display:none}
+</style>
+<footer class="foot" id="foot">
+ <div class="chips" id="chips"></div>
+ <div class="time">
+  <button id="play" aria-label="Play drift animation"><svg id="pi" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+  <div class="tl"><strong id="tv">250 Ma</strong><em id="tp">Permian–Triassic</em><span id="ts">Pangaea is one supercontinent</span></div>
+  <input type="range" id="slider" min="0" max="300" step="1" value="250" aria-label="Millions of years ago">
+  <div class="presets" id="presets"></div>
+ </div>
+</footer>
+<div class="tip" id="tip" hidden></div>
+<div class="load" id="load"><div><b>Pangaea</b><span id="lp">Loading plate data…</span></div></div>
+
+<script src="d3.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const canvas = $('#map'), ctx = canvas.getContext('2d');
+const CONT = {na:['North America','#55b487'],sa:['South America','#a782db'],eu:['Europe','#5d8fe0'],af:['Africa','#e3b04f'],as:['Asia','#e06e5c'],oc:['Oceania','#e489bd'],an:['Antarctica','#c9d7df'],xx:['Other','#9aa']};
+const GOND_AS = new Set(['India','Sri Lanka','Bangladesh','Nepal','Bhutan','Pakistan','Saudi Arabia','Yemen','Oman','United Arab Emirates','Qatar','Kuwait','Bahrain','Jordan','Israel','Palestine','Lebanon','Syria','Iraq']);
+const CIMM = new Set(['Iran','Afghanistan','Turkey','Myanmar','Thailand','Malaysia','Laos','Tajikistan']);
+const PRESETS = [[300,'300 Ma'],[250,'Pangaea · 250'],[200,'Breakup · 200'],[150,'150 Ma'],[100,'100 Ma'],[66,'Dinosaurs end · 66'],[0,'Today']];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R = Math.PI/180, EARTH = 6371;
+const CITIES = [
+['Tokyo',139.69,35.69,1],['Delhi',77.21,28.61,1],['Shanghai',121.47,31.23,1],['São Paulo',-46.63,-23.55,1],['Mexico City',-99.13,19.43,1],
+['Cairo',31.24,30.04,1],['Mumbai',72.88,19.08,1],['Beijing',116.41,39.90,1],['Dhaka',90.41,23.81,2],['Osaka',135.50,34.69,2],
+['New York',-74.01,40.71,1],['Karachi',67.01,24.86,2],['Buenos Aires',-58.38,-34.60,1],['Istanbul',28.98,41.01,1],['Kolkata',88.36,22.57,2],
+['Lagos',3.38,6.52,1],['Manila',120.98,14.60,2],['Rio de Janeiro',-43.17,-22.91,2],['Moscow',37.62,55.76,1],['Paris',2.35,48.86,1],
+['London',-0.13,51.51,1],['Lima',-77.04,-12.05,2],['Bengaluru',77.59,12.97,2],['Chennai',80.27,13.08,2],['Hyderabad',78.49,17.39,3],
+['Bangkok',100.50,13.76,2],['Jakarta',106.85,-6.21,1],['Seoul',126.98,37.57,2],['Tehran',51.39,35.69,2],['Kinshasa',15.27,-4.44,2],
+['Los Angeles',-118.24,34.05,1],['Chicago',-87.63,41.88,2],['Toronto',-79.38,43.65,2],['Vancouver',-123.12,49.28,3],['Houston',-95.37,29.76,3],
+['Miami',-80.19,25.76,3],['Bogotá',-74.07,4.71,2],['Santiago',-70.67,-33.45,2],['Caracas',-66.90,10.48,3],['Quito',-78.47,-0.18,3],
+['Montevideo',-56.16,-34.90,3],['Recife',-34.88,-8.05,3],['Manaus',-60.02,-3.12,3],['Anchorage',-149.90,61.22,3],['Havana',-82.37,23.11,3],
+['Madrid',-3.70,40.42,2],['Lisbon',-9.14,38.72,3],['Rome',12.50,41.90,2],['Berlin',13.40,52.52,2],['Athens',23.73,37.98,3],
+['Stockholm',18.07,59.33,3],['Oslo',10.75,59.91,3],['Reykjavík',-21.94,64.15,3],['Dublin',-6.26,53.35,3],['Edinburgh',-3.19,55.95,3],
+['Kyiv',30.52,50.45,3],['Warsaw',21.01,52.23,3],['Casablanca',-7.59,33.57,2],['Dakar',-17.47,14.72,3],['Accra',-0.19,5.60,3],
+['Addis Ababa',38.74,9.03,2],['Nairobi',36.82,-1.29,2],['Dar es Salaam',39.28,-6.79,3],['Luanda',13.23,-8.84,3],['Johannesburg',28.05,-26.20,1],
+['Cape Town',18.42,-33.92,2],['Windhoek',17.08,-22.56,3],['Antananarivo',47.52,-18.88,3],['Khartoum',32.53,15.50,3],['Riyadh',46.68,24.71,2],
+['Dubai',55.27,25.20,2],['Baghdad',44.37,33.31,3],['Kabul',69.21,34.56,3],['Tashkent',69.24,41.30,3],['Almaty',76.89,43.24,3],
+['Novosibirsk',82.92,55.03,3],['Yakutsk',129.73,62.03,3],['Vladivostok',131.89,43.12,3],['Ulaanbaatar',106.91,47.89,3],['Lhasa',91.17,29.65,3],
+['Kathmandu',85.32,27.72,3],['Colombo',79.86,6.93,3],['Yangon',96.20,16.87,3],['Hanoi',105.85,21.03,3],['Singapore',103.82,1.35,2],
+['Hong Kong',114.17,22.32,2],['Taipei',121.57,25.03,3],['Sydney',151.21,-33.87,1],['Melbourne',144.96,-37.81,2],['Perth',115.86,-31.95,2],
+['Darwin',130.84,-12.46,3],['Auckland',174.76,-36.85,2],['Wellington',174.78,-41.29,3],['Port Moresby',147.18,-9.44,3],['Nuuk',-51.72,64.18,3],
+['McMurdo Station',166.67,-77.85,3]
+];
+
+let D, plates = {}, pieces = [], crust = [], countries = [], mountains = [], fossils = [], cities = [];
+const S = {t:250, mode:'flat', layers:{labels:1,cities:1,borders:1,shelf:1,mountains:1,fossils:1,grid:1}, sel:null, focusFossil:null, rot:[-25,12], gk:1};
+let W = 0, H = 0, dpr = 1, tf = d3.zoomIdentity, base = {s:1,x:0,y:0};
+const proj = {flat: d3.geoEquirectangular().precision(0), globe: d3.geoOrthographic().precision(0.8).clipAngle(90)};
+let P = proj.flat;
+const path = d3.geoPath(P, ctx);
+
+/* ---------- loading ---------- */
+async function load(){
+  const r = await fetch('pangaea.json');
+  const rd = r.body.getReader(); const parts = []; let n = 0;
+  for(;;){ const {done, value} = await rd.read(); if(done) break; parts.push(value); n += value.length; $('#lp').textContent = `Loading plate data… ${(n/1048576).toFixed(1)} MB`; }
+  const buf = new Uint8Array(n); let o = 0; for(const p of parts){ buf.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+function vec(lon, lat){ const a = lon*R, b = lat*R, c = Math.cos(b); return [c*Math.cos(a), c*Math.sin(a), Math.sin(b)]; }
+function prepRing(r){
+  if(r.length && (r[0][0] !== r[r.length-1][0] || r[0][1] !== r[r.length-1][1])) r = r.concat([r[0]]);
+  if(d3.geoArea({type:'Polygon', coordinates:[r]}) > 2*Math.PI) r = r.slice().reverse();
+  const v = new Float64Array(r.length*3);
+  r.forEach((p, i) => { const q = vec(p[0], p[1]); v[i*3] = q[0]; v[i*3+1] = q[1]; v[i*3+2] = q[2]; });
+  return {v, n:r.length, out:new Array(r.length), area:d3.geoArea({type:'Polygon', coordinates:[r]}), cen:d3.geoCentroid({type:'Polygon', coordinates:[r]})};
+}
+
+function prep(){
+  D.times.forEach((t, i) => {});
+  for(const k in D.rot) plates[k] = {q:D.rot[k], cur:[1,0,0,0]};
+  crust = D.crust.map(c => ({pid:c.p, age:c.a, ...prepRing(c.r)}));
+  countries = D.countries.map(c => {
+    const C = {name:c.n, cont:c.c, pieces:c.k.map(k => ({pid:k.p, age:k.a, ...prepRing(k.r)}))};
+    C.area = d3.sum(C.pieces, p => p.area);
+    C.main = C.pieces.reduce((a, b) => b.area > a.area ? b : a);
+    C.cv = vec(...C.main.cen);
+    C.side = c.c === 'na' || c.c === 'eu' ? 'Laurasia' : c.c === 'as' ? (GOND_AS.has(c.n) ? 'Gondwana' : CIMM.has(c.n) ? 'Cimmerian blocks (rifted off Gondwana)' : 'Laurasia') : c.c === 'xx' ? '—' : 'Gondwana';
+    return C;
+  }).sort((a, b) => b.area - a.area);
+  countries.forEach(C => C.pieces.forEach(p => p.C = C));
+  mountains = D.mountains.map(m => ({...m, v:m.pts.map(p => [vec(p[0], p[1]), String(p[2])]), out:[]}));
+  fossils = D.fossils.map(f => ({...f, s:f.sites.map(s => ({v:vec(s[0], s[1]), pid:String(s[2]), name:s[3], ll:[s[0], s[1]], out:null}))}));
+  // where things are today
+  // point-in-piece test on today's outline, with a cheap bounding-box filter first
+  const inPiece = (p, ll) => {
+    if(!p.bb){ p.ll = ringLL(p); let x0 = 180, x1 = -180, y0 = 90, y1 = -90; for(const [x, y] of p.ll){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; } p.bb = x1 - x0 > 180 ? [-180, y0, 180, y1] : [x0, y0, x1, y1]; }
+    const b = p.bb; if(ll[0] < b[0] - .01 || ll[0] > b[2] + .01 || ll[1] < b[1] - .01 || ll[1] > b[3] + .01) return false;
+    return d3.geoContains({type:'Polygon', coordinates:[p.ll]}, ll);
+  };
+  const inCountry = ll => countries.find(C => C.pieces.some(p => inPiece(p, ll)));
+  fossils.forEach(f => f.s.forEach(s => { const C = inCountry(s.ll); s.C = C; if(C){ (C.fos ||= new Set()).add(f); } }));
+  const allPieces = countries.flatMap(C => C.pieces);
+  cities = CITIES.map(([name, lon, lat, tier]) => {
+    const v = vec(lon, lat);
+    let piece = allPieces.find(p => inPiece(p, [lon, lat]));
+    if(!piece){ let best = -2; for(const p of allPieces) for(let j = 0; j < p.n; j++){ const d = p.v[j*3]*v[0] + p.v[j*3+1]*v[1] + p.v[j*3+2]*v[2]; if(d > best){ best = d; piece = p; } } }
+    return {name, tier, ll:[lon, lat], v, piece, C:piece.C, pid:String(piece.pid), out:null};
+  });
+  mountains.forEach(m => m.pts.forEach(p => { const C = inCountry([p[0], p[1]]); if(C){ (C.mts ||= new Set()).add(m.group); (m.cs ||= new Set()).add(C.name); } }));
+}
+function ringLL(p){ const a = []; for(let i = 0; i < p.n; i++){ const x = p.v[i*3], y = p.v[i*3+1], z = p.v[i*3+2]; a.push([Math.atan2(y, x)/R, Math.asin(Math.max(-1, Math.min(1, z)))/R]); } return a; }
+
+/* ---------- rotation ---------- */
+function slerp(a, b, f){
+  let d = a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3], s = 1;
+  if(d < 0){ d = -d; s = -1; }
+  let k0, k1;
+  if(d > 0.9995){ k0 = 1-f; k1 = f; }
+  else { const th = Math.acos(d), sn = Math.sin(th); k0 = Math.sin((1-f)*th)/sn; k1 = Math.sin(f*th)/sn; }
+  const q = [k0*a[0]+s*k1*b[0], k0*a[1]+s*k1*b[1], k0*a[2]+s*k1*b[2], k0*a[3]+s*k1*b[3]];
+  const n = Math.hypot(...q); return q.map(x => x/n);
+}
+function rot(q, x, y, z){
+  const w = q[0], ux = q[1], uy = q[2], uz = q[3];
+  let tx = 2*(uy*z-uz*y), ty = 2*(uz*x-ux*z), tz = 2*(ux*y-uy*x);
+  const rx = x + w*tx + (uy*tz-uz*ty), ry = y + w*ty + (uz*tx-ux*tz), rz = z + w*tz + (ux*ty-uy*tx);
+  return [Math.atan2(ry, rx)/R, Math.asin(Math.max(-1, Math.min(1, rz)))/R];
+}
+const Q = pid => (plates[pid] || plates['0']).cur;
+function setTime(t){
+  S.t = t;
+  const T = D.times, step = T[1]-T[0];
+  const i = Math.min(T.length-2, Math.floor(t/step)), f = (t - T[i])/step;
+  for(const k in plates){ const p = plates[k]; p.cur = slerp(p.q[i], p.q[i+1], f); }
+  const doRing = p => { p.hide = p.age != null && p.age < t; if(p.hide) return; const q = Q(p.pid), v = p.v; for(let j = 0; j < p.n; j++) p.out[j] = rot(q, v[j*3], v[j*3+1], v[j*3+2]); p.g = {type:'Polygon', coordinates:[p.out]}; };
+  crust.forEach(doRing);
+  countries.forEach(C => { C.pieces.forEach(doRing); C.lab = C.main.hide ? null : rot(Q(C.main.pid), ...C.cv); });
+  mountains.forEach(m => { m.out = m.v.map(([v, pid]) => rot(Q(pid), ...v)); m.g = {type:'LineString', coordinates:m.out}; });
+  fossils.forEach(f => f.s.forEach(s => s.out = rot(Q(s.pid), ...s.v)));
+  cities.forEach(c => c.out = c.piece.hide ? null : rot(Q(c.pid), ...c.v));
+  S.ready = 1; updTimeUI(); draw();
+  if(S.sel) showCard(S.sel, true);
+}
+
+/* ---------- view ---------- */
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W*dpr; canvas.height = H*dpr;
+  base.s = Math.min(W/(2*Math.PI), H/Math.PI) * 0.98; base.x = W/2; base.y = H/2;
+  document.documentElement.style.setProperty('--fh', $('#foot').offsetHeight + 'px');
+  zoom.extent([[0,0],[W,H]]);
+  applyView(); draw();
+}
+function applyView(){
+  if(S.mode === 'flat'){
+    P = proj.flat.scale(base.s*tf.k).translate([tf.x + tf.k*base.x, tf.y + tf.k*base.y]).rotate([0,0]);
+  } else {
+    const fh = $('#foot').offsetHeight, ah = H - fh - 60;
+    P = proj.globe.scale(Math.min(W - 20, ah)*0.48*S.gk).translate([W/2, 60 + ah/2]).rotate(S.rot);
+  }
+  path.projection(P);
+}
+const zoom = d3.zoom().scaleExtent([1, 60]).on('zoom', e => {
+  if(S.mode === 'flat'){ tf = e.transform; }
+  else {
+    const t = e.transform;
+    if(e.sourceEvent && Math.abs(t.k - tf.k) < 1e-9){
+      const sens = 57.3 / P.scale();
+      S.rot = [S.rot[0] + (t.x - tf.x)*sens, Math.max(-90, Math.min(90, S.rot[1] - (t.y - tf.y)*sens)), 0];
+    }
+    S.gk = Math.max(0.6, Math.min(25, t.k));
+    tf = t;
+  }
+  applyView(); schedule();
+});
+d3.select(canvas).call(zoom).on('dblclick.zoom', null);
+canvas.addEventListener('dblclick', e => d3.select(canvas).transition().duration(300).call(zoom.scaleBy, 2, [e.clientX, e.clientY]));
+let raf = 0; function schedule(){ if(!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
+
+function visible(ll){ return S.mode === 'flat' || d3.geoDistance(ll, [-S.rot[0], -S.rot[1]]) < Math.PI/2 - 0.02; }
+
+/* ---------- draw ---------- */
+const grat = d3.geoGraticule().step([30, 15])();
+const equator = {type:'LineString', coordinates:[[-180,0],[-90,0],[0,0],[90,0],[180,0]]};
+function draw(){
+  if(!D || !S.ready) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#081a27'; ctx.fillRect(0, 0, W, H);
+  const k = S.mode === 'flat' ? tf.k : S.gk;
+  // ocean
+  ctx.beginPath(); path({type:'Sphere'});
+  const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W, H)*0.8*k);
+  g.addColorStop(0, '#174a68'); g.addColorStop(1, '#0d3048');
+  ctx.fillStyle = S.mode === 'flat' ? '#123d59' : g; ctx.fill();
+  if(S.layers.grid){
+    ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(160,210,235,.14)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); path(equator); ctx.strokeStyle = 'rgba(255,200,120,.45)'; ctx.setLineDash([6,5]); ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+  }
+  if(S.layers.shelf){
+    ctx.beginPath(); for(const p of crust) if(!p.hide) path(p.g);
+    ctx.fillStyle = '#2b6383'; ctx.fill(); ctx.strokeStyle = '#2b6383'; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+  // countries batched by continent, one path computation reused for borders
+  const dim = !!S.focusFossil || (S.sel && S.sel.type === 'mgroup');
+  const cp = {}; for(const c in CONT) cp[c] = new Path2D();
+  for(const C of countries){ path.context(cp[C.cont]); for(const p of C.pieces) if(!p.hide) path(p.g); }
+  path.context(ctx);
+  ctx.globalAlpha = dim ? 0.55 : 1;
+  for(const c in CONT){ ctx.fillStyle = CONT[c][1]; ctx.fill(cp[c]); }
+  ctx.globalAlpha = 1;
+  if(S.layers.borders){ ctx.strokeStyle = 'rgba(20,30,40,.45)'; ctx.lineWidth = k > 4 ? 0.9 : 0.6; for(const c in CONT) if(c !== 'an') ctx.stroke(cp[c]); }
+  if(S.sel && S.sel.type === 'country'){
+    const C = S.sel.C;
+    ctx.beginPath(); for(const p of C.pieces) if(!p.hide) path(p.g);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+  // ocean names
+  if(S.t >= 170 && S.layers.labels){
+    ctx.font = `italic 600 ${Math.round(13 + 3*Math.min(k, 3))}px Archivo, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(190,225,245,.6)';
+    for(const [n, ll] of [['P a n t h a l a s s a', [-125, 8]], ['T e t h y s', [92, 6]]]) if(visible(ll)){ const p = P(ll); ctx.fillText(n, p[0], p[1]); }
+  }
+  if(S.layers.mountains) drawMountains(k);
+  if(S.layers.fossils) drawFossils(k);
+  const boxes = [];
+  if(S.layers.labels) drawLabels(k, boxes);
+  if(S.layers.cities) drawCities(k, boxes);
+  if(S.mode === 'globe'){ ctx.beginPath(); path({type:'Sphere'}); ctx.strokeStyle = 'rgba(160,210,235,.5)'; ctx.lineWidth = 1.5; ctx.stroke(); }
+}
+
+function drawMountains(k){
+  const selG = S.sel && S.sel.type === 'mgroup' ? S.sel.g : null;
+  for(const m of mountains){
+    const on = !S.focusFossil && (!selG || selG === m.group);
+    ctx.beginPath(); path(m.g);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = on ? 'rgba(40,20,5,.85)' : 'rgba(40,20,5,.3)'; ctx.lineWidth = (selG === m.group ? 9 : 5) + Math.min(k, 6)*0.6; ctx.stroke();
+    ctx.strokeStyle = on ? (selG === m.group ? '#ffd28a' : '#c98d4b') : 'rgba(201,141,75,.35)'; ctx.lineWidth = (selG === m.group ? 5 : 3.5) + Math.min(k, 6)*0.4;
+    ctx.setLineDash([2, 5]); ctx.stroke(); ctx.setLineDash([]);
+    // triangles
+    if(on){
+      ctx.fillStyle = selG === m.group ? '#ffd28a' : '#e0a865';
+      const pts = m.out.filter(visible).map(P);
+      for(let i = 0; i < pts.length; i++){ const [x, y] = pts[i]; const s = 2.5 + Math.min(k, 6)*0.9; ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s*0.9, y + s*0.6); ctx.lineTo(x - s*0.9, y + s*0.6); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(40,20,5,.8)'; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+  }
+}
+
+function drawFossils(k){
+  const showZones = S.t >= 170;
+  for(const f of fossils){
+    const on = !S.focusFossil || S.focusFossil === f;
+    if(!on && S.focusFossil) continue;
+    if(showZones && S.focusFossil === f){
+      const pts = f.s.filter((s, i) => !(f.hx || []).includes(i)).map(s => s.out);
+      if(pts.every(visible)){
+        const pp = pts.map(P); const hull = pp.length > 2 ? d3.polygonHull(pp) : pp;
+        if(hull && hull.length){
+          ctx.beginPath(); hull.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath();
+          ctx.globalAlpha = S.focusFossil ? 0.32 : 0.2; ctx.fillStyle = f.color; ctx.fill();
+          ctx.lineJoin = 'round'; ctx.lineWidth = 14 + 3*Math.min(k, 6); ctx.strokeStyle = f.color; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+      }
+    }
+  }
+  for(const f of fossils){
+    if(S.focusFossil && S.focusFossil !== f) continue;
+    for(const s of f.s){
+      if(!visible(s.out)) continue;
+      const [x, y] = P(s.out), r = 4 + Math.min(k, 8)*0.5 + (S.sel && S.sel.site === s ? 3 : 0);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = f.color; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = S.sel && S.sel.site === s ? '#fff' : '#10202c'; ctx.stroke();
+    }
+  }
+}
+
+function cityTier(){ const s = P.scale(); return s >= 1500 ? 3 : s >= 700 ? 2 : s >= 330 ? 1 : 0; }
+function drawCities(k, boxes){
+  const maxT = cityTier(), selC = S.sel && S.sel.type === 'city' ? S.sel.c : null;
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  const list = cities.filter(c => c.out && (c.tier <= maxT || c === selC)).sort((a, b) => (b === selC) - (a === selC) || a.tier - b.tier);
+  for(const c of list){
+    if(!visible(c.out)) continue;
+    const [x, y] = P(c.out); if(x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
+    const isSel = c === selC, r = isSel ? 5 : c.tier === 1 ? 3.6 : 3;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = isSel ? '#ff8a3d' : '#fff'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = '#10202c'; ctx.stroke();
+    const fs = isSel ? 14 : c.tier === 1 ? 13 : 12;
+    ctx.font = `${isSel ? 800 : c.tier === 1 ? 700 : 600} ${fs}px Archivo, sans-serif`;
+    const w = ctx.measureText(c.name).width, b = [x + r + 3, y - fs/2 - 1, x + r + 5 + w, y + fs/2 + 1];
+    if(!isSel && boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+    boxes.push(b);
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,20,28,.8)'; ctx.strokeText(c.name, x + r + 4, y);
+    ctx.fillStyle = isSel ? '#ffd2b0' : '#f4f7f9'; ctx.fillText(c.name, x + r + 4, y);
+  }
+}
+function drawLabels(k, boxes){
+  const scale = P.scale();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const list = countries.filter(C => C.lab);
+  if(S.sel && S.sel.type === 'country') { list.splice(list.indexOf(S.sel.C), 1); list.unshift(S.sel.C); }
+  for(const C of list){
+    if(!visible(C.lab)) continue;
+    const size = Math.sqrt(C.main.area)*scale;
+    const isSel = S.sel && S.sel.C === C;
+    if(size < 34 && !isSel) continue;
+    const fs = isSel ? 15 : Math.max(11, Math.min(16, 9 + size/40));
+    ctx.font = `${isSel ? 800 : 600} ${fs}px Archivo, sans-serif`;
+    const [x, y] = P(C.lab); if(x < -50 || x > W + 50 || y < -20 || y > H + 20) continue;
+    const w = ctx.measureText(C.name).width, b = [x - w/2 - 3, y - fs/2 - 2, x + w/2 + 3, y + fs/2 + 2];
+    if(!isSel && boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+    boxes.push(b);
+    ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(10,20,28,.75)'; ctx.strokeText(C.name, x, y);
+    ctx.fillStyle = '#fff'; ctx.fillText(C.name, x, y);
+  }
+}
+
+/* ---------- interaction ---------- */
+function hit(px, py){
+  const ll = P.invert([px, py]); if(!ll || !visible(ll)) return null;
+  if(S.layers.cities){
+    const maxT = cityTier(); let best = null, bd = 12;
+    for(const c of cities){ if(!c.out || c.tier > maxT || !visible(c.out)) continue; const p = P(c.out), d = Math.hypot(p[0]-px, p[1]-py); if(d < bd){ bd = d; best = {type:'city', c}; } }
+    if(best) return best;
+  }
+  if(S.layers.fossils){
+    let best = null, bd = 16;
+    for(const f of fossils){ if(S.focusFossil && S.focusFossil !== f) continue; for(const s of f.s){ if(!visible(s.out)) continue; const p = P(s.out), d = Math.hypot(p[0]-px, p[1]-py); if(d < bd){ bd = d; best = {type:'fossil', f, site:s}; } } }
+    if(best) return best;
+  }
+  if(S.layers.mountains){
+    for(const m of mountains){
+      const pts = m.out.filter(visible).map(P);
+      for(let i = 1; i < pts.length; i++) if(segDist(px, py, pts[i-1], pts[i]) < 10) return {type:'mgroup', g:m.group, m};
+    }
+  }
+  for(let i = countries.length - 1; i >= 0; i--){ const C = countries[i]; for(const p of C.pieces) if(!p.hide && d3.geoContains(p.g, ll)) return {type:'country', C}; }
+  return null;
+}
+function segDist(x, y, a, b){ const dx = b[0]-a[0], dy = b[1]-a[1], l = dx*dx + dy*dy; let t = l ? ((x-a[0])*dx + (y-a[1])*dy)/l : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(x - a[0] - t*dx, y - a[1] - t*dy); }
+
+let down = null;
+canvas.addEventListener('pointerdown', e => down = [e.clientX, e.clientY, Date.now()]);
+canvas.addEventListener('pointerup', e => {
+  if(!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); const dt = Date.now() - down[2]; down = null;
+  if(moved > 6 || dt > 600) return;
+  const h = hit(e.clientX, e.clientY);
+  closePanels();
+  if(h){ if(h.type === 'mgroup') S.focusFossil = null; select(h); } else { S.sel = null; S.focusFossil = null; $('#card').hidden = true; updChips(); draw(); }
+});
+const tip = $('#tip');
+canvas.addEventListener('pointermove', e => {
+  if(e.pointerType !== 'mouse' || e.buttons){ tip.hidden = true; return; }
+  const h = hit(e.clientX, e.clientY);
+  if(!h){ tip.hidden = true; canvas.style.cursor = ''; return; }
+  tip.textContent = h.type === 'city' ? `${h.c.name}, ${h.c.C.name}` : h.type === 'country' ? h.C.name : h.type === 'fossil' ? `${h.f.name} · ${h.site.name}` : h.m.name;
+  tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.hidden = false; canvas.style.cursor = 'pointer';
+});
+canvas.addEventListener('pointerleave', () => tip.hidden = true);
+
+function select(h, fly){
+  S.sel = h;
+  if(h.type === 'fossil') S.focusFossil = h.f;
+  if(h.type === 'fossilAll') S.focusFossil = h.f;
+  updChips(); showCard(h); draw();
+  if(fly) flyTo(h);
+}
+
+const fmtLat = v => `${Math.abs(v).toFixed(0)}°${v >= 0 ? 'N' : 'S'}`;
+const ma = t => t < 0.5 ? 'today' : `${Math.round(t)} million years ago`;
+function showCard(h, quiet){
+  const cb = $('#cb'); let html = '';
+  if(h.type === 'country'){
+    const C = h.C, then = C.lab, now = C.main.cen;
+    const dist = then ? Math.round(d3.geoDistance(then, now)*EARTH/100)*100 : null;
+    html = `<h2>${esc(C.name)}</h2><div class="sub"><span class="dot" style="background:${CONT[C.cont][1]}"></span>${esc(CONT[C.cont][0])} today</div>`;
+    if(!then) html += `<p>This land had not formed yet ${esc(ma(S.t))}. It is younger crust, so it does not appear on the map at this time.</p>`;
+    else {
+      if(S.t >= 0.5) html += `<div class="big">${dist.toLocaleString()} km</div><p style="color:var(--mute);font-size:14px;margin-top:4px">how far its centre has moved since ${esc(ma(S.t))}</p>`;
+      html += `<dl>${S.t >= 0.5 ? `<dt>Latitude then</dt><dd>${fmtLat(then[1])}</dd>` : ''}<dt>Latitude today</dt><dd>${fmtLat(now[1])}</dd>${S.t >= 180 ? `<dt>Part of</dt><dd>${esc(C.side)}</dd>` : ''}</dl>`;
+    }
+    const fos = C.fos ? [...C.fos] : [], mts = C.mts ? [...C.mts] : [];
+    if(fos.length || mts.length){
+      html += `<div class="sub" style="margin:8px 0 2px">Shared evidence found here</div><div class="tags">`;
+      html += fos.map(f => `<button data-f="${f.id}"><span class="dot" style="background:${f.color}"></span>${esc(f.name)}</button>`).join('');
+      html += mts.map(g => `<button data-g="${g}">▲ ${esc(D.mgroups[g].name)}</button>`).join('') + `</div>`;
+    }
+  } else if(h.type === 'fossil' || h.type === 'fossilAll'){
+    const f = h.f;
+    const lands = [...new Set(f.s.map(s => s.C ? s.C.name : null).filter(Boolean))];
+    html = `<h2><span class="dot" style="background:${f.color};width:14px;height:14px;border-radius:7px"></span>${esc(f.name)}</h2><div class="sub">${esc(f.kind)} · ${esc(f.age)}</div>`;
+    if(h.site) html += `<p><strong>${esc(h.site.name)}</strong></p>`;
+    html += `<p>${esc(f.note)}</p><div class="sub" style="margin-bottom:2px">Found today in</div><div class="tags">${lands.map(n => `<button data-c="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+    if(S.t < 170) html += `<p style="margin-top:12px;font-size:14px;color:var(--mute)">Slide back past 170 Ma to see these sites close up into one zone.</p>`;
+  } else if(h.type === 'city'){
+    const c = h.c, then = c.out, now = c.ll;
+    html = `<h2>${esc(c.name)}</h2><div class="sub"><span class="dot" style="background:${CONT[c.C.cont][1]}"></span>${esc(c.C.name)} today</div>`;
+    if(!then) html += `<p>The land under this city had not formed yet ${esc(ma(S.t))}.</p>`;
+    else {
+      if(S.t >= 0.5) html += `<div class="big">${(Math.round(d3.geoDistance(then, now)*EARTH/100)*100).toLocaleString()} km</div><p style="color:var(--mute);font-size:14px;margin-top:4px">how far this spot has moved since ${esc(ma(S.t))}</p>`;
+      html += `<dl>${S.t >= 0.5 ? `<dt>Latitude then</dt><dd>${fmtLat(then[1])}</dd>` : ''}<dt>Latitude today</dt><dd>${fmtLat(now[1])}</dd></dl>`;
+    }
+    html += `<div class="tags"><button data-c="${esc(c.C.name)}">${esc(c.C.name)}</button></div><p style="margin-top:10px;font-size:13px;color:var(--mute)">City positions are approximate: a modern city placed on its ancient plate.</p>`;
+  } else if(h.type === 'mgroup'){
+    const G = D.mgroups[h.g], ms = mountains.filter(m => m.group === h.g);
+    html = `<h2>${esc(G.name)}</h2><div class="sub">Formed ${esc(G.when)}</div><p>${esc(G.text)}</p><div class="sub" style="margin-bottom:2px">Pieces today</div><ul>${ms.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul>`;
+    if(S.t < 180) html += `<p style="font-size:14px;color:var(--mute)">Slide back to Pangaea (250 Ma) to see the pieces line up.</p>`;
+  }
+  cb.innerHTML = html; $('#card').hidden = false;
+  cb.querySelectorAll('[data-f]').forEach(b => b.onclick = () => select({type:'fossilAll', f:fossils.find(f => f.id === b.dataset.f)}, true));
+  cb.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.focusFossil = null; select({type:'mgroup', g:b.dataset.g}, true); });
+  cb.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.focusFossil = null; select({type:'country', C:countries.find(C => C.name === b.dataset.c)}, true); });
+}
+$('#cx').onclick = () => { S.sel = null; S.focusFossil = null; $('#card').hidden = true; updChips(); draw(); };
+
+/* ---------- fly ---------- */
+function targetLL(h){
+  if(h.type === 'country') return h.C.pieces.filter(p => !p.hide).flatMap(p => p.out);
+  if(h.type === 'city') return h.c.out ? [h.c.out] : null;
+  if(h.type === 'fossil' || h.type === 'fossilAll') return h.f.s.map(s => s.out);
+  if(h.type === 'mgroup') return mountains.filter(m => m.group === h.g).flatMap(m => m.out);
+  return null;
+}
+function flyTo(h){
+  const pts = h === 'all' ? null : targetLL(h);
+  if(h !== 'all' && (!pts || !pts.length)) return;
+  const footH = $('#foot').offsetHeight, topH = 64, cardW = !$('#card').hidden && W > 600 ? 370 : 0;
+  const cardH = !$('#card').hidden && W <= 600 ? Math.min(H*0.36, $('#card').offsetHeight) + 4 : 0;
+  const box = [cardW + 20, topH, W - 70, H - footH - cardH - 10];
+  if(S.mode === 'flat'){
+    const bp = d3.geoEquirectangular().scale(base.s).translate([base.x, base.y]);
+    let x0, y0, x1, y1;
+    if(h === 'all'){ const xy = countries.slice(0, 60).filter(C => C.lab).map(C => bp(C.lab)); x0 = d3.min(xy, d => d[0]); x1 = d3.max(xy, d => d[0]); y0 = d3.min(xy, d => d[1]); y1 = d3.max(xy, d => d[1]); const px = (x1-x0)*0.12, py = (y1-y0)*0.1; x0 -= px; x1 += px; y0 -= py; y1 += py; }
+    else { const xy = pts.map(bp); x0 = d3.min(xy, d => d[0]); x1 = d3.max(xy, d => d[0]); y0 = d3.min(xy, d => d[1]); y1 = d3.max(xy, d => d[1]); }
+    const bw = Math.max(x1 - x0, 4), bh = Math.max(y1 - y0, 4);
+    const kw = (box[2]-box[0])/bw, kh = (box[3]-box[1])/bh;
+    let k = (h === 'all' && kh > kw ? Math.min(kh, kw*1.45) : Math.min(kw, kh)) * 0.9;
+    k = Math.max(1, Math.min(h === 'all' ? 20 : h.type === 'country' ? 14 : 6, k));
+    if(h !== 'all' && h.type === 'city') k = Math.min(14, Math.max(4, 800/base.s));
+    const cx = (x0 + x1)/2, cy = (y0 + y1)/2;
+    const t = d3.zoomIdentity.translate((box[0]+box[2])/2 - k*cx, (box[1]+box[3])/2 - k*cy).scale(k);
+    d3.select(canvas).transition().duration(750).call(zoom.transform, t);
+  } else {
+    const c = h === 'all' ? [30, -15] : d3.geoCentroid({type:'MultiPoint', coordinates:pts});
+    const r0 = S.rot.slice(), r1 = [-c[0], -c[1], 0];
+    if(r1[0] - r0[0] > 180) r1[0] -= 360; if(r0[0] - r1[0] > 180) r1[0] += 360;
+    let spread = h === 'all' ? 1.6 : d3.max(pts, p => d3.geoDistance(p, c));
+    const gk0 = S.gk, gk1 = Math.max(0.9, Math.min(10, 1.1/Math.max(0.12, Math.sin(Math.min(1.5, spread*1.25)))));
+    d3.select(canvas).transition().duration(800).tween('fly', () => tt => { const e = d3.easeCubicInOut(tt); S.rot = [r0[0] + (r1[0]-r0[0])*e, r0[1] + (r1[1]-r0[1])*e, 0]; S.gk = gk0 + (gk1-gk0)*e; applyView(); draw(); })
+      .on('end', () => { tf = d3.zoomIdentity.scale(S.gk); canvas.__zoom = tf; });
+  }
+}
+
+/* ---------- controls ---------- */
+$('#zin').onclick = () => { if(S.mode === 'flat') d3.select(canvas).transition().duration(300).call(zoom.scaleBy, 1.8); else { S.gk = Math.min(25, S.gk*1.6); tf = d3.zoomIdentity.scale(S.gk); canvas.__zoom = tf; applyView(); draw(); } };
+$('#zout').onclick = () => { if(S.mode === 'flat') d3.select(canvas).transition().duration(300).call(zoom.scaleBy, 1/1.8); else { S.gk = Math.max(0.6, S.gk/1.6); tf = d3.zoomIdentity.scale(S.gk); canvas.__zoom = tf; applyView(); draw(); } };
+$('#home').onclick = () => flyTo('all');
+$('#mode').onclick = () => {
+  S.mode = S.mode === 'flat' ? 'globe' : 'flat';
+  $('#mode').setAttribute('aria-pressed', S.mode === 'globe'); $('#mode').setAttribute('aria-label', S.mode === 'globe' ? 'Switch to flat map' : 'Switch to globe');
+  zoom.scaleExtent(S.mode === 'flat' ? [1, 60] : [0.6, 25]).translateExtent(S.mode === 'flat' ? [[-Infinity, -Infinity], [Infinity, Infinity]] : [[-Infinity, -Infinity], [Infinity, Infinity]]);
+  if(S.mode === 'globe'){ S.gk = 1; tf = d3.zoomIdentity; canvas.__zoom = tf; applyView(); draw(); }
+  else { tf = d3.zoomIdentity; canvas.__zoom = tf; applyView(); flyTo('all'); }
+  try{ localStorage.setItem('pg-mode', S.mode); }catch(e){}
+};
+function closePanels(){ $('#layers').hidden = true; $('#lay').setAttribute('aria-expanded', 'false'); $('#res').innerHTML = ''; }
+$('#lay').onclick = e => { e.stopPropagation(); const o = $('#layers').hidden; closePanels(); $('#layers').hidden = !o; $('#lay').setAttribute('aria-expanded', o); };
+document.querySelectorAll('#layers input').forEach(i => i.onchange = () => { S.layers[i.dataset.l] = i.checked ? 1 : 0; try{ localStorage.setItem('pg-layers', JSON.stringify(S.layers)); }catch(e){} draw(); });
+
+function period(t){
+  if(t > 298.9) return 'Carboniferous'; if(t > 251.9) return 'Permian'; if(t > 201.4) return 'Triassic'; if(t > 145) return 'Jurassic';
+  if(t > 66) return 'Cretaceous'; if(t > 23) return 'Paleogene'; if(t > 2.6) return 'Neogene'; return 'Quaternary';
+}
+function story(t){
+  if(t >= 280) return 'Pangaea is assembling';
+  if(t >= 200) return 'Pangaea is one supercontinent';
+  if(t >= 175) return 'Pangaea starts to rift; the central Atlantic opens';
+  if(t >= 130) return 'Laurasia and Gondwana drift apart';
+  if(t >= 90) return 'South America and Africa separate';
+  if(t >= 50) return 'India races north toward Asia';
+  if(t >= 5) return 'India hits Asia; the Himalaya rise';
+  return "Today's world";
+}
+function updTimeUI(){
+  const t = Math.round(S.t);
+  $('#tv').textContent = t === 0 ? 'Today' : `${t} Ma`; $('#brandT').textContent = t === 0 ? 'today' : `${t} Ma`;
+  $('#tp').textContent = t === 0 ? '' : period(S.t); $('#ts').textContent = story(S.t);
+  $('#slider').value = t;
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-current', +b.dataset.t === t));
+}
+$('#presets').innerHTML = PRESETS.map(([t, l]) => `<button data-t="${t}">${l}</button>`).join('');
+let anim = null;
+function animateTo(t1, dur){
+  if(anim) anim.stop();
+  const t0 = S.t; const d = dur || Math.min(1500, 300 + Math.abs(t1 - t0)*8);
+  anim = d3.timer(el => { const f = Math.min(1, el/d); setTime(t0 + (t1 - t0)*d3.easeCubicInOut(f)); if(f >= 1){ anim.stop(); anim = null; setPlay(false); } });
+}
+$('#presets').onclick = e => { const b = e.target.closest('button'); if(b) animateTo(+b.dataset.t); };
+let pend = null;
+$('#slider').oninput = e => { if(anim){ anim.stop(); anim = null; setPlay(false); } const first = pend == null; pend = +e.target.value; if(first) requestAnimationFrame(() => { const v = pend; pend = null; setTime(v); }); };
+function setPlay(on){ $('#pi').innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>'; $('#play').setAttribute('aria-label', on ? 'Pause' : 'Play drift animation'); }
+$('#play').onclick = () => {
+  if(anim){ anim.stop(); anim = null; setPlay(false); return; }
+  const from = S.t <= 1 ? 300 : S.t; if(S.t <= 1) setTime(300);
+  setPlay(true);
+  const d = from/300*14000;
+  anim = d3.timer(el => { const f = Math.min(1, el/d); setTime(from*(1 - f)); if(f >= 1){ anim.stop(); anim = null; setPlay(false); } });
+};
+addEventListener('keydown', e => {
+  if(e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  if(e.key === 'ArrowLeft' && e.target.type !== 'range') setTime(Math.min(300, S.t + 5));
+  if(e.key === 'ArrowRight' && e.target.type !== 'range') setTime(Math.max(0, S.t - 5));
+  if(e.key === 'Escape'){ closePanels(); $('#cx').click(); }
+});
+
+/* chips */
+function updChips(){
+  $('#chips').innerHTML = fossils.map(f => `<button data-f="${f.id}" aria-pressed="${S.focusFossil === f}"><i style="background:${f.color}"></i>${esc(f.name)}</button>`).join('')
+    + Object.entries(D.mgroups).map(([g, G]) => `<button data-g="${g}" aria-pressed="${!!(S.sel && S.sel.type === 'mgroup' && S.sel.g === g)}">▲ ${esc(G.name)}</button>`).join('');
+}
+$('#chips').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.getAttribute('aria-pressed') === 'true'){ $('#cx').click(); return; }
+  if(b.dataset.f){ S.layers.fossils = 1; select({type:'fossilAll', f:fossils.find(f => f.id === b.dataset.f)}, true); }
+  else { S.layers.mountains = 1; S.focusFossil = null; select({type:'mgroup', g:b.dataset.g}, true); }
+  document.querySelectorAll('#layers input').forEach(i => i.checked = !!S.layers[i.dataset.l]);
+};
+
+/* search */
+let hits = [], hi = 0;
+$('#q').oninput = () => {
+  const v = $('#q').value.trim().toLowerCase();
+  if(!v){ $('#res').innerHTML = ''; return; }
+  hits = [
+    ...countries.filter(C => C.name.toLowerCase().includes(v)).map(C => ({l:C.name, s:CONT[C.cont][0], h:{type:'country', C}})),
+    ...cities.filter(c => c.name.toLowerCase().includes(v)).map(c => ({l:c.name, s:`City · ${c.C.name}`, h:{type:'city', c}})),
+    ...fossils.filter(f => f.name.toLowerCase().includes(v)).map(f => ({l:f.name, s:'Fossil', h:{type:'fossilAll', f}})),
+    ...Object.entries(D.mgroups).filter(([g, G]) => G.name.toLowerCase().includes(v) || mountains.some(m => m.group === g && m.name.toLowerCase().includes(v))).map(([g, G]) => ({l:G.name, s:'Mountain belt', h:{type:'mgroup', g}}))
+  ].sort((a, b) => a.l.toLowerCase().indexOf(v) - b.l.toLowerCase().indexOf(v)).slice(0, 8);
+  hi = 0; renderHits();
+};
+function renderHits(){ $('#res').innerHTML = hits.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === hi}">${esc(x.l)}<small>${esc(x.s)}</small></li>`).join(''); }
+function pick(i){ const x = hits[i]; if(!x) return; $('#q').value = ''; $('#res').innerHTML = ''; $('#q').blur(); if(x.h.type === 'city') S.layers.cities = 1; else if(x.h.type !== 'country') S.layers[x.h.type === 'mgroup' ? 'mountains' : 'fossils'] = 1; if(x.h.type !== 'fossilAll') S.focusFossil = null; select(x.h, true); }
+$('#res').onclick = e => { const li = e.target.closest('li'); if(li) pick(+li.dataset.i); };
+$('#q').onkeydown = e => {
+  if(e.key === 'ArrowDown'){ hi = Math.min(hits.length - 1, hi + 1); renderHits(); e.preventDefault(); }
+  else if(e.key === 'ArrowUp'){ hi = Math.max(0, hi - 1); renderHits(); e.preventDefault(); }
+  else if(e.key === 'Enter') pick(hi);
+};
+
+/* ---------- start ---------- */
+new ResizeObserver(resize).observe(document.body);
+load().then(d => {
+  D = d; prep();
+  try{ const l = JSON.parse(localStorage.getItem('pg-layers')); if(l) Object.assign(S.layers, l); }catch(e){}
+  document.querySelectorAll('#layers input').forEach(i => i.checked = !!S.layers[i.dataset.l]);
+  updChips(); resize(); setTime(250);
+  let m = null; try{ m = localStorage.getItem('pg-mode'); }catch(e){}
+  if(m === 'globe') $('#mode').click(); else flyTo('all');
+  $('#load').hidden = true;
+}).catch(err => { $('#lp').textContent = 'Could not load the map data. Reload to try again.'; console.error(err); });
+}
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol === 'https:'){ try{ navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){} }
+</script>
+</body>
+</html>

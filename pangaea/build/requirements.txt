@@ -1,0 +1,3 @@
+# Only needed to rebuild pangaea.json (see README.md in this folder). The site itself has no dependencies.
+pygplates==1.1.0
+shapely==2.2.0

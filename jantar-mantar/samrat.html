@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vrihat Samrat Yantra in 3D · Jantar Mantar, Jaipur</title>
+<meta name="description" content="The giant sundial at Jantar Mantar, Jaipur, in interactive 3D, lit by the real sun. See why its edge points at the pole and why it disagrees with your watch.">
+<meta name="theme-color" content="#a9473a">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <nav aria-label="Instruments"><a href="./">Jantar Mantar</a><a href="samrat.html" aria-current="page">Samrat Yantra</a><a href="rashivalaya.html">Rashivalaya</a><a href="jai-prakash.html">Jai Prakash</a></nav>
+  <h1>Vrihat Samrat Yantra</h1>
+  <p>The giant sundial at Jantar Mantar, Jaipur, lit by the real sun right now. Drag to turn it, pinch or scroll to zoom.</p>
+</div></header>
+
+<div class="fig" id="stage">
+  <div class="views">
+    <button id="vOver" aria-pressed="true">Overview</button>
+    <button id="vGround" aria-pressed="false">Ground view</button>
+    <button id="vShadow" aria-pressed="false">Shadow close-up</button>
+    <button id="vAxis" aria-pressed="true">Pole axis</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+</div>
+
+<section class="band"><div class="wrap read">
+  <div class="big hi"><span class="k">The stone reads</span><b id="rLat">–</b><span class="k">Jaipur solar time</span></div>
+  <div class="big"><span class="k">Your watch</span><b id="rIst">–</b><span class="k">IST</span></div>
+  <p class="diff" id="rDiff"></p>
+  <ul class="facts">
+    <li>Jaipur is west of 82.5°E<b id="fLon"></b></li>
+    <li>Equation of time<b id="fEot"></b><span id="fEotK"></span></li>
+    <li>Sun<b id="fSun"></b></li>
+    <li>Sun's declination<b id="fDec"></b></li>
+  </ul>
+</div></section>
+
+<section class="band ctl"><div class="wrap">
+  <div class="row">
+    <button id="bLive" aria-pressed="true">Live now</button>
+    <button id="bPlay" aria-pressed="false">Play the day</button>
+  </div>
+  <label>Date <input type="date" id="iDate"></label>
+  <label>Time <span id="tLab"></span><input type="range" id="iTime" min="0" max="1439" step="1" aria-label="Time of day, IST"></label>
+</div></section>
+
+<section class="band"><div class="wrap how">
+  <div><h2>The edge points at the celestial pole</h2><p>The long sloping edge rises at 27°, Jaipur's latitude, so it runs parallel to Earth's axis. Stand at the foot of the stairs and look up them: you are looking at the north celestial pole, close to Polaris. The dashed blue line shows it.</p></div>
+  <div><h2>The scales lie in the equator's plane</h2><p>Each white quadrant is part of a circle tilted to match Earth's equator, centred on the edge above it. The sun turns around that edge at a steady 15° an hour, so the shadow covers equal distances in equal times. That's why the hours are evenly spaced, unlike on a flat garden sundial.</p></div>
+  <div><h2>Morning west, afternoon east</h2><p>Before noon the sun is in the east, so the shadow falls on the west quadrant and slides down it from 6 to 12. After noon it climbs the east quadrant from 12 to 6. At local noon it touches the bottom of both, right against the wall. Press Play the day to watch.</p></div>
+  <div><h2>Why it disagrees with your phone</h2><p>The stone tells Jaipur's own solar time. IST is set for 82.5°E, but Jaipur is at 75.8°E, so the sun crosses the meridian here about 26¾ minutes later. Earth's tilted, oval orbit adds the equation of time, which moves the sun up to 16 minutes ahead or 14 minutes behind over the year. The panel above shows today's total.</p></div>
+  <div><h2>Reading it to two seconds</h2><p>The scales are marked down to 2-second steps. With the scale 15 m from the edge, the shadow moves about 1 mm a second, or 6.6 cm a minute, so you can watch it creep. The shadow's edge is soft because the sun is a disc, not a point, and observers read the middle of the blur.</p></div>
+  <p class="src">Sizes from the ICOMOS evaluation of the World Heritage nomination (2010): sloping edge 50.1 m, quadrant radius 15.15 m; scale width about 9 ft from Barry Perlus, “Architecture in the Service of Science”. The model is simplified: the stairs, side pavilions and the Shasthamsa chambers inside are left out. Sun positions use Meeus's solar equations for 26.92°N, 75.82°E, checked against astropy to within 0.01°. <a href="about.html">Sources and method</a>.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Part of <a href="./">Jantar Mantar in 3D</a> · <a href="https://github.com/ephraim71/ephraim71.github.io/tree/main/jantar-mantar">Code on GitHub</a></div></footer>
+<script type="module" src="js/samrat.js"></script>
+<script>if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(() => {}); }</script>
+</body>
+</html>

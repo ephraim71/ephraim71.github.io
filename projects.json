@@ -2,8 +2,15 @@
   {
     "name": "Pangaea explorer",
     "path": "/pangaea/",
-    "repo": "https://github.com/ephraim71/pangaea",
+    "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/pangaea",
     "image": "/pangaea/icons/icon-512.png",
     "description": "Today's countries placed on the supercontinent Pangaea. Drag through 300 million years of continental drift, with the mountain belts and fossils that prove it."
+  },
+  {
+    "name": "Jantar Mantar in 3D",
+    "path": "/jantar-mantar/",
+    "repo": "https://github.com/ephraim71/ephraim71.github.io/tree/main/jantar-mantar",
+    "image": "/jantar-mantar/icons/icon-512.png",
+    "description": "The giant stone instruments of Jaipur's 1734 observatory in 3D. Move the date and time and read the sun from their shadows: the Samrat Yantra, the twelve Rashivalayas and the Jai Prakash."
   }
 ]

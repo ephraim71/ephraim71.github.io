@@ -1,0 +1,643 @@
+{
+ "mgroups": {
+  "cpm": {
+   "name": "Central Pangean Mountains",
+   "when": "~330–270 million years ago",
+   "text": "When Gondwana slammed into Laurussia, one long range rose along the seam. Today its worn-down stubs are split between the Appalachians and Ouachitas of North America and the Mauritanides and Anti-Atlas of northwest Africa. Close the Atlantic and they join into one chain."
+  },
+  "cal": {
+   "name": "Caledonian belt",
+   "when": "~490–390 million years ago",
+   "text": "Built when the Iapetus Ocean closed. The rocks of the Scottish Highlands, western Norway, East Greenland and Newfoundland are the same mountain belt, now scattered across both sides of the North Atlantic."
+  },
+  "var": {
+   "name": "Variscan (Hercynian) belt",
+   "when": "~380–280 million years ago",
+   "text": "The European arm of the Gondwana–Laurussia collision, running from Iberia through Brittany, Cornwall, the Massif Central and the Bohemian Massif. On Pangaea it continues straight into the Appalachians and Moroccan ranges."
+  },
+  "gon": {
+   "name": "Gondwanides",
+   "when": "~280–230 million years ago",
+   "text": "A fold belt along Gondwana's southern edge. South Africa's Cape Fold Belt, Argentina's Sierra de la Ventana, the Falklands and Antarctica's Ellsworth and Pensacola Mountains line up end to end once the continents are put back together."
+  }
+ },
+ "mountains": [
+  {
+   "id": "app",
+   "name": "Appalachians",
+   "group": "cpm",
+   "pts": [
+    [
+     32.9,
+     -87.3
+    ],
+    [
+     34.3,
+     -85.6
+    ],
+    [
+     35.6,
+     -83.5
+    ],
+    [
+     37.3,
+     -80.7
+    ],
+    [
+     39.0,
+     -78.6
+    ],
+    [
+     40.8,
+     -76.8
+    ],
+    [
+     41.9,
+     -74.6
+    ],
+    [
+     43.9,
+     -72.3
+    ],
+    [
+     45.3,
+     -70.2
+    ],
+    [
+     46.4,
+     -67.6
+    ],
+    [
+     47.6,
+     -65.5
+    ]
+   ]
+  },
+  {
+   "id": "nfl",
+   "name": "Appalachians (Newfoundland)",
+   "group": "cpm",
+   "pts": [
+    [
+     47.6,
+     -59.2
+    ],
+    [
+     48.7,
+     -57.8
+    ],
+    [
+     49.6,
+     -57.2
+    ],
+    [
+     50.8,
+     -56.6
+    ]
+   ]
+  },
+  {
+   "id": "oua",
+   "name": "Ouachita Mountains",
+   "group": "cpm",
+   "pts": [
+    [
+     34.8,
+     -92.6
+    ],
+    [
+     34.6,
+     -94.2
+    ],
+    [
+     34.3,
+     -95.8
+    ],
+    [
+     33.0,
+     -97.1
+    ],
+    [
+     31.0,
+     -98.5
+    ],
+    [
+     30.0,
+     -103.2
+    ]
+   ]
+  },
+  {
+   "id": "cal-br",
+   "name": "Caledonides (Britain & Ireland)",
+   "group": "cal",
+   "pts": [
+    [
+     53.5,
+     -9.8
+    ],
+    [
+     54.9,
+     -7.6
+    ],
+    [
+     56.4,
+     -5.4
+    ],
+    [
+     57.4,
+     -4.8
+    ],
+    [
+     58.5,
+     -4.9
+    ]
+   ]
+  },
+  {
+   "id": "cal-no",
+   "name": "Scandinavian Caledonides",
+   "group": "cal",
+   "pts": [
+    [
+     59.4,
+     6.3
+    ],
+    [
+     61.2,
+     7.5
+    ],
+    [
+     62.6,
+     9.3
+    ],
+    [
+     64.3,
+     12.8
+    ],
+    [
+     66.2,
+     14.8
+    ],
+    [
+     68.2,
+     17.6
+    ],
+    [
+     69.6,
+     20.6
+    ],
+    [
+     70.6,
+     24.5
+    ]
+   ]
+  },
+  {
+   "id": "cal-gl",
+   "name": "East Greenland Caledonides",
+   "group": "cal",
+   "pts": [
+    [
+     70.0,
+     -26.5
+    ],
+    [
+     72.5,
+     -25.0
+    ],
+    [
+     75.0,
+     -21.5
+    ],
+    [
+     77.5,
+     -20.5
+    ],
+    [
+     80.2,
+     -17.5
+    ]
+   ]
+  },
+  {
+   "id": "mau",
+   "name": "Mauritanides",
+   "group": "cpm",
+   "pts": [
+    [
+     12.8,
+     -11.8
+    ],
+    [
+     15.6,
+     -12.8
+    ],
+    [
+     18.4,
+     -14.2
+    ],
+    [
+     21.0,
+     -15.6
+    ],
+    [
+     23.6,
+     -15.2
+    ]
+   ]
+  },
+  {
+   "id": "atl",
+   "name": "Anti-Atlas & Moroccan Meseta",
+   "group": "cpm",
+   "pts": [
+    [
+     29.2,
+     -9.8
+    ],
+    [
+     30.6,
+     -8.0
+    ],
+    [
+     31.6,
+     -6.8
+    ],
+    [
+     32.9,
+     -5.9
+    ],
+    [
+     33.8,
+     -4.2
+    ],
+    [
+     34.6,
+     -2.4
+    ]
+   ]
+  },
+  {
+   "id": "var",
+   "name": "Variscan (Hercynian) belt",
+   "group": "var",
+   "pts": [
+    [
+     37.6,
+     -7.8
+    ],
+    [
+     39.8,
+     -6.4
+    ],
+    [
+     42.2,
+     -7.4
+    ],
+    [
+     43.2,
+     -6.0
+    ],
+    [
+     47.9,
+     -3.0
+    ],
+    [
+     50.4,
+     -4.6
+    ],
+    [
+     46.0,
+     2.6
+    ],
+    [
+     48.1,
+     7.9
+    ],
+    [
+     50.0,
+     13.2
+    ],
+    [
+     50.8,
+     16.0
+    ]
+   ]
+  },
+  {
+   "id": "cfb",
+   "name": "Cape Fold Belt",
+   "group": "gon",
+   "pts": [
+    [
+     -32.2,
+     18.9
+    ],
+    [
+     -33.4,
+     19.6
+    ],
+    [
+     -33.7,
+     21.6
+    ],
+    [
+     -33.8,
+     23.6
+    ],
+    [
+     -33.6,
+     25.4
+    ],
+    [
+     -33.3,
+     26.6
+    ]
+   ]
+  },
+  {
+   "id": "sdv",
+   "name": "Sierra de la Ventana",
+   "group": "gon",
+   "pts": [
+    [
+     -37.6,
+     -63.0
+    ],
+    [
+     -38.0,
+     -62.2
+    ],
+    [
+     -38.3,
+     -61.4
+    ]
+   ]
+  },
+  {
+   "id": "fal",
+   "name": "Falkland Islands fold belt",
+   "group": "gon",
+   "pts": [
+    [
+     -51.4,
+     -60.4
+    ],
+    [
+     -51.7,
+     -59.0
+    ],
+    [
+     -51.8,
+     -58.0
+    ]
+   ]
+  },
+  {
+   "id": "ell",
+   "name": "Ellsworth Mountains",
+   "group": "gon",
+   "pts": [
+    [
+     -80.2,
+     -82.0
+    ],
+    [
+     -78.6,
+     -85.6
+    ],
+    [
+     -77.3,
+     -86.6
+    ]
+   ]
+  },
+  {
+   "id": "pen",
+   "name": "Pensacola Mountains",
+   "group": "gon",
+   "pts": [
+    [
+     -82.6,
+     -55.0
+    ],
+    [
+     -83.6,
+     -58.0
+    ],
+    [
+     -84.6,
+     -63.0
+    ]
+   ]
+  }
+ ],
+ "fossils": [
+  {
+   "id": "meso",
+   "name": "Mesosaurus",
+   "kind": "Freshwater reptile",
+   "age": "Early Permian, ~299–280 million years ago",
+   "color": "#e85d75",
+   "note": "A small swimming reptile of fresh or brackish water. It could not have crossed an ocean, so finding it on both sides of the South Atlantic means the two continents were joined.",
+   "sites": [
+    [
+     -24.6,
+     -48.6,
+     "Irati Formation, São Paulo, Brazil"
+    ],
+    [
+     -26.2,
+     -50.4,
+     "Paraná Basin, Brazil"
+    ],
+    [
+     -29.6,
+     -51.6,
+     "Rio Grande do Sul, Brazil"
+    ],
+    [
+     -32.3,
+     -54.5,
+     "Mangrullo Formation, Uruguay"
+    ],
+    [
+     -26.6,
+     18.1,
+     "Keetmanshoop, Namibia"
+    ],
+    [
+     -24.8,
+     17.6,
+     "Mariental, Namibia"
+    ],
+    [
+     -31.6,
+     21.6,
+     "Whitehill Formation, South Africa"
+    ]
+   ]
+  },
+  {
+   "id": "glos",
+   "name": "Glossopteris",
+   "kind": "Seed fern (tree)",
+   "age": "Permian, ~299–252 million years ago",
+   "color": "#3fae5a",
+   "note": "A tongue-leaved tree of cool, wet forests. Its heavy seeds could not blow across oceans, yet its leaves fill coal beds across all the southern continents and India.",
+   "sites": [
+    [
+     23.6,
+     87.1,
+     "Raniganj coalfield, India"
+    ],
+    [
+     18.1,
+     80.6,
+     "Godavari Valley, India"
+    ],
+    [
+     -23.5,
+     148.2,
+     "Bowen Basin, Australia"
+    ],
+    [
+     -32.8,
+     151.4,
+     "Sydney Basin, Australia"
+    ],
+    [
+     -33.4,
+     116.2,
+     "Collie, Western Australia"
+    ],
+    [
+     -28.4,
+     29.6,
+     "Karoo Basin, South Africa"
+    ],
+    [
+     -17.9,
+     27.3,
+     "Zambezi Valley, Zimbabwe"
+    ],
+    [
+     -23.8,
+     44.5,
+     "Sakoa Basin, Madagascar"
+    ],
+    [
+     -27.6,
+     -50.2,
+     "Paraná Basin, Brazil"
+    ],
+    [
+     -35.6,
+     -68.6,
+     "Mendoza, Argentina"
+    ],
+    [
+     -51.6,
+     -59.2,
+     "Falkland Islands"
+    ],
+    [
+     -84.6,
+     170.0,
+     "Beardmore Glacier, Antarctica"
+    ],
+    [
+     -73.0,
+     67.6,
+     "Prince Charles Mountains, Antarctica"
+    ]
+   ]
+  },
+  {
+   "id": "lyst",
+   "name": "Lystrosaurus",
+   "kind": "Land reptile (dicynodont)",
+   "age": "Early Triassic, ~252–247 million years ago",
+   "color": "#f0a030",
+   "note": "A pig-sized plant-eater that survived the end-Permian extinction. As a land animal it needed continuous land to spread, and it turns up in Africa, India and Antarctica. It also reached China and Russia across Pangaea.",
+   "hx": [
+    5,
+    6
+   ],
+   "sites": [
+    [
+     -31.2,
+     26.1,
+     "Karoo Basin, South Africa"
+    ],
+    [
+     -12.0,
+     32.2,
+     "Luangwa Valley, Zambia"
+    ],
+    [
+     23.6,
+     86.8,
+     "Panchet Formation, India"
+    ],
+    [
+     -84.2,
+     162.4,
+     "Coalsack Bluff, Antarctica"
+    ],
+    [
+     -85.1,
+     172.2,
+     "Graphite Peak, Antarctica"
+    ],
+    [
+     44.0,
+     89.2,
+     "Jimsar, Xinjiang, China"
+    ],
+    [
+     52.0,
+     55.0,
+     "Southern Urals, Russia"
+    ]
+   ]
+  },
+  {
+   "id": "cyno",
+   "name": "Cynognathus",
+   "kind": "Land reptile (cynodont)",
+   "age": "Early–Middle Triassic, ~247–237 million years ago",
+   "color": "#8a63d2",
+   "note": "A wolf-sized predator, a distant relative of mammals. Its bones lie in South America, southern Africa and Antarctica, which were one landmass at the time.",
+   "sites": [
+    [
+     -30.9,
+     26.3,
+     "Burgersdorp, South Africa"
+    ],
+    [
+     -29.6,
+     27.8,
+     "Lesotho"
+    ],
+    [
+     -34.6,
+     -68.3,
+     "Puesto Viejo, Argentina"
+    ],
+    [
+     -35.0,
+     -69.4,
+     "Río Seco de la Quebrada, Argentina"
+    ],
+    [
+     -84.4,
+     164.0,
+     "Fremouw Formation, Antarctica"
+    ]
+   ]
+  }
+ ],
+ "labels": []
+}

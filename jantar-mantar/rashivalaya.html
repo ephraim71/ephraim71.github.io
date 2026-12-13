@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The twelve Rashivalaya Yantras in 3D · Jantar Mantar, Jaipur</title>
+<meta name="description" content="Why Jantar Mantar has twelve zodiac sundials, each tilted differently. Watch the ecliptic pole swing round the sky and line up with each instrument in turn.">
+<meta name="theme-color" content="#a9473a">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <nav aria-label="Instruments"><a href="./">Jantar Mantar</a><a href="samrat.html">Samrat Yantra</a><a href="rashivalaya.html" aria-current="page">Rashivalaya</a><a href="jai-prakash.html">Jai Prakash</a></nav>
+  <h1>The twelve Rashivalaya Yantras</h1>
+  <p>Twelve sundials, one for each sign of the zodiac, each tilted and turned differently. The blue dot is where the pole of the sun's path is right now. Each instrument works when that dot reaches the end of its edge.</p>
+</div></header>
+
+<div class="fig" id="stage">
+  <div class="views">
+    <button id="bHome">All twelve</button>
+    <button id="bSky">Look at the sky</button>
+    <button id="bNear">Closest to lined up</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+</div>
+
+<section class="band"><div class="wrap read">
+  <div class="big hi"><span class="k">Closest to lined up</span><b id="rNear">–</b><span class="k" id="rNearK">&nbsp;</span></div>
+  <div class="big"><span class="k">Its shadow reads</span><b id="rRead" style="font-size:clamp(22px,4.5vw,34px)">–</b><span class="k">the sun's place in the zodiac</span></div>
+  <p class="diff" id="rErr"></p>
+  <ul class="facts">
+    <li>Sun's true place (tropical)<b id="rTrue">–</b></li>
+    <li>Sun<b id="fSun">–</b></li>
+    <li>Local sidereal time<b id="fLst">–</b></li>
+  </ul>
+</div></section>
+
+<section class="band ctl"><div class="wrap">
+  <div class="row">
+    <button id="bLive" aria-pressed="true">Live now</button>
+    <button id="bPlay" aria-pressed="false">Play the day</button>
+  </div>
+  <div class="row">
+    <label style="display:flex;align-items:center;gap:8px">Instrument <select id="iSign"></select></label>
+    <button id="bGo">Jump to its moment</button>
+  </div>
+  <label>Date <input type="date" id="iDate"></label>
+  <label>Time <span id="tLab"></span><input type="range" id="iTime" min="0" max="1439" step="1" aria-label="Time of day, IST"></label>
+</div></section>
+
+<section class="band"><div class="wrap scroll">
+  <table class="tbl">
+    <thead><tr><th>Sign</th><th>Edge tilt</th><th>Edge points</th><th>Next moment (IST)</th><th>Out of line now</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div></section>
+
+<section class="band"><div class="wrap how">
+  <div><h2>A Samrat Yantra for the zodiac</h2><p>The big Samrat Yantra measures the sun against the equator: its edge points at the celestial pole and its scales lie in the equator's plane. A Rashivalaya does the same job for the ecliptic, the sun's yearly path through the zodiac. Its edge points at the ecliptic's pole and its scales lie in the ecliptic's plane, so its shadow gives the sun's place in the zodiac, its ecliptic longitude.</p></div>
+  <div><h2>Why twelve, all different</h2><p>The ecliptic is tilted 23.4° to the equator, so as Earth turns, the ecliptic's pole circles the celestial pole once a day. Press Look at the sky and Play the day to watch it. A stone instrument can only point at it at one moment. So there are twelve, each built for the moment the first point of its sign crosses the meridian, due south.</p></div>
+  <div><h2>From nearly flat to steep</h2><p>At Jaipur the ecliptic pole is lowest, 3½° above the northern horizon, when the first point of Cancer (Karka) is due south, and highest, 50½°, for Capricorn (Makara). Those two point due north; the rest point up to 26° east or west of north. The table above gives each one.</p></div>
+  <div><h2>When it's out of line</h2><p>Between its moments an instrument still casts a shadow, but the reading is wrong. Drag the time slider away from a moment and watch the error grow. Press Jump to its moment and it falls back to zero. At night the edge was used as a sight for planets and stars.</p></div>
+  <div><h2>The Gemini instrument's painted angle</h2><p>The Mithuna (Gemini) instrument carries a painted angle of 6° 26½′. This model, from Jaipur's latitude and Earth's tilt in 1734, gives 6° 35′ for its edge. The small gap may come from the values Jai Singh's astronomers used for the latitude and the tilt.</p></div>
+  <p class="src">Rule for setting each instrument and the range of angles (3.5° to 50.5°, up to 26° from north) from jantarmantar.org (Barry Perlus). Gnomon heights 4.2 to 6.2 m and quadrant radii 1.24 to 1.68 m from the ICOMOS evaluation of the World Heritage nomination (2010); this model shares those sizes out by tilt, because the per-instrument sizes aren't published there. The scales are marked here in ecliptic longitude; the markings on the real instruments differ. The arrangement on the ground is schematic. <a href="about.html">Sources and method</a>.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Part of <a href="./">Jantar Mantar in 3D</a> · <a href="https://github.com/ephraim71/ephraim71.github.io/tree/main/jantar-mantar">Code on GitHub</a></div></footer>
+<script type="module" src="js/rashivalaya.js"></script>
+<script>if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(() => {}); }</script>
+</body>
+</html>

@@ -1,20 +1,25 @@
 # ephraim71.github.io
 
-Home page for my interactive visualizations: **https://ephraim71.github.io/**
+Interactive visualizations, all in this one repository: **https://ephraim71.github.io/**
 
-Each visualization lives in its own repository and is published by GitHub Pages under this address:
+Each visualization is a static site in its own folder, served by GitHub Pages at `https://ephraim71.github.io/<folder>/`.
 
 | Visualization | Live | Code |
 |---|---|---|
-| Pangaea explorer | https://ephraim71.github.io/pangaea/ | [ephraim71/pangaea](https://github.com/ephraim71/pangaea) |
+| Pangaea explorer | https://ephraim71.github.io/pangaea/ | [`pangaea/`](pangaea/) |
+| Jantar Mantar in 3D | https://ephraim71.github.io/jantar-mantar/ | [`jantar-mantar/`](jantar-mantar/) |
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and the guide inside each folder.
 
 ## Adding a visualization
 
-1. Create a public repository for it with its site at the root (an `index.html`) and turn on GitHub Pages for its `main` branch.
-   It is then served at `https://ephraim71.github.io/<repo-name>/`.
-2. Add an entry to [`projects.json`](projects.json) with its name, path, repository, an image and a one-line description.
-3. Add a row to the table above.
+1. Make a folder with the site in it, starting from an `index.html`. Use relative paths only, so it works from its folder.
+2. Add a `README.md` with credits, and a `LICENSE` if it differs from the one at the root.
+3. Add an entry to [`projects.json`](projects.json) with its name, path, code link, an image and a one-line description.
+4. Add a row to the table above.
 
 ## Licence
 
-[MIT](LICENSE)
+Code is [MIT](LICENSE) unless a folder says otherwise. Data and third-party files keep their own licences, listed in each folder.
