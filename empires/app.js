@@ -320,6 +320,36 @@ async function setYear(y, opts = {}) {
   idle(() => { if (e > 0) loadEra(e - 1); if (e < ERAS.length - 1) loadEra(e + 1); });
 }
 slider.addEventListener('input', () => { stopPlay(); setYear(pos2year(+slider.value), { fromSlider: true }); });
+// Big touch area for the time slider. A press anywhere in the band around the slider
+// drags it, so a finger that lands a little off the thumb still works. A press near
+// the thumb picks it up where it is; a press elsewhere moves it there first.
+function bigSlider(input, zone) {
+  const THUMB = 28; // about the thumb's width on phones
+  const rtl = getComputedStyle(input).direction === 'rtl';
+  let id = null, off = 0;
+  const geom = () => { const r = input.getBoundingClientRect(); return { l: r.left + THUMB / 2, w: Math.max(1, r.width - THUMB) }; };
+  const thumbX = g => { const lo = +input.min, hi = +input.max, f = (+input.value - lo) / ((hi - lo) || 1); return g.l + g.w * (rtl ? 1 - f : f); };
+  const moveTo = x => {
+    const g = geom(), lo = +input.min, hi = +input.max, st = +input.step || 1;
+    let f = Math.min(1, Math.max(0, (x - off - g.l) / g.w)); if (rtl) f = 1 - f;
+    const v = Math.min(hi, lo + Math.round(f * (hi - lo) / st) * st);
+    if (v !== +input.value) { input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); }
+  };
+  zone.addEventListener('pointerdown', e => {
+    if (id !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    id = e.pointerId; try { zone.setPointerCapture(id); } catch (_) {}
+    if (e.pointerType === 'mouse') input.focus({ preventScroll: true });
+    const d = e.clientX - thumbX(geom());
+    off = Math.abs(d) <= 30 ? d : 0;
+    moveTo(e.clientX);
+  });
+  zone.addEventListener('pointermove', e => { if (e.pointerId === id) { e.preventDefault(); moveTo(e.clientX); } });
+  const end = e => { if (e.pointerId === id) { id = null; input.dispatchEvent(new Event('change', { bubbles: true })); } };
+  zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+  zone.addEventListener('lostpointercapture', end);
+}
+bigSlider(slider, slider.parentElement);
 function holdStep(btn, dir) {
   let t = 0, n = 0;
   const go = () => { setYear(year + dir * (n > 25 ? 10 : n > 10 ? 5 : 1)); n++; t = setTimeout(go, n === 1 ? 380 : 70); };

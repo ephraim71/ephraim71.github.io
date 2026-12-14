@@ -37,8 +37,10 @@ a{color:var(--acc)}
 .year{flex:1;text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .step,.play{width:44px;height:40px;border:0;border-radius:12px;background:var(--line);font-size:26px;line-height:1;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .play{background:var(--acc);color:#fff}
-.sl{position:relative;padding:4px 0 16px}
-#slider{width:100%;margin:0;height:32px;accent-color:var(--acc);touch-action:pan-x}
+.sl{position:relative;padding:4px 0 16px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+/* the touch area reaches out to the panel's edges, so a press a little off the slider still drags it */
+.sl::before{content:"";position:absolute;left:-14px;right:-14px;top:-4px;bottom:-6px}
+#slider{width:100%;margin:0;height:32px;accent-color:var(--acc);pointer-events:none;display:block}
 .ticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:10.5px;color:var(--mute);pointer-events:none}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .ticks span::before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:currentColor;opacity:.6}
