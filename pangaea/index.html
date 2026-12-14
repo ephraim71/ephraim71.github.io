@@ -671,7 +671,6 @@ function bigSlider(input, zone) {
     if (id !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
     e.preventDefault();
     id = e.pointerId; try { zone.setPointerCapture(id); } catch (_) {}
-    if (e.pointerType === 'mouse') input.focus({ preventScroll: true });
     const d = e.clientX - thumbX(geom());
     off = Math.abs(d) <= 30 ? d : 0;
     moveTo(e.clientX);
