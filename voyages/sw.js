@@ -1,6 +1,6 @@
 // Offline cache for the voyage map. Bump VERSION when any file changes.
 // Page and code come from the network when it answers quickly, so fixes show on the next visit.
-const VERSION = 'voyages-v4';
+const VERSION = 'voyages-v5';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'd3.min.js', 'topojson-client.min.js', 'manifest.webmanifest',
   'data/stops.json', 'data/land.json', 'data/land-110m.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
