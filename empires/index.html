@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rise and fall of empires</title>
-<meta name="description" content="Drag a slider from 3400 BCE to 2024 and watch empires and states rise and fall on one world map. Tap any land to see who held it then and who ruled it through history. Borders from the open Cliopatria dataset of the Seshat Global History Databank.">
+<meta name="description" content="Watch empires rise and fall across one world map. Drag a slider from 3400 BCE to 2024 to see how they changed.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d2a33">
 <link rel="manifest" href="manifest.webmanifest">
@@ -61,21 +61,14 @@
 <dialog id="about">
  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
  <h2>About this map</h2>
- <p>Every border, name, date and area here comes from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a>, an open dataset of more than 1,600 states and empires from 3400 BCE to 2024 made by the <a href="https://seshatdatabank.info/" target="_blank" rel="noopener">Seshat Global History Databank</a>. Nothing has been added or redrawn by hand.</p>
- <h3>Keep in mind</h3>
- <ul>
-  <li>Borders are approximate. They are one reading of where each state's control lay, and historians often disagree.</li>
-  <li>Early periods have few snapshots, so borders jump in big steps and stay fixed in between.</li>
-  <li>The dataset leaves out states smaller than about 5,000 km² or that lasted less than about 50 years.</li>
-  <li>Steppe and nomadic empires, like the Xiongnu or the Mongols, are among the most disputed.</li>
-  <li>Empty land does not mean empty of people. It means no state in the dataset held it.</li>
- </ul>
- <h3>Changes made for this map</h3>
- <p>Borders are simplified to about 5 km and rounded so a phone can draw them quickly. Parts of a larger state, like the provinces of the British Empire, share its colour. Areas in the charts are Cliopatria's own figures.</p>
+ <p>All borders are from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a>, an open dataset of more than 1,600 states and empires from 3400 BCE to 2024, made by the <a href="https://seshatdatabank.info/" target="_blank" rel="noopener">Seshat Global History Databank</a>.</p>
+ <p>Cliopatria leaves out states smaller than about 5,000 km² or that lasted less than about 50 years.</p>
+ <p>Empty land means no state in the dataset held it.</p>
+ <p>Borders are simplified to about 5 km so they load quickly.</p>
  <h3>Credit and licence</h3>
  <p>Data: Cliopatria, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Described in Bennett et al., <a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">Scientific Data, 2025</a>. Coastlines: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Map code: <a href="https://github.com/ephraim71/ephraim71.github.io/tree/main/empires" target="_blank" rel="noopener">open source on GitHub</a>, MIT licence.</p>
- <p class="mute">Found a wrong border? Cliopatria takes corrections, and they reach this map on the next rebuild.</p>
- <p class="mute"><a href="https://github.com/sponsors/ephraim71" target="_blank" rel="noopener">Support this project</a></p>
+ <p class="mute">Have a suggestion? Add it on the <a href="https://github.com/ephraim71/ephraim71.github.io/issues" target="_blank" rel="noopener">issues page</a>.</p>
+ <p class="mute"><a href="https://github.com/sponsors/ephraim71" target="_blank" rel="noopener">Support more interactive visualizations like this</a></p>
 </dialog>
 
 <script src="d3.min.js"></script>

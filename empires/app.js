@@ -467,7 +467,7 @@ function updateSheet() {
   if (picked) {
     h += `<h3>Who ruled here</h3>`;
     if (!picked.hist) h += `<p class="mute">Looking through all 5,400 years…</p>`;
-    else if (!picked.hist.length) h += `<p class="mute">No state in the dataset ever covered this spot.</p>`;
+    else if (!picked.hist.length) h += `<p class="mute">No state in the dataset covered this spot.</p>`;
     else {
       h += '<ul class="rulers">';
       let last = null;
