@@ -1,6 +1,6 @@
 // Offline cache for the migration map. Bump VERSION when any file changes.
 // Page, code and the site tables come from the network when it answers quickly, so fixes show on the next visit.
-const VERSION = 'migration-v4';
+const VERSION = 'migration-v5';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'd3.min.js', 'topojson-client.min.js', 'manifest.webmanifest',
   'data/land.json', 'data/shelf.json', 'data/modern.json', 'data/archaic.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

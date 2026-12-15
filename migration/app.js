@@ -187,9 +187,11 @@ function modelSpan() { return DEN ? [DEN.frames[DEN.frames.length - 1], DEN.fram
 function updateDensity() {
   if (!DEN || !show.model) return false;
   const F = DEN.frames;
-  if (t > F[0] + 1e-9 || t < F[F.length - 1] - 1e-9) return false;
-  let i = 0; while (i < F.length - 2 && t < F[i + 1]) i++;
-  const w = F[i] === F[i + 1] ? 0 : Math.min(1, Math.max(0, (F[i] - t) / (F[i] - F[i + 1])));
+  if (t > F[0] + 1e-9) return false;
+  // after the model's last frame (1,000 years ago) keep showing that last frame
+  const tt = Math.max(t, F[F.length - 1]);
+  let i = 0; while (i < F.length - 2 && tt < F[i + 1]) i++;
+  const w = F[i] === F[i + 1] ? 0 : Math.min(1, Math.max(0, (F[i] - tt) / (F[i] - F[i + 1])));
   const key = i + ':' + w.toFixed(3);
   // fetch the frames around this time ahead of need
   for (const k of [i - 8, i + 9]) if (k >= 0 && k < F.length) loadStrip(Math.floor(k / DEN.perStrip));
@@ -217,8 +219,8 @@ function updateKey() {
   const k = $('modelKey'); if (!k || !DEN) return;
   k.hidden = !show.model;
   const sp = modelSpan();
-  const before = t > sp[1] + 1e-9;
-  $('keyNote').textContent = before ? `starts ${nf(Math.round(sp[1] * 1000))} years ago` : 'people per 100 km²';
+  const before = t > sp[1] + 1e-9, after = t < sp[0] - 1e-9;
+  $('keyNote').textContent = before ? `starts ${nf(Math.round(sp[1] * 1000))} years ago` : after ? `as of ${nf(Math.round(sp[0] * 1000))} years ago` : 'people per 100 km²';
   $('keyGrad').hidden = before;
 }
 
@@ -655,7 +657,7 @@ function openModel() {
   const sp = modelSpan(), m = DEN;
   openSheet(`<h2>Model density</h2>
 <p class="sub">A computer simulation from 2016, not evidence</p>
-<p>Timmermann and Friedrich (2016) simulated people spreading, growing and dying out under the climate of the past ${nf(Math.round(sp[1] * 1000))} years: temperature, plant growth, deserts and sea level, all from a climate model. Their run starts with people in Africa ${nf(Math.round(sp[1] * 1000))} years ago. The colours show how many people per 100 km² the model gives for each place at the time on the slider${m.scenario ? ` (their scenario ${esc(m.scenario)})` : ''}.</p>
+<p>Timmermann and Friedrich (2016) simulated people spreading, growing and dying out under the climate of the past ${nf(Math.round(sp[1] * 1000))} years: temperature, plant growth, deserts and sea level, all from a climate model. Their run starts with people in Africa ${nf(Math.round(sp[1] * 1000))} years ago. Its last snapshot is ${nf(Math.round(sp[0] * 1000))} years ago, so after that the map keeps showing that snapshot. The colours show how many people per 100 km² the model gives for each place at the time on the slider${m.scenario ? ` (their scenario ${esc(m.scenario)})` : ''}.</p>
 <h3>Where it differs from the finds</h3>
 <ul class="plain">
 <li><b>Europe:</b> the model has a few people in southern Europe by about 90,000 to 80,000 years ago. The paper itself notes this is earlier than the evidence, which puts modern humans in Europe from about 45,000 years ago. The oldest accepted find on this map is Grotte Mandrin, about 54,000 years ago.</li>
