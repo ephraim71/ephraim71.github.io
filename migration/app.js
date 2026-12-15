@@ -427,6 +427,34 @@ function setPos(p, opts = {}) {
   if (!opts.noHash) scheduleHash();
 }
 slider.addEventListener('input', () => { stop(); setPos(+slider.value, { fromSlider: true }); });
+// Big touch area for the time slider. A press anywhere in the band around the slider
+// drags it, so a finger that lands a little off the thumb still works. A press near
+// the thumb picks it up where it is; a press elsewhere moves it there first.
+function bigSlider(input, zone) {
+  const THUMB = 22;
+  let id = null, off = 0;
+  const geom = () => { const r = input.getBoundingClientRect(); return { l: r.left + THUMB / 2, w: Math.max(1, r.width - THUMB) }; };
+  const thumbX = g => { const lo = +input.min, hi = +input.max; return g.l + g.w * ((+input.value - lo) / ((hi - lo) || 1)); };
+  const moveTo = x => {
+    const g = geom(), lo = +input.min, hi = +input.max, st = +input.step || 1;
+    const f = Math.min(1, Math.max(0, (x - off - g.l) / g.w));
+    const v = Math.min(hi, lo + Math.round(f * (hi - lo) / st) * st);
+    if (v !== +input.value) { input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); }
+  };
+  zone.addEventListener('pointerdown', e => {
+    if (id !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    id = e.pointerId; try { zone.setPointerCapture(id); } catch (_) {}
+    const d = e.clientX - thumbX(geom());
+    off = Math.abs(d) <= 30 ? d : 0;
+    moveTo(e.clientX);
+  });
+  zone.addEventListener('pointermove', e => { if (e.pointerId === id) { e.preventDefault(); moveTo(e.clientX); } });
+  const end = e => { if (e.pointerId === id) { id = null; input.dispatchEvent(new Event('change', { bubbles: true })); } };
+  zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+  zone.addEventListener('lostpointercapture', end);
+}
+bigSlider(slider, slider.parentElement);
 $('prev').onclick = () => { stop(); setPos(Math.round(pos) - 10); };
 $('next').onclick = () => { stop(); setPos(Math.round(pos) + 10); };
 
@@ -627,11 +655,11 @@ function openModel() {
   const sp = modelSpan(), m = DEN;
   openSheet(`<h2>Model density</h2>
 <p class="sub">A computer simulation from 2016, not evidence</p>
-<p>Timmermann and Friedrich (2016) simulated people spreading, growing and dying out under the climate of the past ${nf(Math.round(sp[1] * 1000))} years: temperature, plant growth, deserts and sea level, all from a climate model. Their run starts with people in central Africa ${nf(Math.round(sp[1] * 1000))} years ago. The colours show how many people per 100 km² the model gives for each place at the time on the slider${m.scenario ? ` (their scenario ${esc(m.scenario)})` : ''}.</p>
+<p>Timmermann and Friedrich (2016) simulated people spreading, growing and dying out under the climate of the past ${nf(Math.round(sp[1] * 1000))} years: temperature, plant growth, deserts and sea level, all from a climate model. Their run starts with people in Africa ${nf(Math.round(sp[1] * 1000))} years ago. The colours show how many people per 100 km² the model gives for each place at the time on the slider${m.scenario ? ` (their scenario ${esc(m.scenario)})` : ''}.</p>
 <h3>Where it differs from the finds</h3>
 <ul class="plain">
 <li><b>Europe:</b> the model has a few people in southern Europe by about 90,000 to 80,000 years ago. The paper itself notes this is earlier than the evidence, which puts modern humans in Europe from about 45,000 years ago. The oldest accepted find on this map is Grotte Mandrin, about 54,000 years ago.</li>
-<li><b>Americas:</b> the model crosses the Bering land bridge 14,000 to 10,000 years ago, later than Cooper's Ferry in Idaho, about 16,000 years ago.</li>
+<li><b>Americas:</b> the model reaches Alaska about 12,000 to 10,000 years ago and the rest of the Americas about 9,000 to 5,000 years ago. That is later than Cooper's Ferry in Idaho, about 16,000 years ago, and Monte Verde in Chile, about 14,500 years ago.</li>
 </ul>
 <p class="small">The dots on the map are dated finds from the papers cited on each one. The colour layer is the model on its own; the two were not fitted to each other.</p>
 <h3>Sources</h3><ul class="src"><li><a href="https://doi.org/10.1038/nature19365" target="_blank" rel="noopener">Timmermann &amp; Friedrich 2016, Nature</a></li><li><a href="https://climatedata.ibs.re.kr/data/human-dispersal-simulation/human-density" target="_blank" rel="noopener">Model output: ICCP Climate Data, IBS Center for Climate Physics</a></li></ul>`);

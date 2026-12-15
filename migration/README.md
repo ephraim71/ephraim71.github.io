@@ -47,14 +47,15 @@ the JSON and links the paper. Please keep notes short, plain and faithful to the
 
 Code: MIT (see the repository licence). Data credits: see `DATA-LICENSES.md`.
 
-## Model density layer (optional)
+## Model density layer
 
-The shaded layer is the human dispersal model of Timmermann & Friedrich (2016, Nature, doi:10.1038/nature19365), scenario A unless noted in `data/density/index.json`. It is a simulation, not evidence, and the map's card for it lists where it differs from the dated finds. The page shows the layer only when `data/density/` exists. To build it from the model's netCDF file:
+The shaded layer is the human dispersal model of Timmermann & Friedrich (2016, Nature, doi:10.1038/nature19365), scenario A (early exit). It is a simulation, not evidence, and the map's card for it lists where it differs from the dated finds. The page shows the layer only when `data/density/` exists.
 
-    python3 -m pip install numpy netCDF4 Pillow
-    python3 build/build-density.py MODEL.nc --inspect
-    python3 build/build-density.py human_density.nc --var human_density_a --time-unit kyr --time-origin bp --scenario "A (early exit)"
+`data/human_density_a.json.gz` is a sparse copy of `human_density_a` from the model's `human_density.nc` (see `data/README.md`). The frames in `data/density/` are built from it:
 
-`human_density.nc` (about 130 MB) is the model's "human density" file from the ICCP Climate Data server; `human_density_a` is scenario A (early exit) and `human_density_b` scenario B (late exit), in individuals per 100 km², one snapshot per 1,000 years.
+    python3 -m pip install numpy Pillow
+    python3 build/build-density.py data/human_density_a.json.gz --min 0.01 --scenario "A, early exit"
 
-The model data's licence is set by its authors' data server and must be checked before the frames are published.
+The script also reads the original netCDF file (`--inspect` first, then `--var human_density_a --time-unit kyr --time-origin bp`; needs netCDF4).
+
+The model data's source page gives no licence. Check it before the page is published.

@@ -2,8 +2,10 @@
 """Turn a gridded model of human population density into small image frames for the map.
 
 Made for the human dispersal model output of Timmermann & Friedrich (2016, Nature,
-doi:10.1038/nature19365), but it reads any netCDF file with a (time, lat, lon) variable.
+doi:10.1038/nature19365), but it reads any netCDF file with a (time, lat, lon) variable,
+or the sparse gzip JSON copy kept in ../data (see ../data/README.md).
 
+  python3 build-density.py ../data/human_density_a.json.gz --min 0.01
   python3 build-density.py MODEL.nc --inspect          # show what is in the file
   python3 build-density.py MODEL.nc --var NAME --time-unit years --time-origin bp
 
@@ -12,16 +14,31 @@ grid of 360 x 180 cells, north up, starting at 180 W. A cell's grey level encode
 density on a log scale: level = 255 * log1p(v / s) / log1p(vmax / s), with s and vmax
 saved in index.json so the page can label the colours. Frames are stacked 8 to a strip.
 
-Needs numpy, netCDF4 and Pillow.
+Needs numpy and Pillow, and netCDF4 for a .nc file.
 """
-import argparse, json, math, os, sys
+import argparse, gzip, json, math, os, sys
 import numpy as np
 from PIL import Image
 
-try:
-    from netCDF4 import Dataset, num2date  # noqa: F401
-except ImportError:
-    sys.exit('netCDF4 is needed: python3 -m pip install netCDF4')
+
+def load_json(path):
+    """The sparse JSON copy: frames of (idx, val), idx = lat_index * nlon + lon_index."""
+    op = gzip.open if path.endswith('.gz') else open
+    with op(path, 'rt') as fh:
+        d = json.load(fh)
+    nlat, nlon = d['nlat'], d['nlon']
+    lat, lon = np.array(d['lat'], float), np.array(d['lon'], float)
+    kya = np.array([f['mtime'] for f in d['frames']], float)
+
+    def frame(i):
+        f = np.zeros(nlat * nlon)
+        fr = d['frames'][i]
+        f[np.array(fr['idx'], int)] = np.array(fr['val'], float)
+        f = f.reshape(nlat, nlon)
+        f[~np.isfinite(f)] = 0.0
+        f[f < 0] = 0.0
+        return regrid_1deg(f, lat, lon)
+    return d, kya, frame
 
 LAT_NAMES = ('lat', 'latitude', 'y', 'nav_lat', 'LAT')
 LON_NAMES = ('lon', 'longitude', 'x', 'nav_lon', 'LON')
@@ -99,6 +116,16 @@ def main():
     ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'density'))
     a = ap.parse_args()
 
+    if a.nc.endswith(('.json', '.json.gz')):
+        d, kya, frame = load_json(a.nc)
+        a.var = d.get('variable', a.var)
+        print(f'{len(kya)} time steps, {kya.max():g} to {kya.min():g} thousand years ago')
+        return write(a, kya, frame)
+
+    try:
+        from netCDF4 import Dataset
+    except ImportError:
+        sys.exit('netCDF4 is needed: python3 -m pip install netCDF4')
     ds = Dataset(a.nc)
     if a.inspect or not a.var or not a.time_origin:
         inspect(ds)
@@ -131,7 +158,10 @@ def main():
         f[~np.isfinite(f)] = 0.0
         f[f < 0] = 0.0
         return regrid_1deg(f, lat, lon)
+    return write(a, kya, frame)
 
+
+def write(a, kya, frame):
     hi, lo = math.floor(kya.max() / a.step) * a.step, max(0.0, math.ceil(kya.min() / a.step) * a.step)
     targets = np.round(np.arange(hi, lo - 1e-9, -a.step), 4)
     frames = []
