@@ -1,0 +1,1024 @@
+{
+ "sites": [
+  {
+   "id": "feldhofer",
+   "name": "Feldhofer Cave (Neander Valley)",
+   "country": "Germany",
+   "lat": 51.23,
+   "lon": 6.95,
+   "coordSource": "Wikipedia: Neandertal (valley) - coordinates mark the valley; the original cave was quarried away",
+   "who": "Neanderthal",
+   "kya": 40,
+   "kyaMin": null,
+   "kyaMax": null,
+   "status": "accepted",
+   "note": "Find site of Neanderthal 1, the 1856 type specimen that gave Neanderthals their name; direct radiocarbon dates put it at about 40,000 years old.",
+   "sources": [
+    {
+     "cite": "Schmitz et al. 2002, PNAS",
+     "doi": "10.1073/pnas.192464099",
+     "url": "https://doi.org/10.1073/pnas.192464099"
+    },
+    {
+     "cite": "Wikipedia: Neandertal (valley)",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Neandertal_(valley)"
+    }
+   ]
+  },
+  {
+   "id": "spy",
+   "name": "Spy Cave",
+   "country": "Belgium",
+   "lat": 50.48,
+   "lon": 4.67,
+   "coordSource": "Wikipedia: Spy Cave",
+   "who": "Neanderthal",
+   "kya": null,
+   "kyaMin": 40.6,
+   "kyaMax": 44.2,
+   "status": "accepted",
+   "note": "Re-dating of Spy and other Belgian Neanderthals in 2021 found they vanished from Northwest Europe 44,200-40,600 years ago, older than earlier dates of about 36,000.",
+   "sources": [
+    {
+     "cite": "Devièse et al. 2021, PNAS",
+     "doi": "10.1073/pnas.2022466118",
+     "url": "https://doi.org/10.1073/pnas.2022466118"
+    },
+    {
+     "cite": "Wikipedia: Spy Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Spy_Cave"
+    }
+   ]
+  },
+  {
+   "id": "la-ferrassie",
+   "name": "La Ferrassie",
+   "country": "France",
+   "lat": 44.95,
+   "lon": 0.94,
+   "coordSource": "Wikipedia: La Ferrassie",
+   "who": "Neanderthal",
+   "kya": null,
+   "kyaMin": 40.8,
+   "kyaMax": 41.7,
+   "status": "accepted",
+   "note": "Rock shelter with several Neanderthal skeletons; a bone of the La Ferrassie 8 child, likely deliberately buried, is directly dated to 41,700-40,800 years ago.",
+   "sources": [
+    {
+     "cite": "Balzeau et al. 2020, Scientific Reports",
+     "doi": "10.1038/s41598-020-77611-z",
+     "url": "https://doi.org/10.1038/s41598-020-77611-z"
+    },
+    {
+     "cite": "Wikipedia: La Ferrassie",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/La_Ferrassie"
+    }
+   ]
+  },
+  {
+   "id": "el-sidron",
+   "name": "El Sidrón Cave",
+   "country": "Spain",
+   "lat": 43.39,
+   "lon": -5.33,
+   "coordSource": "Wikipedia: Sidrón Cave",
+   "who": "Neanderthal",
+   "kya": 49,
+   "kyaMin": 45.2,
+   "kyaMax": 51.6,
+   "status": "accepted",
+   "note": "Cave in Asturias holding the remains of about 13 Neanderthals, dated to about 49,000 years ago.",
+   "sources": [
+    {
+     "cite": "Wood et al. 2013, Archaeometry",
+     "doi": "10.1111/j.1475-4754.2012.00671.x",
+     "url": "https://doi.org/10.1111/j.1475-4754.2012.00671.x"
+    },
+    {
+     "cite": "Wikipedia: Sidr%C3%B3n Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Sidr%C3%B3n_Cave"
+    }
+   ]
+  },
+  {
+   "id": "gorham",
+   "name": "Gorham's Cave",
+   "country": "Gibraltar (UK)",
+   "lat": 36.12,
+   "lon": -5.34,
+   "coordSource": "Wikipedia: Gorham's Cave",
+   "who": "Neanderthal",
+   "kya": 28,
+   "kyaMin": 24,
+   "kyaMax": 28,
+   "status": "debated",
+   "note": "Neanderthal-style (Mousterian) tools here were dated to at least 28,000 and possibly 24,000 years ago, but no bones were found and the late dates are disputed.",
+   "sources": [
+    {
+     "cite": "Finlayson et al. 2006, Nature",
+     "doi": "10.1038/nature05195",
+     "url": "https://doi.org/10.1038/nature05195"
+    },
+    {
+     "cite": "Wikipedia: Gorham%27s Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Gorham%27s_Cave"
+    }
+   ]
+  },
+  {
+   "id": "mandrin",
+   "name": "Grotte Mandrin ('Thorin')",
+   "country": "France",
+   "lat": 44.47,
+   "lon": 4.77,
+   "coordSource": "Wikipedia: Grotte Mandrin",
+   "who": "Neanderthal",
+   "kya": null,
+   "kyaMin": 42,
+   "kyaMax": 50,
+   "status": "debated",
+   "note": "A late Neanderthal nicknamed Thorin, lived 50,000-42,000 years ago; his genome suggests a lineage cut off from other Neanderthals for about 50,000 years. Rests on one individual.",
+   "sources": [
+    {
+     "cite": "Slimak et al. 2024, Cell Genomics",
+     "doi": "10.1016/j.xgen.2024.100593",
+     "url": "https://doi.org/10.1016/j.xgen.2024.100593"
+    },
+    {
+     "cite": "Wikipedia: Grotte Mandrin",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Grotte_Mandrin"
+    }
+   ]
+  },
+  {
+   "id": "sima-huesos",
+   "name": "Sima de los Huesos (Atapuerca)",
+   "country": "Spain",
+   "lat": 42.37,
+   "lon": -3.52,
+   "coordSource": "Wikipedia: Atapuerca Mountains - coordinates mark the hill range, not the chamber itself",
+   "who": "Neanderthal",
+   "kya": 430,
+   "kyaMin": 410,
+   "kyaMax": 460,
+   "status": "accepted",
+   "note": "About 430,000-year-old bones whose DNA puts them on the Neanderthal side of the Neanderthal-Denisovan split; early relatives of Neanderthals rather than classic Neanderthals.",
+   "sources": [
+    {
+     "cite": "Meyer et al. 2016, Nature",
+     "doi": "10.1038/nature17405",
+     "url": "https://doi.org/10.1038/nature17405"
+    },
+    {
+     "cite": "Wikipedia: Sima de los Huesos",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Sima_de_los_Huesos"
+    }
+   ]
+  },
+  {
+   "id": "vindija",
+   "name": "Vindija Cave",
+   "country": "Croatia",
+   "lat": 46.3,
+   "lon": 16.08,
+   "coordSource": "Wikipedia: Vindija Cave",
+   "who": "Neanderthal",
+   "kya": 50,
+   "kyaMin": null,
+   "kyaMax": null,
+   "status": "accepted",
+   "note": "Source of a high-quality genome of a female Neanderthal who lived about 50,000 years ago.",
+   "sources": [
+    {
+     "cite": "Prüfer et al. 2017, Science",
+     "doi": "10.1126/science.aao1887",
+     "url": "https://doi.org/10.1126/science.aao1887"
+    },
+    {
+     "cite": "Wikipedia: Vindija Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Vindija_Cave"
+    }
+   ]
+  },
+  {
+   "id": "mezmaiskaya",
+   "name": "Mezmaiskaya Cave",
+   "country": "Russia (North Caucasus)",
+   "lat": 44.17,
+   "lon": 40.0,
+   "coordSource": "Russian Wikipedia: Мезмайская пещера (given only to the nearest minute; approximate)",
+   "who": "Neanderthal",
+   "kya": null,
+   "kyaMin": 43.0,
+   "kyaMax": 70,
+   "status": "accepted",
+   "note": "Two Neanderthals sequenced: Mezmaiskaya 1 (indirectly dated about 70,000-60,000 years) and Mezmaiskaya 2 (directly dated about 44,600-42,960 years ago).",
+   "sources": [
+    {
+     "cite": "Hajdinjak et al. 2018, Nature",
+     "doi": "10.1038/nature26151",
+     "url": "https://doi.org/10.1038/nature26151"
+    },
+    {
+     "cite": "Wikipedia: Mezmaiskaya cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Mezmaiskaya_cave"
+    }
+   ]
+  },
+  {
+   "id": "shanidar",
+   "name": "Shanidar Cave",
+   "country": "Iraq",
+   "lat": 36.83,
+   "lon": 44.22,
+   "coordSource": "Wikipedia: Shanidar Cave",
+   "who": "Neanderthal",
+   "kya": null,
+   "kyaMin": 45,
+   "kyaMax": 70,
+   "status": "accepted",
+   "note": "Neanderthal burials excavated since the 1950s; newly found remains are preliminarily dated 70,000-60,000 years and the upper group about 55,000-45,000 years ago.",
+   "sources": [
+    {
+     "cite": "Pomeroy et al. 2020, Antiquity",
+     "doi": "10.15184/aqy.2019.207",
+     "url": "https://doi.org/10.15184/aqy.2019.207"
+    },
+    {
+     "cite": "Wikipedia: Shanidar Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Shanidar_Cave"
+    }
+   ]
+  },
+  {
+   "id": "kebara",
+   "name": "Kebara Cave",
+   "country": "Israel",
+   "lat": 32.56,
+   "lon": 34.94,
+   "coordSource": "Wikipedia: Kebara Cave",
+   "who": "Neanderthal",
+   "kya": null,
+   "kyaMin": 48,
+   "kyaMax": 60,
+   "status": "accepted",
+   "note": "Site of the Kebara 2 Neanderthal burial; burnt flints from the deposits date to about 60,000-48,000 years ago.",
+   "sources": [
+    {
+     "cite": "Valladas et al. 1987, Nature",
+     "doi": "10.1038/330159a0",
+     "url": "https://doi.org/10.1038/330159a0"
+    },
+    {
+     "cite": "Wikipedia: Kebara Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Kebara_Cave"
+    }
+   ]
+  },
+  {
+   "id": "teshik-tash",
+   "name": "Teshik-Tash Cave",
+   "country": "Uzbekistan",
+   "lat": null,
+   "lon": null,
+   "coordSource": "No published coordinates found; site is in the Baysun-Tau mountains, southern Uzbekistan (Wikipedia: Teshik-Tash)",
+   "who": "Neanderthal",
+   "kya": null,
+   "kyaMin": null,
+   "kyaMax": null,
+   "status": "accepted",
+   "note": "Child skeleton found in 1938; mitochondrial DNA confirmed it as Neanderthal, extending their known range far east. The remains are not directly dated.",
+   "sources": [
+    {
+     "cite": "Krause et al. 2007, Nature",
+     "doi": "10.1038/nature06193",
+     "url": "https://doi.org/10.1038/nature06193"
+    },
+    {
+     "cite": "Wikipedia: Teshik-Tash",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Teshik-Tash"
+    }
+   ]
+  },
+  {
+   "id": "chagyrskaya",
+   "name": "Chagyrskaya Cave",
+   "country": "Russia (Altai)",
+   "lat": 51.44,
+   "lon": 83.16,
+   "coordSource": "Kolobova et al. 2020, PNAS (51°26′34.6″N, 83°09′18.0″E)",
+   "who": "Neanderthal",
+   "kya": 54,
+   "kyaMin": 49,
+   "kyaMax": 59,
+   "status": "accepted",
+   "note": "Neanderthal camp 59,000-49,000 years ago with European-style tools; DNA from 13 people here and at Okladnikov includes a father and his teenage daughter.",
+   "sources": [
+    {
+     "cite": "Kolobova et al. 2020, PNAS",
+     "doi": "10.1073/pnas.1918047117",
+     "url": "https://doi.org/10.1073/pnas.1918047117"
+    },
+    {
+     "cite": "Skov et al. 2022, Nature",
+     "doi": "10.1038/s41586-022-05283-y",
+     "url": "https://doi.org/10.1038/s41586-022-05283-y"
+    }
+   ]
+  },
+  {
+   "id": "okladnikov",
+   "name": "Okladnikov Cave",
+   "country": "Russia (Altai)",
+   "lat": 51.67,
+   "lon": 84.33,
+   "coordSource": "Wikipedia: Okladnikov Cave",
+   "who": "Neanderthal",
+   "kya": 54,
+   "kyaMin": null,
+   "kyaMax": null,
+   "status": "accepted",
+   "note": "Neanderthal remains first identified by mitochondrial DNA in 2007; Neanderthals briefly used this cave and Chagyrskaya about 54,000 years ago.",
+   "sources": [
+    {
+     "cite": "Krause et al. 2007, Nature",
+     "doi": "10.1038/nature06193",
+     "url": "https://doi.org/10.1038/nature06193"
+    },
+    {
+     "cite": "Skov et al. 2022, Nature",
+     "doi": "10.1038/s41586-022-05283-y",
+     "url": "https://doi.org/10.1038/s41586-022-05283-y"
+    },
+    {
+     "cite": "Wikipedia: Okladnikov Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Okladnikov_Cave"
+    }
+   ]
+  },
+  {
+   "id": "denisova",
+   "name": "Denisova Cave",
+   "country": "Russia (Altai)",
+   "lat": 51.4,
+   "lon": 84.68,
+   "coordSource": "Wikipedia: Denisova Cave",
+   "who": "Neanderthal and Denisovan",
+   "kya": null,
+   "kyaMin": 51.6,
+   "kyaMax": 195,
+   "status": "accepted",
+   "note": "The only cave with both groups: Denisovans from about 195,000 years ago (Denisova 3 finger, 76,200-51,600 years), Neanderthals 140,000-80,000 years, and Denny, their daughter.",
+   "sources": [
+    {
+     "cite": "Douka et al. 2019, Nature",
+     "doi": "10.1038/s41586-018-0870-z",
+     "url": "https://doi.org/10.1038/s41586-018-0870-z"
+    },
+    {
+     "cite": "Slon et al. 2018, Nature",
+     "doi": "10.1038/s41586-018-0455-x",
+     "url": "https://doi.org/10.1038/s41586-018-0455-x"
+    },
+    {
+     "cite": "Wikipedia: Denisova Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Denisova_Cave"
+    }
+   ]
+  },
+  {
+   "id": "baishiya",
+   "name": "Baishiya Karst Cave (Xiahe)",
+   "country": "China (Tibetan Plateau)",
+   "lat": 35.45,
+   "lon": 102.57,
+   "coordSource": "Wikipedia: Baishiya Karst Cave",
+   "who": "Denisovan",
+   "kya": 160,
+   "kyaMin": 45,
+   "kyaMax": 160,
+   "status": "accepted",
+   "note": "At 3,280 m; the Xiahe jaw (at least 160,000 years old) was identified by proteins, and Denisovan DNA in cave dirt dates to about 100,000 and 60,000 years ago.",
+   "sources": [
+    {
+     "cite": "Chen et al. 2019, Nature",
+     "doi": "10.1038/s41586-019-1139-x",
+     "url": "https://doi.org/10.1038/s41586-019-1139-x"
+    },
+    {
+     "cite": "Zhang et al. 2020, Science",
+     "doi": "10.1126/science.abb6320",
+     "url": "https://doi.org/10.1126/science.abb6320"
+    },
+    {
+     "cite": "Wikipedia: Baishiya Karst Cave",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Baishiya_Karst_Cave"
+    }
+   ]
+  },
+  {
+   "id": "tam-ngu-hao-2",
+   "name": "Tam Ngu Hao 2 (Cobra Cave)",
+   "country": "Laos",
+   "lat": 20.21,
+   "lon": 103.41,
+   "coordSource": "Demeter et al. 2022, Nature Communications (20°12′41.5″N, 103°24′32.2″E)",
+   "who": "Denisovan",
+   "kya": null,
+   "kyaMin": 131,
+   "kyaMax": 164,
+   "status": "debated",
+   "note": "A child's molar 164,000-131,000 years old; its shape suggests it most likely belonged to a Denisovan, but no DNA confirms this.",
+   "sources": [
+    {
+     "cite": "Demeter et al. 2022, Nature Communications",
+     "doi": "10.1038/s41467-022-29923-z",
+     "url": "https://doi.org/10.1038/s41467-022-29923-z"
+    }
+   ]
+  },
+  {
+   "id": "penghu",
+   "name": "Penghu 1 jaw (Penghu Channel)",
+   "country": "Taiwan",
+   "lat": null,
+   "lon": null,
+   "coordSource": "No published coordinates: dredged from the seafloor of the Penghu Channel, 60-120 m deep, about 25 km off western Taiwan (Chang et al. 2015, Nature Communications, 10.1038/ncomms7037)",
+   "who": "Denisovan",
+   "kya": null,
+   "kyaMin": 10,
+   "kyaMax": 190,
+   "status": "accepted",
+   "note": "Fishermen's net find; proteins identified it in 2025 as a male Denisovan. Not directly dated: most likely 10,000-70,000 or 130,000-190,000 years old.",
+   "sources": [
+    {
+     "cite": "Tsutaya et al. 2025, Science",
+     "doi": "10.1126/science.ads3888",
+     "url": "https://doi.org/10.1126/science.ads3888"
+    },
+    {
+     "cite": "Wikipedia: Penghu 1",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Penghu_1"
+    }
+   ]
+  },
+  {
+   "id": "harbin",
+   "name": "Harbin cranium ('Dragon Man')",
+   "country": "China",
+   "lat": 45.76,
+   "lon": 126.64,
+   "coordSource": "Wikipedia: Harbin (city coordinates; skull was reportedly found near the Dongjiang Bridge on the Songhua River - approximate)",
+   "who": "Denisovan",
+   "kya": 146,
+   "kyaMin": 146,
+   "kyaMax": null,
+   "status": "debated",
+   "note": "A nearly complete skull at least 146,000 years old; 2025 protein and mitochondrial DNA studies link it to Denisovans, but some researchers question contamination.",
+   "sources": [
+    {
+     "cite": "Fu et al. 2025, Science",
+     "doi": "10.1126/science.adu9677",
+     "url": "https://doi.org/10.1126/science.adu9677"
+    },
+    {
+     "cite": "Fu et al. 2025, Cell",
+     "doi": "10.1016/j.cell.2025.05.040",
+     "url": "https://doi.org/10.1016/j.cell.2025.05.040"
+    },
+    {
+     "cite": "Wikipedia: Harbin cranium",
+     "doi": null,
+     "url": "https://en.wikipedia.org/wiki/Harbin_cranium"
+    }
+   ]
+  }
+ ],
+ "admixture": [
+  {
+   "id": "nea-into-nonafricans",
+   "title": "Main Neanderthal gene flow into the ancestors of all non-Africans",
+   "from": "Neanderthals",
+   "into": "Ancestors of all non-Africans",
+   "kya": 47,
+   "kyaMin": 43.5,
+   "kyaMax": 50.5,
+   "where": "Not pinned to a place. The studies place it in Eurasia after modern humans left Africa; Max Planck's summary of Iasi et al. mentions Europe as a region of coexistence. No specific location is given.",
+   "lat": null,
+   "lon": null,
+   "amount": "About 1-2% of the genome of non-Africans today (Iasi et al. 2024 press summaries); 1.8-2.6% outside Oceania (Prüfer et al. 2017)",
+   "evidence": "Neanderthal DNA segments in more than 300 ancient and present-day genomes point to one shared, extended period of gene flow lasting about 7,000 years (50,500-43,500 years ago); the earliest modern-human genomes, from Ranis and Zlatý kůň, independently date it to 45,000-49,000 years ago.",
+   "status": "accepted",
+   "note": "Most Neanderthal DNA in living people comes from this one long period of mixing, not from many separate events.",
+   "sources": [
+    {
+     "cite": "Iasi et al. 2024, Science",
+     "doi": "10.1126/science.adq3010",
+     "url": "https://doi.org/10.1126/science.adq3010"
+    },
+    {
+     "cite": "Sümer et al. 2024, Nature",
+     "doi": "10.1038/s41586-024-08420-x",
+     "url": "https://doi.org/10.1038/s41586-024-08420-x"
+    },
+    {
+     "cite": "UC Berkeley/QB3 news on Iasi et al. 2024",
+     "doi": null,
+     "url": "https://qb3.berkeley.edu/news/a-new-timeline-for-neanderthal-interbreeding-with-modern-humans/"
+    },
+    {
+     "cite": "Max Planck Society press release on Sümer et al. 2024",
+     "doi": null,
+     "url": "https://www.mpg.de/23820703/oldest-modern-human-genomes-sequenced"
+    }
+   ]
+  },
+  {
+   "id": "mh-into-nea-early",
+   "title": "Early modern humans mix into Neanderthals (about 250,000 years ago)",
+   "from": "Early modern humans (a lineage that left Africa and later died out)",
+   "into": "Neanderthals",
+   "kya": null,
+   "kyaMin": 200,
+   "kyaMax": 270,
+   "where": "Not stated; implies an early out-of-Africa movement into Eurasia (Harris et al. 2023; Li et al. 2024).",
+   "lat": null,
+   "lon": null,
+   "amount": "About 6% of the Neanderthal genome came from modern humans (Harris et al. 2023, as reported)",
+   "evidence": "Modern-human-like segments in Neanderthal genomes, compared with diverse African genomes, point to contact about 200,000-250,000 years ago; Neanderthal mitochondrial DNA was likely replaced by an African lineage sometime 460,000-219,000 years ago.",
+   "status": "debated",
+   "note": "Several studies agree there was early mixing in this direction, but dates and amounts differ between methods.",
+   "sources": [
+    {
+     "cite": "Li et al. 2024, Science",
+     "doi": "10.1126/science.adi1768",
+     "url": "https://doi.org/10.1126/science.adi1768"
+    },
+    {
+     "cite": "Harris et al. 2023, Current Biology",
+     "doi": "10.1016/j.cub.2023.09.066",
+     "url": "https://doi.org/10.1016/j.cub.2023.09.066"
+    },
+    {
+     "cite": "Posth et al. 2017, Nature Communications",
+     "doi": "10.1038/ncomms16046",
+     "url": "https://doi.org/10.1038/ncomms16046"
+    }
+   ]
+  },
+  {
+   "id": "mh-into-altai-nea",
+   "title": "Modern humans mix into the ancestors of Altai Neanderthals",
+   "from": "Early modern humans",
+   "into": "Ancestors of Neanderthals from the Altai Mountains",
+   "kya": 100,
+   "kyaMin": 68,
+   "kyaMax": 167,
+   "where": "Possibly in the Near East, per Kuhlwilm et al. 2016",
+   "lat": null,
+   "lon": null,
+   "amount": "1.0-7.1% of the ancestry of Altai Neanderthals (model estimate)",
+   "evidence": "The Altai Neanderthal genome carries modern-human segments not seen in the Denisovan or in two European Neanderthals tested.",
+   "status": "accepted",
+   "note": "Shows modern humans were in contact with Neanderthals tens of thousands of years before the main out-of-Africa expansion.",
+   "sources": [
+    {
+     "cite": "Kuhlwilm et al. 2016, Nature",
+     "doi": "10.1038/nature16544",
+     "url": "https://doi.org/10.1038/nature16544"
+    }
+   ]
+  },
+  {
+   "id": "denny",
+   "title": "Denny: a first-generation Neanderthal-Denisovan child",
+   "from": "Neanderthal mother and Denisovan father",
+   "into": "Their daughter, Denisova 11 ('Denny')",
+   "kya": 100,
+   "kyaMin": 79.3,
+   "kyaMax": 118.1,
+   "where": "Not stated as a meeting place; the bone was found in Denisova Cave, Altai, Russia (see findSite).",
+   "lat": null,
+   "lon": null,
+   "findSite": {
+    "name": "Denisova Cave",
+    "lat": 51.4,
+    "lon": 84.68
+   },
+   "amount": "Half Neanderthal, half Denisovan (first generation); the father also had some older Neanderthal ancestry",
+   "evidence": "The genome of a bone fragment shows a Neanderthal mother and Denisovan father; the mother was closer to later European Neanderthals than to an earlier Altai Neanderthal.",
+   "status": "accepted",
+   "note": "Finding a direct hybrid among so few sequenced archaic people suggests these groups often mixed when they met.",
+   "sources": [
+    {
+     "cite": "Slon et al. 2018, Nature",
+     "doi": "10.1038/s41586-018-0455-x",
+     "url": "https://doi.org/10.1038/s41586-018-0455-x"
+    },
+    {
+     "cite": "Douka et al. 2019, Nature",
+     "doi": "10.1038/s41586-018-0870-z",
+     "url": "https://doi.org/10.1038/s41586-018-0870-z"
+    }
+   ]
+  },
+  {
+   "id": "nea-into-den",
+   "title": "Neanderthal gene flow into Denisovans",
+   "from": "Neanderthals",
+   "into": "Denisovans",
+   "kya": null,
+   "kyaMin": null,
+   "kyaMax": null,
+   "where": "Not stated",
+   "lat": null,
+   "lon": null,
+   "amount": "At least 0.5% of the Denisovan genome",
+   "evidence": "Comparison of the high-quality Altai Neanderthal and Denisovan genomes.",
+   "status": "accepted",
+   "note": "Denny's Denisovan father also carried traces of Neanderthal ancestry from mixing roughly 300-600 generations earlier.",
+   "sources": [
+    {
+     "cite": "Prüfer et al. 2014, Nature",
+     "doi": "10.1038/nature12886",
+     "url": "https://doi.org/10.1038/nature12886"
+    },
+    {
+     "cite": "Slon et al. 2018, Nature",
+     "doi": "10.1038/s41586-018-0455-x",
+     "url": "https://doi.org/10.1038/s41586-018-0455-x"
+    }
+   ]
+  },
+  {
+   "id": "superarchaic-into-den",
+   "title": "A deeper 'super-archaic' group mixes into Denisovans",
+   "from": "An unknown archaic group that split from other humans over a million years earlier",
+   "into": "Denisovans (and, per Rogers et al., earlier the shared ancestors of Neanderthals and Denisovans)",
+   "kya": null,
+   "kyaMin": null,
+   "kyaMax": null,
+   "where": "Eurasia, per Rogers et al. 2020 (no specific place)",
+   "lat": null,
+   "lon": null,
+   "amount": "An estimated 2.7-5.8% of the Denisovan genome (Prüfer et al. 2014)",
+   "evidence": "Parts of the Denisovan genome are more distant than expected; the source group split from other lineages roughly 0.9-1.4 million years ago (Prüfer et al.) or about 2 million years ago (Rogers et al.).",
+   "status": "debated",
+   "note": "The source group is known only from DNA traces; Rogers et al. suggest it may descend from the earliest human dispersal into Eurasia, but this is not settled.",
+   "sources": [
+    {
+     "cite": "Prüfer et al. 2014, Nature",
+     "doi": "10.1038/nature12886",
+     "url": "https://doi.org/10.1038/nature12886"
+    },
+    {
+     "cite": "Rogers et al. 2020, Science Advances",
+     "doi": "10.1126/sciadv.aay5483",
+     "url": "https://doi.org/10.1126/sciadv.aay5483"
+    }
+   ]
+  },
+  {
+   "id": "den-papuan-d2",
+   "title": "Denisovan gene flow into ancestors of Papuans and Aboriginal Australians (group D2)",
+   "from": "Denisovans (lineage 'D2', split from the Altai Denisovan about 363,000 years ago)",
+   "into": "Ancestors of Papuans (and shared by Aboriginal Australians and other Near Oceanians)",
+   "kya": 45.7,
+   "kyaMin": 31.9,
+   "kyaMax": 60.7,
+   "where": "Not pinned; Island Southeast Asia / tropical Asia per Jacobs et al. 2019",
+   "lat": null,
+   "lon": null,
+   "amount": "Denisovan lineages together make up around 4% of Papuan genomes (Jacobs et al. 2019)",
+   "evidence": "Analysis of 161 new genomes from Island Southeast Asia and New Guinea found two Denisovan ancestry components that had been separate for about 350,000 years.",
+   "status": "accepted",
+   "note": "The Denisovans who mixed with these ancestors were only distant relatives of the Denisovans from the Altai.",
+   "sources": [
+    {
+     "cite": "Jacobs et al. 2019, Cell",
+     "doi": "10.1016/j.cell.2019.02.035",
+     "url": "https://doi.org/10.1016/j.cell.2019.02.035"
+    },
+    {
+     "cite": "Max Planck Society press release on Jacobs et al. 2019",
+     "doi": null,
+     "url": "https://www.mpg.de/13329072/multiple-denisovan-related-ancestries-in-papuans"
+    }
+   ]
+  },
+  {
+   "id": "den-papuan-d1",
+   "title": "Later Denisovan gene flow into Papuans (group D1)",
+   "from": "Denisovans (lineage 'D1', split from the Altai Denisovan about 283,000 years ago)",
+   "into": "Ancestors of Papuans",
+   "kya": 29.8,
+   "kyaMin": 14.4,
+   "kyaMax": 50.4,
+   "where": "Possibly in New Guinea or nearby islands, per Jacobs et al. 2019",
+   "lat": null,
+   "lon": null,
+   "amount": "Part of the around 4% Denisovan ancestry in Papuans",
+   "evidence": "One Denisovan component in Papuans shows a younger admixture date, suggesting Denisovans may have survived there until about 30,000 years ago.",
+   "status": "debated",
+   "note": "The late date has wide uncertainty and implies Denisovans outlived Neanderthals; treat as a hypothesis.",
+   "sources": [
+    {
+     "cite": "Jacobs et al. 2019, Cell",
+     "doi": "10.1016/j.cell.2019.02.035",
+     "url": "https://doi.org/10.1016/j.cell.2019.02.035"
+    }
+   ]
+  },
+  {
+   "id": "den-eastasia",
+   "title": "Two pulses of Denisovan ancestry in East Asians",
+   "from": "Two Denisovan groups: one close to the Altai Denisovan, one more distant",
+   "into": "Ancestors of East Asians (first group); ancestors of Papuans and South Asians (second group)",
+   "kya": null,
+   "kyaMin": null,
+   "kyaMax": null,
+   "where": "Not stated",
+   "lat": null,
+   "lon": null,
+   "amount": "Small; Denisovan ancestry across mainland Asia is far lower than in Papuans (about 0.2% per Prüfer et al. 2014)",
+   "evidence": "A reference-free scan of 5,639 genomes found a Denisovan component close to the Altai Denisovan mainly in East Asians (Han, Dai, Japanese), separate from the component that dominates in Papuans and South Asians.",
+   "status": "accepted",
+   "note": "Means modern humans mixed with at least two different Denisovan populations.",
+   "sources": [
+    {
+     "cite": "Browning et al. 2018, Cell",
+     "doi": "10.1016/j.cell.2018.02.031",
+     "url": "https://doi.org/10.1016/j.cell.2018.02.031"
+    },
+    {
+     "cite": "Sci.News summary of Browning et al. 2018",
+     "doi": null,
+     "url": "https://www.sci.news/genetics/humans-interbred-denisovans-twice-05822.html"
+    }
+   ]
+  },
+  {
+   "id": "den-ayta",
+   "title": "Separate Denisovan gene flow into Philippine Negritos (Ayta Magbukon)",
+   "from": "Denisovans",
+   "into": "Ancestors of Philippine Negrito groups, highest in Ayta Magbukon",
+   "kya": null,
+   "kyaMin": null,
+   "kyaMax": 53,
+   "where": "In the Philippines, per Larena et al. 2021 (after Negrito and Papuan ancestors split about 53,000 years ago)",
+   "lat": null,
+   "lon": null,
+   "amount": "Ayta Magbukon have about 30-40% more Denisovan ancestry than Papuans or Aboriginal Australians - the highest known",
+   "evidence": "Genome data from Philippine ethnic groups show Denisovan ancestry that the authors attribute to an admixture independent of the Papuan one.",
+   "status": "accepted",
+   "note": "Suggests archaic people related to Denisovans lived in the Philippines; the authors raise Homo luzonensis as a possibility.",
+   "sources": [
+    {
+     "cite": "Larena et al. 2021, Current Biology",
+     "doi": "10.1016/j.cub.2021.07.022",
+     "url": "https://doi.org/10.1016/j.cub.2021.07.022"
+    }
+   ]
+  },
+  {
+   "id": "oase",
+   "title": "Oase 1: a man with a Neanderthal ancestor 4-6 generations back",
+   "from": "Neanderthals",
+   "into": "An early modern human in Europe (Oase 1)",
+   "kya": null,
+   "kyaMin": 37,
+   "kyaMax": 42,
+   "where": "In Europe, per Fu et al. 2015 / Max Planck; the jaw is from Peștera cu Oase, Romania (see findSite)",
+   "lat": null,
+   "lon": null,
+   "findSite": {
+    "name": "Peștera cu Oase",
+    "lat": 45.02,
+    "lon": 21.83,
+    "coordSource": "Wikipedia: Peștera cu Oase"
+   },
+   "amount": "About 6-9% of his genome; a Neanderthal ancestor 4-6 generations back",
+   "evidence": "Genome of a 42,000-37,000-year-old jawbone with long unbroken Neanderthal segments, a sign of very recent mixing.",
+   "status": "accepted",
+   "note": "His population seems to have left no descendants in Europe today.",
+   "sources": [
+    {
+     "cite": "Fu et al. 2015, Nature",
+     "doi": "10.1038/nature14558",
+     "url": "https://doi.org/10.1038/nature14558"
+    }
+   ]
+  },
+  {
+   "id": "bacho-kiro",
+   "title": "Bacho Kiro: early Europeans with recent Neanderthal ancestors",
+   "from": "Neanderthals",
+   "into": "Initial Upper Palaeolithic people in the Balkans",
+   "kya": null,
+   "kyaMin": 42.6,
+   "kyaMax": 45.9,
+   "where": "Not stated; the individuals are from Bacho Kiro Cave, Bulgaria (see findSite)",
+   "lat": null,
+   "lon": null,
+   "findSite": {
+    "name": "Bacho Kiro Cave",
+    "lat": 42.95,
+    "lon": 25.43,
+    "coordSource": "Wikipedia: Bacho Kiro cave"
+   },
+   "amount": "3.0-3.8% Neanderthal DNA; Neanderthal ancestors about 6-7 generations back",
+   "evidence": "Genomes of three people dated 45,930-42,580 years ago carry long Neanderthal segments.",
+   "status": "accepted",
+   "note": "Their population contributed ancestry to later East Asians and Native Americans rather than to later Europeans.",
+   "sources": [
+    {
+     "cite": "Hajdinjak et al. 2021, Nature",
+     "doi": "10.1038/s41586-021-03335-3",
+     "url": "https://doi.org/10.1038/s41586-021-03335-3"
+    }
+   ]
+  },
+  {
+   "id": "nea-back-to-africa",
+   "title": "Neanderthal ancestry carried back into Africa",
+   "from": "Neanderthal-carrying ancestors of Europeans (back-migration)",
+   "into": "African populations",
+   "kya": null,
+   "kyaMin": null,
+   "kyaMax": null,
+   "where": "Into Africa from Eurasia; the study gives no specific place or date",
+   "lat": null,
+   "lon": null,
+   "amount": "About 17 million base pairs of Neanderthal-like sequence per African individual",
+   "evidence": "A method that needs no 'Neanderthal-free' reference group found more Neanderthal-like DNA in Africans than thought, best explained by back-migration from ancestral Europeans; the authors link part of the shared signal to earlier modern-human gene flow into Neanderthals.",
+   "status": "accepted",
+   "note": "Earlier work assumed Africans had essentially no Neanderthal DNA.",
+   "sources": [
+    {
+     "cite": "Chen et al. 2020, Cell",
+     "doi": "10.1016/j.cell.2020.01.012",
+     "url": "https://doi.org/10.1016/j.cell.2020.01.012"
+    }
+   ]
+  }
+ ],
+ "today": [
+  {
+   "group": "Non-Africans outside Oceania (Europe, Asia, Americas)",
+   "neanderthalPct": "1.8-2.6% (Prüfer et al. 2017)",
+   "denisovanPct": "Low; about 0.2% in mainland Asians and Native Americans (Prüfer et al. 2014)",
+   "sources": [
+    {
+     "cite": "Prüfer et al. 2017, Science",
+     "doi": "10.1126/science.aao1887",
+     "url": "https://doi.org/10.1126/science.aao1887"
+    },
+    {
+     "cite": "Prüfer et al. 2014, Nature",
+     "doi": "10.1038/nature12886",
+     "url": "https://doi.org/10.1038/nature12886"
+    }
+   ]
+  },
+  {
+   "group": "Europeans / West Eurasians",
+   "neanderthalPct": "1.8-2.4% (Prüfer et al. 2017); about 51 million base pairs per person (Chen et al. 2020)",
+   "denisovanPct": "Not quantified in sources used",
+   "sources": [
+    {
+     "cite": "Prüfer et al. 2017, Science",
+     "doi": "10.1126/science.aao1887",
+     "url": "https://doi.org/10.1126/science.aao1887"
+    },
+    {
+     "cite": "Chen et al. 2020, Cell",
+     "doi": "10.1016/j.cell.2020.01.012",
+     "url": "https://doi.org/10.1016/j.cell.2020.01.012"
+    }
+   ]
+  },
+  {
+   "group": "East Asians",
+   "neanderthalPct": "2.3-2.6% (Prüfer et al. 2017); about 55 million base pairs per person, about 8% more than Europeans (Chen et al. 2020)",
+   "denisovanPct": "About 0.06% on average (Sankararaman et al. 2016); about 0.2% for mainland Asians (Prüfer et al. 2014) - estimates differ by method",
+   "sources": [
+    {
+     "cite": "Prüfer et al. 2017, Science",
+     "doi": "10.1126/science.aao1887",
+     "url": "https://doi.org/10.1126/science.aao1887"
+    },
+    {
+     "cite": "Chen et al. 2020, Cell",
+     "doi": "10.1016/j.cell.2020.01.012",
+     "url": "https://doi.org/10.1016/j.cell.2020.01.012"
+    },
+    {
+     "cite": "Sankararaman et al. 2016, Current Biology",
+     "doi": "10.1016/j.cub.2016.03.037",
+     "url": "https://doi.org/10.1016/j.cub.2016.03.037"
+    },
+    {
+     "cite": "Prüfer et al. 2014, Nature",
+     "doi": "10.1038/nature12886",
+     "url": "https://doi.org/10.1038/nature12886"
+    }
+   ]
+  },
+  {
+   "group": "South Asians",
+   "neanderthalPct": "Not quantified in sources used",
+   "denisovanPct": "About 0.06% on average; highest point estimate 0.10% in Sherpas (Sankararaman et al. 2016)",
+   "sources": [
+    {
+     "cite": "Sankararaman et al. 2016, Current Biology",
+     "doi": "10.1016/j.cub.2016.03.037",
+     "url": "https://doi.org/10.1016/j.cub.2016.03.037"
+    }
+   ]
+  },
+  {
+   "group": "Papuans and Aboriginal Australians",
+   "neanderthalPct": "About 1.5% (Oceanian average 1.54%, Sankararaman et al. 2016)",
+   "denisovanPct": "Around 4% in Papuans (Jacobs et al. 2019); 1.12% in Papuans by another method (Sankararaman et al. 2016); about 25 times the mainland-Asian level (Prüfer et al. 2014)",
+   "sources": [
+    {
+     "cite": "Jacobs et al. 2019, Cell",
+     "doi": "10.1016/j.cell.2019.02.035",
+     "url": "https://doi.org/10.1016/j.cell.2019.02.035"
+    },
+    {
+     "cite": "Sankararaman et al. 2016, Current Biology",
+     "doi": "10.1016/j.cub.2016.03.037",
+     "url": "https://doi.org/10.1016/j.cub.2016.03.037"
+    },
+    {
+     "cite": "Prüfer et al. 2014, Nature",
+     "doi": "10.1038/nature12886",
+     "url": "https://doi.org/10.1038/nature12886"
+    }
+   ]
+  },
+  {
+   "group": "Ayta Magbukon (Philippines)",
+   "neanderthalPct": "Not quantified in sources used",
+   "denisovanPct": "Highest known: about 30-40% more than Papuans or Aboriginal Australians (Larena et al. 2021)",
+   "sources": [
+    {
+     "cite": "Larena et al. 2021, Current Biology",
+     "doi": "10.1016/j.cub.2021.07.022",
+     "url": "https://doi.org/10.1016/j.cub.2021.07.022"
+    }
+   ]
+  },
+  {
+   "group": "Sub-Saharan Africans",
+   "neanderthalPct": "About 17 million base pairs per person, mostly via back-migration from Eurasia (Chen et al. 2020)",
+   "denisovanPct": "Not reported in sources used",
+   "sources": [
+    {
+     "cite": "Chen et al. 2020, Cell",
+     "doi": "10.1016/j.cell.2020.01.012",
+     "url": "https://doi.org/10.1016/j.cell.2020.01.012"
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "id": "nea-disappearance",
+   "title": "Neanderthals disappear from Europe",
+   "kya": 40,
+   "kyaMin": 39.26,
+   "kyaMax": 41.03,
+   "note": "The Neanderthal-linked Mousterian culture ended across Europe 41,030-39,260 years ago, after 2,600-5,400 years of overlap with modern humans; Northwest Europe may be earlier (44,200-40,600).",
+   "sources": [
+    {
+     "cite": "Higham et al. 2014, Nature",
+     "doi": "10.1038/nature13621",
+     "url": "https://doi.org/10.1038/nature13621"
+    },
+    {
+     "cite": "Devièse et al. 2021, PNAS",
+     "doi": "10.1073/pnas.2022466118",
+     "url": "https://doi.org/10.1073/pnas.2022466118"
+    }
+   ]
+  }
+ ]
+}

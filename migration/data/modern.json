@@ -1,0 +1,1211 @@
+{
+ "meta": {
+  "compiled": "2026-12-13",
+  "units": "kya = thousands of years ago; recent CE dates converted using 2000 CE as present",
+  "coordPrecision": "site = coordinates of the site itself; approximate = nearest published place (park, island, town or region) because the source gives no exact site location"
+ },
+ "events": [
+  {
+   "id": "out-of-africa",
+   "title": "Main out-of-Africa dispersal",
+   "kya": 50,
+   "kyaMin": 40,
+   "kyaMax": 60,
+   "text": "A major genetics review places the worldwide spread of the modern humans who are ancestors of all non-Africans between about 60 and 40 thousand years ago.",
+   "sources": [
+    {
+     "cite": "Bergström et al. 2021, Nature",
+     "doi": "10.1038/s41586-021-03244-5",
+     "url": "https://www.nature.com/articles/s41586-021-03244-5.pdf"
+    },
+    {
+     "cite": "Mellars et al. 2013, PNAS",
+     "doi": "10.1073/pnas.1306043110",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3696785"
+    }
+   ]
+  },
+  {
+   "id": "lgm",
+   "title": "Last Glacial Maximum",
+   "kya": 23,
+   "kyaMin": 19,
+   "kyaMax": 26.5,
+   "text": "Most of the great ice sheets stayed at their largest extent from about 26,500 until 20,000 to 19,000 years ago, lowering sea levels and joining many land masses.",
+   "sources": [
+    {
+     "cite": "Clark et al. 2009, Science",
+     "doi": "10.1126/science.1172873",
+     "url": "https://pubs.usgs.gov/publication/70036965"
+    }
+   ]
+  },
+  {
+   "id": "peopling-americas",
+   "title": "Ancestors of Native Americans spread into the Americas",
+   "kya": 18,
+   "kyaMin": 13,
+   "kyaMax": 23,
+   "text": "Genomes indicate the ancestors of all present-day Native Americans came from Siberia in a single wave no earlier than 23,000 years ago, splitting into two main branches about 13,000 years ago.",
+   "rangeNote": "kyaMax is the earliest possible arrival and kyaMin the north/south branch split, both from the source; kya is the midpoint, not a source value.",
+   "sources": [
+    {
+     "cite": "Raghavan et al. 2015, Science",
+     "doi": "10.1126/science.aab3884",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4733658"
+    }
+   ]
+  },
+  {
+   "id": "east-polynesia",
+   "title": "Rapid settlement of remote East Polynesia",
+   "kya": 0.78,
+   "kyaMin": 0.71,
+   "kyaMax": 0.81,
+   "text": "After the Society Islands were settled around 1025–1120 CE, voyagers reached Hawaiʻi, Rapa Nui and New Zealand within about 70–265 years, around 1190–1290 CE.",
+   "sources": [
+    {
+     "cite": "Wilmshurst et al. 2011, PNAS",
+     "doi": "10.1073/pnas.1015876108",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267"
+    }
+   ]
+  }
+ ],
+ "sites": [
+  {
+   "id": "jebel-irhoud",
+   "name": "Jebel Irhoud",
+   "country": "Morocco",
+   "lat": 31.86,
+   "lon": -8.87,
+   "coordSource": "Wikipedia: Jebel Irhoud",
+   "coordPrecision": "site",
+   "kya": 315,
+   "kyaMin": 281,
+   "kyaMax": 349,
+   "kind": "fossil",
+   "region": "Africa",
+   "status": "accepted",
+   "note": "Skulls, teeth and stone tools dated by heated flints to about 315,000 years ago, the oldest known fossils assigned to the Homo sapiens lineage.",
+   "sources": [
+    {
+     "cite": "Richter et al. 2017, Nature",
+     "doi": "10.1038/nature22335",
+     "url": "https://www.nature.com/articles/doi:10.1038/nature22335"
+    }
+   ]
+  },
+  {
+   "id": "omo-kibish",
+   "name": "Omo Kibish (Omo I)",
+   "country": "Ethiopia",
+   "lat": 6.0,
+   "lon": 35.83,
+   "coordSource": "Wikipedia: Omo National Park (park location; fossil site lies in the lower Omo valley)",
+   "coordPrecision": "approximate",
+   "kya": 233,
+   "kyaMin": 211,
+   "kyaMax": 255,
+   "kind": "fossil",
+   "region": "Africa",
+   "status": "accepted",
+   "note": "Volcanic ash above the Omo I skull gives a minimum age of about 233,000 years, making it the oldest securely dated Homo sapiens fossil in eastern Africa.",
+   "sources": [
+    {
+     "cite": "Vidal et al. 2022, Nature",
+     "doi": "10.1038/s41586-021-04275-8",
+     "url": "https://ui.adsabs.harvard.edu/abs/2022Natur.601..579V/abstract"
+    }
+   ],
+   "rangeNote": "233 ± 22 ka is a minimum age for the fossil."
+  },
+  {
+   "id": "blombos",
+   "name": "Blombos Cave",
+   "country": "South Africa",
+   "lat": -34.41,
+   "lon": 21.22,
+   "coordSource": "Wikipedia: Blombos Cave",
+   "coordPrecision": "site",
+   "kya": 73,
+   "kyaMin": 73,
+   "kyaMax": 73,
+   "kind": "tools",
+   "region": "Africa",
+   "status": "accepted",
+   "note": "A stone flake with a cross-hatched pattern drawn in red ochre, from layers about 73,000 years old, described as the earliest known drawing.",
+   "sources": [
+    {
+     "cite": "Henshilwood et al. 2018, Nature",
+     "doi": "10.1038/s41586-018-0514-3",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30209394/"
+    },
+    {
+     "cite": "CNRS press release 2018",
+     "doi": null,
+     "url": "https://www.cnrs.fr/en/press/discovery-earliest-drawing"
+    }
+   ],
+   "rangeNote": "Source gives a single approximate age."
+  },
+  {
+   "id": "misliya",
+   "name": "Misliya Cave",
+   "country": "Israel",
+   "lat": 32.74,
+   "lon": 34.97,
+   "coordSource": "Wikipedia: Misliya Cave",
+   "coordPrecision": "site",
+   "kya": 185,
+   "kyaMin": 177,
+   "kyaMax": 194,
+   "kind": "fossil",
+   "region": "Southwest Asia",
+   "status": "accepted",
+   "note": "An upper jaw with teeth dated to 177,000–194,000 years ago, the oldest modern human fossil found outside Africa.",
+   "sources": [
+    {
+     "cite": "Hershkovitz et al. 2018, Science",
+     "doi": "10.1126/science.aap8369",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29371468/"
+    }
+   ]
+  },
+  {
+   "id": "skhul",
+   "name": "Es Skhul",
+   "country": "Israel",
+   "lat": 32.67,
+   "lon": 34.97,
+   "coordSource": "Wikipedia: Skhul Cave",
+   "coordPrecision": "site",
+   "kya": 91,
+   "kyaMin": 66,
+   "kyaMax": 113,
+   "kind": "fossil",
+   "region": "Southwest Asia",
+   "status": "accepted",
+   "note": "Burials of early modern humans; animal teeth from the burial layers were dated by electron spin resonance (a radiation-damage clock) to about 81,000–101,000 years ago.",
+   "sources": [
+    {
+     "cite": "Stringer et al. 1989, Nature",
+     "doi": "10.1038/338756a0",
+     "url": "https://www.nature.com/articles/338756a0"
+    }
+   ],
+   "rangeNote": "Source gives 81 ± 15 ka and 101 ± 12 ka under two models; range spans both, kya is their average."
+  },
+  {
+   "id": "qafzeh",
+   "name": "Qafzeh Cave",
+   "country": "Israel",
+   "lat": 32.69,
+   "lon": 35.32,
+   "coordSource": "Wikipedia: Qafzeh Cave",
+   "coordPrecision": "site",
+   "kya": 95,
+   "kyaMin": 90,
+   "kyaMax": 100,
+   "kind": "fossil",
+   "region": "Southwest Asia",
+   "status": "accepted",
+   "note": "Burnt flints from the layers holding early modern human burials were dated by thermoluminescence (heat-reset clock) to about 90,000–100,000 years ago.",
+   "sources": [
+    {
+     "cite": "Valladas et al. 1988, Nature",
+     "doi": "10.1038/331614a0",
+     "url": "https://www.doi.org/10.1038/331614A0"
+    }
+   ]
+  },
+  {
+   "id": "al-wusta",
+   "name": "Al Wusta",
+   "country": "Saudi Arabia",
+   "lat": 28.3,
+   "lon": 41.0,
+   "coordSource": "Wikipedia: Nafud desert (exact site location not published)",
+   "coordPrecision": "approximate",
+   "kya": 88,
+   "kyaMin": 86,
+   "kyaMax": 95,
+   "kind": "fossil",
+   "region": "Southwest Asia",
+   "status": "accepted",
+   "note": "A modern human finger bone from an ancient lakebed, directly dated to at least about 88,000 years ago; the site model places it at about 95,000–86,000 years ago.",
+   "sources": [
+    {
+     "cite": "Groucutt et al. 2018, Nature Ecology & Evolution",
+     "doi": "10.1038/s41559-018-0518-2",
+     "url": "https://www.nature.com/articles/s41559-018-0518-2"
+    },
+    {
+     "cite": "Groucutt et al. 2018 (author manuscript, Oxford repository)",
+     "doi": "10.1038/s41559-018-0518-2",
+     "url": "https://ora.ox.ac.uk/objects/uuid:e7587218-86e7-4c57-8583-5de875a07843/files/m7c72dcdf951cff6eb6daa5dcf1757b9f"
+    }
+   ]
+  },
+  {
+   "id": "jebel-faya",
+   "name": "Jebel Faya (FAY-NE1)",
+   "country": "United Arab Emirates",
+   "lat": 25.12,
+   "lon": 55.85,
+   "coordSource": "Wikipedia: Jebel Faya",
+   "coordPrecision": "site",
+   "kya": 112,
+   "kyaMin": 100,
+   "kyaMax": 125,
+   "kind": "tools",
+   "region": "Southwest Asia",
+   "status": "debated",
+   "note": "Stone tools about 100,000–125,000 years old with no human fossils; the authors link them to early modern humans, but other researchers question their African origin.",
+   "sources": [
+    {
+     "cite": "Armitage et al. 2011, Science",
+     "doi": "10.1126/science.1199113",
+     "url": "https://ui.adsabs.harvard.edu/abs/2011Sci...331..453A/abstract"
+    },
+    {
+     "cite": "ScienceDaily 2011 (summary of Armitage et al.)",
+     "doi": null,
+     "url": "https://www.sciencedaily.com/releases/2011/01/110127141651.htm"
+    },
+    {
+     "cite": "Science News 2011 (quotes P. Mellars and J. Shea disputing the African link)",
+     "doi": null,
+     "url": "https://sciencenews.org/article/hints-earlier-human-exit-africa"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the reported 100,000–125,000-year range."
+  },
+  {
+   "id": "apidima",
+   "name": "Apidima Cave (Apidima 1)",
+   "country": "Greece",
+   "lat": 36.66,
+   "lon": 22.36,
+   "coordSource": "Wikipedia: Apidima Cave",
+   "coordPrecision": "site",
+   "kya": 210,
+   "kyaMin": 210,
+   "kyaMax": 210,
+   "kind": "fossil",
+   "region": "Europe",
+   "status": "debated",
+   "note": "A partial skull dated to over 210,000 years ago and identified by Harvati's team as early Homo sapiens; de Lumley's team instead classes both Apidima skulls as pre-Neanderthal.",
+   "sources": [
+    {
+     "cite": "Harvati et al. 2019, Nature",
+     "doi": "10.1038/s41586-019-1376-z",
+     "url": "https://zenodo.org/records/6646855"
+    },
+    {
+     "cite": "Natural History Museum London news 2019",
+     "doi": null,
+     "url": "https://www.nhm.ac.uk/discover/news/2019/july/modern-humans-may-have-been-in-europe-150-000-years-earlier-than.html"
+    },
+    {
+     "cite": "de Lumley et al. 2020, L'Anthropologie",
+     "doi": "10.1016/j.anthro.2019.102743",
+     "url": "https://pergamos.lib.uoa.gr/uoa/dl/object/2993297"
+    }
+   ],
+   "rangeNote": "Source gives a minimum age (more than 210 ka)."
+  },
+  {
+   "id": "grotte-mandrin",
+   "name": "Grotte Mandrin",
+   "country": "France",
+   "lat": 44.47,
+   "lon": 4.77,
+   "coordSource": "Wikipedia: Grotte Mandrin",
+   "coordPrecision": "site",
+   "kya": 54,
+   "kyaMin": 51.7,
+   "kyaMax": 56.8,
+   "kind": "fossil",
+   "region": "Europe",
+   "status": "accepted",
+   "note": "A child's tooth identified as Homo sapiens, with 'Neronian' stone points, in a layer dated to about 56,800–51,700 years ago, between Neanderthal layers.",
+   "sources": [
+    {
+     "cite": "Slimak et al. 2022, Science Advances",
+     "doi": "10.1126/sciadv.abj9496",
+     "url": "https://researchconnect.stonybrook.edu/en/publications/modern-human-incursion-into-neanderthal-territories-54000-years-a/"
+    },
+    {
+     "cite": "Natural History Museum London news 2022",
+     "doi": null,
+     "url": "https://www.nhm.ac.uk/discover/news/2022/february/oldest-evidence-modern-humans-western-europe-discovered.html"
+    }
+   ]
+  },
+  {
+   "id": "bacho-kiro",
+   "name": "Bacho Kiro Cave",
+   "country": "Bulgaria",
+   "lat": 42.95,
+   "lon": 25.43,
+   "coordSource": "Wikipedia: Bacho Kiro cave",
+   "coordPrecision": "site",
+   "kya": 45,
+   "kyaMin": 43.65,
+   "kyaMax": 45.82,
+   "kind": "fossil",
+   "region": "Europe",
+   "status": "accepted",
+   "note": "Directly dated Homo sapiens bones with early Upper Palaeolithic tools; radiocarbon places this occupation at about 45,820–43,650 years ago.",
+   "sources": [
+    {
+     "cite": "Hublin et al. 2020, Nature",
+     "doi": "10.1038/s41586-020-2259-z",
+     "url": "https://www.doi.org/10.1038/S41586-020-2259-Z"
+    },
+    {
+     "cite": "Fewlass et al. 2020, Nature Ecology & Evolution",
+     "doi": "10.1038/s41559-020-1136-3",
+     "url": "https://www.nature.com/articles/s41559-020-1136-3.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ranis",
+   "name": "Ranis (Ilsenhöhle)",
+   "country": "Germany",
+   "lat": 50.66,
+   "lon": 11.57,
+   "coordSource": "Mylopotamitaki et al. 2024 (50°39.7563′N, 11°33.9139′E)",
+   "coordPrecision": "site",
+   "kya": 45,
+   "kyaMin": 42.2,
+   "kyaMax": 46.95,
+   "kind": "ancient DNA",
+   "region": "Europe",
+   "status": "accepted",
+   "note": "Human bones identified by DNA as Homo sapiens and radiocarbon dated to about 47,000–42,000 years ago; genomes from Ranis and Zlatý kůň (Czechia) are the oldest sequenced.",
+   "sources": [
+    {
+     "cite": "Mylopotamitaki et al. 2024, Nature",
+     "doi": "10.1038/s41586-023-06923-7",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849966"
+    },
+    {
+     "cite": "Sümer et al. 2024, Nature",
+     "doi": "10.1038/s41586-024-08420-x",
+     "url": "https://www.mpg.de/23820703/oldest-modern-human-genomes-sequenced"
+    }
+   ]
+  },
+  {
+   "id": "oase",
+   "name": "Peștera cu Oase (Oase 1)",
+   "country": "Romania",
+   "lat": 45.02,
+   "lon": 21.83,
+   "coordSource": "Wikipedia: Peștera cu Oase",
+   "coordPrecision": "site",
+   "kya": 39.5,
+   "kyaMin": 37,
+   "kyaMax": 42,
+   "kind": "ancient DNA",
+   "region": "Europe",
+   "status": "accepted",
+   "note": "A jawbone directly dated to 37,000–42,000 years ago whose DNA shows a Neanderthal ancestor only four to six generations back.",
+   "sources": [
+    {
+     "cite": "Fu et al. 2015, Nature",
+     "doi": "10.1038/nature14558",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/4537386"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the source range."
+  },
+  {
+   "id": "kostenki",
+   "name": "Kostenki (Kostyonki–Borshchyovo)",
+   "country": "Russia",
+   "lat": 51.39,
+   "lon": 39.05,
+   "coordSource": "Wikipedia: Kostenki 14 (Kostyonki–Borshchyovo)",
+   "coordPrecision": "site",
+   "kya": 43.5,
+   "kyaMin": 42,
+   "kyaMax": 45,
+   "kind": "tools",
+   "region": "Europe",
+   "status": "accepted",
+   "note": "Upper Palaeolithic layers on the Don River, below a volcanic ash from Italy, dated to about 45,000–42,000 years ago, with bone and ivory tools and transported shells.",
+   "sources": [
+    {
+     "cite": "Anikovich et al. 2007, Science",
+     "doi": "10.1126/science.1133376",
+     "url": "https://experts.arizona.edu/en/publications/early-upper-paleolithic-in-eastern-europe-and-implications-for-th/"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the source range."
+  },
+  {
+   "id": "jwalapuram",
+   "name": "Jwalapuram (Locality 3)",
+   "country": "India",
+   "lat": 15.81,
+   "lon": 78.03,
+   "coordSource": "Wikipedia: Jwalapuram",
+   "coordPrecision": "site",
+   "kya": 77,
+   "kyaMin": 71,
+   "kyaMax": 83,
+   "kind": "tools",
+   "region": "South Asia",
+   "status": "debated",
+   "note": "Stone tools below and above ash from the Toba super-eruption (about 74,000 years ago); the excavators think modern humans most likely made them, critics say archaic humans.",
+   "sources": [
+    {
+     "cite": "Haslam et al. 2010, Journal of Archaeological Science",
+     "doi": "10.1016/j.jas.2010.07.034",
+     "url": "https://anthro.du.ac.in/e-resources2020/mks/The%2074%20ka%20Toba%20super-eruption%20and%20southern%20Indian%20hominins.pdf"
+    },
+    {
+     "cite": "Mellars et al. 2013, PNAS",
+     "doi": "10.1073/pnas.1306043110",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3696785"
+    }
+   ],
+   "rangeNote": "77 ± 6 ka is the luminescence age of the layer below the ash."
+  },
+  {
+   "id": "fa-hien-lena",
+   "name": "Fa-Hien Lena",
+   "country": "Sri Lanka",
+   "lat": 6.63,
+   "lon": 80.2,
+   "coordSource": "Wedage et al. 2019 (6°38′N, 80°12′E)",
+   "coordPrecision": "site",
+   "kya": 46.5,
+   "kyaMin": 45,
+   "kyaMax": 48,
+   "kind": "tools",
+   "region": "South Asia",
+   "status": "accepted",
+   "note": "Rainforest cave with the earliest microliths (small stone tools) in South Asia, about 48,000–45,000 years ago, linked to the oldest Homo sapiens remains in the region.",
+   "sources": [
+    {
+     "cite": "Wedage et al. 2019, PLOS ONE",
+     "doi": "10.1371/journal.pone.0222606",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6774521/"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the source range."
+  },
+  {
+   "id": "fuyan",
+   "name": "Fuyan Cave (Daoxian)",
+   "country": "China",
+   "lat": 25.65,
+   "lon": 111.48,
+   "coordSource": "Wikipedia: Fuyan Cave",
+   "coordPrecision": "site",
+   "kya": 100,
+   "kyaMin": 80,
+   "kyaMax": 120,
+   "kind": "fossil",
+   "region": "East Asia",
+   "status": "debated",
+   "note": "47 human teeth first dated to 80,000–120,000 years ago from cave crust; later direct radiocarbon and DNA dating of two teeth gave Holocene ages of about 9,400–2,400 years.",
+   "sources": [
+    {
+     "cite": "Liu et al. 2015, Nature",
+     "doi": "10.1038/nature15696",
+     "url": "https://www.nature.com/articles/nature15696.pdf"
+    },
+    {
+     "cite": "Sun et al. 2021, PNAS",
+     "doi": "10.1073/pnas.2019158118",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7923607"
+    }
+   ],
+   "rangeNote": "Range is the original 2015 claim; the 2021 study disputes it."
+  },
+  {
+   "id": "tianyuan",
+   "name": "Tianyuan Cave",
+   "country": "China",
+   "lat": 39.66,
+   "lon": 115.87,
+   "coordSource": "Wikipedia: Tianyuan Cave",
+   "coordPrecision": "site",
+   "kya": 40,
+   "kyaMin": 40,
+   "kyaMax": 40,
+   "kind": "ancient DNA",
+   "region": "East Asia",
+   "status": "accepted",
+   "note": "A roughly 40,000-year-old skeleton whose DNA shows a population ancestral to many present-day Asians and Native Americans, already separate from the ancestors of Europeans.",
+   "sources": [
+    {
+     "cite": "Fu et al. 2013, PNAS",
+     "doi": "10.1073/pnas.1221359110",
+     "url": "https://www.eva.mpg.de/documents/NatlAcadSciences/Fu_DNA_PNAS_2013_1609251.pdf"
+    },
+    {
+     "cite": "Yang et al. 2017, Current Biology",
+     "doi": "10.1016/j.cub.2017.09.030",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6592271"
+    }
+   ],
+   "rangeNote": "Source gives about 40 ka (34,430 ± 510 uncalibrated radiocarbon years); no calibrated range stated."
+  },
+  {
+   "id": "sakitari",
+   "name": "Sakitari Cave (Okinawa)",
+   "country": "Japan",
+   "lat": 26.14,
+   "lon": 127.75,
+   "coordSource": "Fujita et al. 2016 (26°08′15″N, 127°44′57″E; symbols corrected)",
+   "coordPrecision": "site",
+   "kya": 32.5,
+   "kyaMin": 30,
+   "kyaMax": 35,
+   "kind": "settlement",
+   "region": "East Asia",
+   "status": "accepted",
+   "note": "Cave on Okinawa used by people from about 35,000–30,000 years ago, with infant bones and the world's oldest known fishhook (about 23,000 years old).",
+   "sources": [
+    {
+     "cite": "Fujita et al. 2016, PNAS",
+     "doi": "10.1073/pnas.1607857113",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5056111"
+    },
+    {
+     "cite": "Nakazawa 2017, Current Anthropology (review: Upper Palaeolithic begins in Japan 40,000–38,000 years ago)",
+     "doi": "10.1086/694447",
+     "url": "https://www.journals.uchicago.edu/doi/10.1086/694447"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the 35,000–30,000 range in the paper title; oldest charcoal is c. 36,500 cal BP."
+  },
+  {
+   "id": "lida-ajer",
+   "name": "Lida Ajer",
+   "country": "Indonesia",
+   "lat": -0.23,
+   "lon": 100.63,
+   "coordSource": "Wikipedia: Payakumbuh (cave lies south of this town; exact location not in paper)",
+   "coordPrecision": "approximate",
+   "kya": 68,
+   "kyaMin": 63,
+   "kyaMax": 73,
+   "kind": "fossil",
+   "region": "Southeast Asia",
+   "status": "debated",
+   "note": "Two modern human teeth dated by surrounding sediments and cave formations to 73,000–63,000 years ago; critics accept the teeth as human but doubt where they lay in the deposit.",
+   "sources": [
+    {
+     "cite": "Westaway et al. 2017, Nature",
+     "doi": "10.1038/nature23452",
+     "url": "https://researchportalplus.anu.edu.au/en/publications/an-early-modern-human-presence-in-sumatra-73000-63000-years-ago/"
+    },
+    {
+     "cite": "O'Connell et al. 2018, PNAS",
+     "doi": "10.1073/pnas.1808385115",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/6112744"
+    }
+   ]
+  },
+  {
+   "id": "tam-pa-ling",
+   "name": "Tam Pà Ling",
+   "country": "Laos",
+   "lat": 20.21,
+   "lon": 103.41,
+   "coordSource": "Wikipedia: Tam Pa Ling Cave",
+   "coordPrecision": "site",
+   "kya": 77,
+   "kyaMin": 68,
+   "kyaMax": 86,
+   "kind": "fossil",
+   "region": "Southeast Asia",
+   "status": "accepted",
+   "note": "Skull and bone fragments of Homo sapiens; a 2023 study dates a frontal bone to about 70,000 and a shin fragment to about 77,000 years ago, within a 86,000–68,000-year range.",
+   "sources": [
+    {
+     "cite": "Freidline et al. 2023, Nature Communications",
+     "doi": "10.1038/s41467-023-38715-y",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10264382/"
+    },
+    {
+     "cite": "O'Connell et al. 2018, PNAS (questioned the earlier dating of this site)",
+     "doi": "10.1073/pnas.1808385115",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/6112744"
+    }
+   ]
+  },
+  {
+   "id": "niah",
+   "name": "Niah Cave",
+   "country": "Malaysia",
+   "lat": 3.81,
+   "lon": 113.78,
+   "coordSource": "Wikipedia: Niah National Park",
+   "coordPrecision": "site",
+   "kya": 40,
+   "kyaMin": 34,
+   "kyaMax": 46,
+   "kind": "fossil",
+   "region": "Southeast Asia",
+   "status": "accepted",
+   "note": "The 'Deep Skull', a modern human skull found in 1958, was restudied and tied to human activity about 46,000–34,000 years ago in lowland rainforest.",
+   "sources": [
+    {
+     "cite": "Barker et al. 2007, Journal of Human Evolution",
+     "doi": "10.1016/j.jhevol.2006.08.011",
+     "url": "https://eprints.whiterose.ac.uk/6700"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the source range."
+  },
+  {
+   "id": "madjedbebe",
+   "name": "Madjedbebe",
+   "country": "Australia",
+   "lat": -12.5,
+   "lon": 132.88,
+   "coordSource": "Wikipedia: Madjedbebe",
+   "coordPrecision": "site",
+   "kya": 65,
+   "kyaMin": 59.3,
+   "kyaMax": 70.7,
+   "kind": "tools",
+   "region": "Sahul",
+   "status": "debated",
+   "note": "Rock shelter whose oldest dense layer of stone tools was dated by sediment luminescence to about 65,000 years ago; critics argue tools sank into older sand and favour arrival near 50,000.",
+   "sources": [
+    {
+     "cite": "Clarkson et al. 2017, Nature",
+     "doi": "10.1038/nature22968",
+     "url": "https://faculty.washington.edu/bmarwick/PDFs/Clarkson_Jacobs_Marwick_2017.pdf"
+    },
+    {
+     "cite": "O'Connell et al. 2018, PNAS",
+     "doi": "10.1073/pnas.1808385115",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/6112744"
+    }
+   ],
+   "rangeNote": "65.0 ± 5.7 ka (95.4%, including systematic error)."
+  },
+  {
+   "id": "lake-mungo",
+   "name": "Lake Mungo",
+   "country": "Australia",
+   "lat": -33.75,
+   "lon": 143.08,
+   "coordSource": "Wikipedia: Lake Mungo",
+   "coordPrecision": "site",
+   "kya": 40,
+   "kyaMin": 38,
+   "kyaMax": 42,
+   "kind": "fossil",
+   "region": "Sahul",
+   "status": "accepted",
+   "note": "The Mungo I cremation and Mungo III burial are both dated to about 40,000 years ago, with people at the lake by about 50,000–46,000 years ago.",
+   "sources": [
+    {
+     "cite": "Bowler et al. 2003, Nature",
+     "doi": "10.1038/nature01383",
+     "url": "https://www.doi.org/10.1038/NATURE01383"
+    }
+   ]
+  },
+  {
+   "id": "ivane-valley",
+   "name": "Ivane Valley",
+   "country": "Papua New Guinea",
+   "lat": -8.46,
+   "lon": 147.2,
+   "coordSource": "Global Paleofire Database: Kosipe A core (swamp in the Ivane Valley; approximate for the camp sites)",
+   "coordPrecision": "approximate",
+   "kya": 46.5,
+   "kyaMin": 44,
+   "kyaMax": 49,
+   "kind": "settlement",
+   "region": "Sahul",
+   "status": "accepted",
+   "note": "Highland camps at about 2,000 m used 49,000–44,000 years ago, with stone tools and burnt pandanus nuts and yams.",
+   "sources": [
+    {
+     "cite": "Summerhayes et al. 2010, Science",
+     "doi": "10.1126/science.1193130",
+     "url": "https://agris.fao.org/search/en/records/65de5f480f3e94b9e5ce8e35"
+    },
+    {
+     "cite": "University of Queensland news 2010",
+     "doi": null,
+     "url": "https://news.uq.edu.au/2010-09-30-prehistoric-highlanders-uncovered"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the source range."
+  },
+  {
+   "id": "ust-ishim",
+   "name": "Ust'-Ishim",
+   "country": "Russia",
+   "lat": 57.74,
+   "lon": 71.2,
+   "coordSource": "Wikipedia: Ust'-Ishim man",
+   "coordPrecision": "site",
+   "kya": 45,
+   "kyaMin": 43.21,
+   "kyaMax": 46.88,
+   "kind": "ancient DNA",
+   "region": "Siberia",
+   "status": "accepted",
+   "note": "A thigh bone radiocarbon dated to 46,880–43,210 years ago gave the oldest-known modern human genome of its time, with Neanderthal mixing 7,000–13,000 years before he lived.",
+   "sources": [
+    {
+     "cite": "Fu et al. 2014, Nature",
+     "doi": "10.1038/nature13810",
+     "url": "https://reich.hms.harvard.edu/sites/reich.hms.harvard.edu/files/inline-files/2014_Fu_Nature_UstIshim_0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "yana-rhs",
+   "name": "Yana Rhinoceros Horn Site",
+   "country": "Russia",
+   "lat": 70.72,
+   "lon": 135.43,
+   "coordSource": "Wikipedia: Yana Rhinoceros Horn Site",
+   "coordPrecision": "site",
+   "kya": 31,
+   "kyaMin": 30,
+   "kyaMax": 31,
+   "kind": "settlement",
+   "region": "Siberia",
+   "status": "accepted",
+   "note": "Arctic hunting camp about 30,000 years old with stone and ivory tools; DNA from two children's milk teeth (about 31,000 years) revealed the 'Ancient North Siberians'.",
+   "sources": [
+    {
+     "cite": "Pitulko et al. 2004, Science",
+     "doi": "10.1126/science.1085219",
+     "url": "https://www.nbcnews.com/id/wbna3855039"
+    },
+    {
+     "cite": "Sikora et al. 2019, Nature",
+     "doi": "10.1038/s41586-019-1279-z",
+     "url": "https://www.cam.ac.uk/research/news/dna-from-31000-year-old-milk-teeth-leads-to-discovery-of-new-group-of-ancient-siberians"
+    }
+   ],
+   "rangeNote": "Sources give approximate ages of about 30 ka (site) and 31 ka (teeth)."
+  },
+  {
+   "id": "white-sands",
+   "name": "White Sands footprints",
+   "country": "United States",
+   "lat": 32.78,
+   "lon": -106.17,
+   "coordSource": "Wikipedia: White Sands National Park (park location, not the exact track site)",
+   "coordPrecision": "approximate",
+   "kya": 22,
+   "kyaMin": 21,
+   "kyaMax": 23,
+   "kind": "footprints",
+   "region": "Americas",
+   "status": "debated",
+   "note": "Human footprints dated by seeds to about 23,000–21,000 years ago, supported in 2023 by pollen and sediment dates; critics argue the seeds' dates are too old by thousands of years.",
+   "sources": [
+    {
+     "cite": "Bennett et al. 2021, Science",
+     "doi": "10.1126/science.abg7586",
+     "url": "https://eprints.bournemouth.ac.uk/36202/"
+    },
+    {
+     "cite": "Pigati et al. 2023, Science",
+     "doi": "10.1126/science.adh5007",
+     "url": "https://pubs.usgs.gov/publication/70249447"
+    },
+    {
+     "cite": "Madsen et al. 2022, Science (comment) and authors' response",
+     "doi": "10.1126/science.abm6987",
+     "url": "https://pubs.usgs.gov/publication/70227459"
+    },
+    {
+     "cite": "Rachal et al. 2024, Quaternary Research",
+     "doi": "10.1017/qua.2023.74",
+     "url": "https://www.cambridge.org/core/product/9E169637711C954BA75E907735C6A36A/core-reader"
+    }
+   ]
+  },
+  {
+   "id": "coopers-ferry",
+   "name": "Cooper's Ferry",
+   "country": "United States",
+   "lat": 45.91,
+   "lon": -116.4,
+   "coordSource": "Wikipedia: Cooper's Ferry site",
+   "coordPrecision": "site",
+   "kya": 16,
+   "kyaMin": 15.28,
+   "kyaMax": 16.56,
+   "kind": "tools",
+   "region": "Americas",
+   "status": "accepted",
+   "note": "Stone tools and pits along the Salmon River, Idaho, with radiocarbon dates showing repeated use about 16,560–15,280 years ago.",
+   "sources": [
+    {
+     "cite": "Davis et al. 2019, Science",
+     "doi": "10.1126/science.aax9830",
+     "url": "https://www.eurekalert.org/news-releases/525518"
+    },
+    {
+     "cite": "Archaeology magazine news 2019",
+     "doi": null,
+     "url": "https://archaeology.org/news/2019/08/30/190830-idaho-cooper-s-ferry/"
+    }
+   ]
+  },
+  {
+   "id": "monte-verde",
+   "name": "Monte Verde (MV-II)",
+   "country": "Chile",
+   "lat": -41.5,
+   "lon": -73.2,
+   "coordSource": "Wikipedia: Monte Verde",
+   "coordPrecision": "site",
+   "kya": 14.5,
+   "kyaMin": 13.98,
+   "kyaMax": 14.5,
+   "kind": "settlement",
+   "region": "Americas",
+   "status": "debated",
+   "note": "Long accepted as a camp about 14,500 years old; a 2026 study argues it is no older than about 8,200 years, a claim the excavators and other researchers reject.",
+   "sources": [
+    {
+     "cite": "Dillehay et al. 2008, Science",
+     "doi": "10.1126/science.1156533",
+     "url": "https://en.wikipedia.org/wiki/Monte_Verde"
+    },
+    {
+     "cite": "Dillehay et al. 2015, PLOS ONE",
+     "doi": "10.1371/journal.pone.0141923",
+     "url": "https://ui.adsabs.harvard.edu/abs/2015PLoSO..1041923D"
+    },
+    {
+     "cite": "Surovell et al. 2026, Science",
+     "doi": "10.1126/science.adw9217",
+     "url": "https://www.usgs.gov/publications/a-mid-holocene-age-monte-verde-challenges-timeline-human-colonization-south-america"
+    },
+    {
+     "cite": "Science eLetters 2026 (Waters et al.; Dillehay et al.; Meltzer et al.) replying to Surovell et al.",
+     "doi": null,
+     "url": "https://liberalarts.tamu.edu/csfa/wp-content/uploads/sites/14/2026/05/Three-Critiques.pdf"
+    }
+   ],
+   "rangeNote": "About 14.5 ka (Dillehay 2015); seaweed dated 14,220–13,980 cal BP (Dillehay 2008). Surovell et al. 2026 propose about 8.2–4.2 ka instead."
+  },
+  {
+   "id": "paisley-caves",
+   "name": "Paisley Caves",
+   "country": "United States",
+   "lat": 42.76,
+   "lon": -120.55,
+   "coordSource": "Wikipedia: Paisley Caves",
+   "coordPrecision": "site",
+   "kya": 14.3,
+   "kyaMin": 14.3,
+   "kyaMax": 14.3,
+   "kind": "ancient DNA",
+   "region": "Americas",
+   "status": "debated",
+   "note": "Dried faeces about 14,300 years old with human DNA; a 2009 comment questioned whether one was human, and a 2012 independent lab test confirmed human DNA in pre-Clovis samples.",
+   "sources": [
+    {
+     "cite": "Gilbert et al. 2008, Science",
+     "doi": "10.1126/science.1154116",
+     "url": "https://researchprofiles.ku.dk/da/publications/dna-from-pre-clovis-human-coprolites-in-oregon-north-america/"
+    },
+    {
+     "cite": "NPR 2008 (age of about 14,300 years)",
+     "doi": null,
+     "url": "https://www.npr.org/2008/04/03/89355318/fossilized-feces-tell-tale-of-earliest-americans"
+    },
+    {
+     "cite": "Comment on Gilbert et al. 2008, Science 2009 (authors not confirmed)",
+     "doi": "10.1126/science.1167531",
+     "url": "https://ui.adsabs.harvard.edu/abs/2009Sci...325R.148G"
+    },
+    {
+     "cite": "Jenkins et al. 2012, Science",
+     "doi": "10.1126/science.1218443",
+     "url": "https://digitalcommons.usf.edu/kip_articles/911"
+    }
+   ],
+   "rangeNote": "Source gives about 12,300 radiocarbon years (about 14,300 calendar years); no range stated."
+  },
+  {
+   "id": "anzick",
+   "name": "Anzick site",
+   "country": "United States",
+   "lat": 45.99,
+   "lon": -110.65,
+   "coordSource": "Wikipedia: Anzick site",
+   "coordPrecision": "site",
+   "kya": 12.6,
+   "kyaMin": 12.56,
+   "kyaMax": 12.71,
+   "kind": "ancient DNA",
+   "region": "Americas",
+   "status": "accepted",
+   "note": "A child buried with Clovis tools, dated to 12,707–12,556 years ago, whose genome is closer to all Indigenous Americans than to any other group.",
+   "sources": [
+    {
+     "cite": "Rasmussen et al. 2014, Nature",
+     "doi": "10.1038/nature13025",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878442"
+    }
+   ]
+  },
+  {
+   "id": "bluefish-caves",
+   "name": "Bluefish Caves",
+   "country": "Canada",
+   "lat": 67.15,
+   "lon": -140.58,
+   "coordSource": "Wikipedia: Bluefish Caves",
+   "coordPrecision": "site",
+   "kya": 24,
+   "kyaMin": 24,
+   "kyaMax": 24,
+   "kind": "tools",
+   "region": "Americas",
+   "status": "debated",
+   "note": "A horse jaw with apparent cut marks dated to about 24,000 years ago was claimed as the oldest site in North America; critics doubt the layers and whether people made the marks.",
+   "sources": [
+    {
+     "cite": "Bourgeon et al. 2017, PLOS ONE",
+     "doi": "10.1371/journal.pone.0169486",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5218561"
+    },
+    {
+     "cite": "Krasinski & Blong 2020, Arctic Anthropology",
+     "doi": "10.3368/aa.57.1.1",
+     "url": "https://aa.uwpress.org/content/57/1/1"
+    }
+   ],
+   "rangeNote": "Source gives about 24,000 cal BP for the oldest cut-marked bone."
+  },
+  {
+   "id": "qeqertasussuk",
+   "name": "Qeqertasussuk",
+   "country": "Greenland (Denmark)",
+   "lat": 69.0,
+   "lon": -52.0,
+   "coordSource": "Wikipedia: Disko Bay (site lies in southern Disko Bay)",
+   "coordPrecision": "approximate",
+   "kya": 3.9,
+   "kyaMin": 3.6,
+   "kyaMax": 4.17,
+   "kind": "ancient DNA",
+   "region": "Americas",
+   "status": "accepted",
+   "note": "Hair from a Saqqaq-culture man, about 4,170–3,600 years old, gave the first ancient human genome, showing a Palaeo-Inuit migration from Siberia separate from Native Americans and Inuit.",
+   "sources": [
+    {
+     "cite": "Rasmussen et al. 2010, Nature",
+     "doi": "10.1038/nature08835",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3951495"
+    },
+    {
+     "cite": "Grønnow 2017, Meddelelser om Grønland (site dated about 2350–1750 BC)",
+     "doi": null,
+     "url": "https://tidsskrift.dk/meddrgroenland_man_soc/article/view/147069"
+    }
+   ]
+  },
+  {
+   "id": "trinidad",
+   "name": "Trinidad (earliest Caribbean settlement)",
+   "country": "Trinidad and Tobago",
+   "lat": 10.5,
+   "lon": -61.3,
+   "coordSource": "Wikipedia: Trinidad",
+   "coordPrecision": "approximate",
+   "kya": 7.85,
+   "kyaMin": 7.29,
+   "kyaMax": 8.42,
+   "kind": "settlement",
+   "region": "Americas",
+   "status": "accepted",
+   "note": "A review of Caribbean radiocarbon dates models Trinidad's first settlement at 8,420–7,285 years ago, when it lay near the mainland; Cuba, Curaçao and Barbados follow around 5,900–4,400.",
+   "sources": [
+    {
+     "cite": "Napolitano et al. 2019, Science Advances",
+     "doi": "10.1126/sciadv.aar7806",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6957329"
+    }
+   ],
+   "rangeNote": "kya is the midpoint of the modelled 95% range."
+  },
+  {
+   "id": "teouma",
+   "name": "Teouma (Efate)",
+   "country": "Vanuatu",
+   "lat": -17.67,
+   "lon": 168.42,
+   "coordSource": "Wikipedia: Efate (island; exact site location not given)",
+   "coordPrecision": "approximate",
+   "kya": 2.9,
+   "kyaMin": 2.71,
+   "kyaMax": 3.11,
+   "kind": "settlement",
+   "region": "Pacific",
+   "status": "accepted",
+   "note": "Lapita-culture cemetery, among the first in Remote Oceania, regularly used about 2,940–2,880 years ago, possibly from 3,110 years ago until about 2,710.",
+   "sources": [
+    {
+     "cite": "Petchey et al. 2014, Journal of Archaeological Science",
+     "doi": null,
+     "url": "https://researchportalplus.anu.edu.au/en/publications/radiocarbon-dating-of-burials-from-the-teouma-lapita-cemetery-efa/"
+    }
+   ],
+   "rangeNote": "Values are cal BP (before 1950)."
+  },
+  {
+   "id": "society-islands",
+   "name": "Society Islands",
+   "country": "French Polynesia",
+   "lat": -16.85,
+   "lon": -151.4,
+   "coordSource": "Wikipedia: Society Islands",
+   "coordPrecision": "approximate",
+   "kya": 0.93,
+   "kyaMin": 0.88,
+   "kyaMax": 0.98,
+   "kind": "settlement",
+   "region": "Pacific",
+   "status": "accepted",
+   "note": "High-precision radiocarbon dating puts the first settlement of the Society Islands at about 1025–1120 CE, the start of East Polynesian settlement.",
+   "sources": [
+    {
+     "cite": "Wilmshurst et al. 2011, PNAS",
+     "doi": "10.1073/pnas.1015876108",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267"
+    }
+   ],
+   "rangeNote": "Converted from CE dates using 2000 CE as present."
+  },
+  {
+   "id": "hawaii",
+   "name": "Hawaiʻi",
+   "country": "United States",
+   "lat": 20.9,
+   "lon": -156.6,
+   "coordSource": "Wikipedia: Hawaiian Islands",
+   "coordPrecision": "approximate",
+   "kya": 0.76,
+   "kyaMin": 0.73,
+   "kyaMax": 0.78,
+   "kind": "settlement",
+   "region": "Pacific",
+   "status": "accepted",
+   "note": "Polynesian voyagers first settled the Hawaiian Islands around 1219–1266 CE, according to high-precision radiocarbon dating.",
+   "sources": [
+    {
+     "cite": "Wilmshurst et al. 2011, PNAS",
+     "doi": "10.1073/pnas.1015876108",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267"
+    }
+   ],
+   "rangeNote": "Converted from CE dates using 2000 CE as present."
+  },
+  {
+   "id": "rapa-nui",
+   "name": "Rapa Nui (Easter Island)",
+   "country": "Chile",
+   "lat": -27.12,
+   "lon": -109.35,
+   "coordSource": "Wikipedia: Easter Island",
+   "coordPrecision": "approximate",
+   "kya": 0.79,
+   "kyaMin": 0.72,
+   "kyaMax": 0.85,
+   "kind": "settlement",
+   "region": "Pacific",
+   "status": "accepted",
+   "note": "First settled around 1150–1280 CE in a 2020 model, consistent with the 1200–1253 CE estimate of 2011.",
+   "sources": [
+    {
+     "cite": "DiNapoli et al. 2020, Journal of Archaeological Science",
+     "doi": "10.1016/j.jas.2020.105094",
+     "url": "https://par.nsf.gov/servlets/purl/10194938"
+    },
+    {
+     "cite": "Wilmshurst et al. 2011, PNAS",
+     "doi": "10.1073/pnas.1015876108",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267"
+    }
+   ],
+   "rangeNote": "Converted from CE dates using 2000 CE as present."
+  },
+  {
+   "id": "wairau-bar",
+   "name": "Wairau Bar",
+   "country": "New Zealand",
+   "lat": -41.5,
+   "lon": 174.05,
+   "coordSource": "Wikipedia: Wairau Bar",
+   "coordPrecision": "site",
+   "kya": 0.71,
+   "kyaMin": 0.7,
+   "kyaMax": 0.72,
+   "kind": "ancient DNA",
+   "region": "Pacific",
+   "status": "accepted",
+   "note": "Early Polynesian village and burial ground securely dated to about 1285–1300 CE, whose burials yielded genomes of some of the first New Zealanders.",
+   "sources": [
+    {
+     "cite": "Knapp et al. 2012, PNAS",
+     "doi": "10.1073/pnas.1209896109",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3494939"
+    },
+    {
+     "cite": "Wilmshurst et al. 2011, PNAS (New Zealand settled about 1230–1282 CE)",
+     "doi": "10.1073/pnas.1015876108",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267"
+    }
+   ],
+   "rangeNote": "Converted from CE dates using 2000 CE as present."
+  },
+  {
+   "id": "christmas-river",
+   "name": "Christmas River (Ilaka), Madagascar",
+   "country": "Madagascar",
+   "lat": -22.77,
+   "lon": 45.36,
+   "coordSource": "Hansford et al. 2018 (given as 22°46′257″S, 45°21′802″E; read as decimal minutes)",
+   "coordPrecision": "site",
+   "kya": 10.6,
+   "kyaMin": 10.51,
+   "kyaMax": 10.72,
+   "kind": "cut-marked animal bones",
+   "region": "Africa",
+   "status": "debated",
+   "note": "Elephant bird bones with apparent butchery marks dated to about 10,500 years ago suggest early humans; a rival study finds no convincing human presence before about 1,350 years ago.",
+   "sources": [
+    {
+     "cite": "Hansford et al. 2018, Science Advances",
+     "doi": "10.1126/sciadv.aat6925",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6135541"
+    },
+    {
+     "cite": "Anderson et al. 2018, PLOS ONE",
+     "doi": "10.1371/journal.pone.0204368",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179221"
+    }
+   ],
+   "rangeNote": "10,721–10,511 cal BP for the dated bone; Anderson et al. propose colonization about 1,350–1,100 years ago."
+  }
+ ]
+}
