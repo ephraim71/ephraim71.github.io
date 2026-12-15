@@ -25,7 +25,7 @@ except ImportError:
 
 LAT_NAMES = ('lat', 'latitude', 'y', 'nav_lat', 'LAT')
 LON_NAMES = ('lon', 'longitude', 'x', 'nav_lon', 'LON')
-TIME_NAMES = ('time', 'TIME', 't', 'age', 'year', 'years', 'kyr')
+TIME_NAMES = ('time', 'TIME', 'mtime', 't', 'age', 'year', 'years', 'kyr')
 
 
 def find(ds, names):

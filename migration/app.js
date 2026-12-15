@@ -634,7 +634,7 @@ function openModel() {
 <li><b>Americas:</b> the model crosses the Bering land bridge 14,000 to 10,000 years ago, later than Cooper's Ferry in Idaho, about 16,000 years ago.</li>
 </ul>
 <p class="small">The dots on the map are dated finds from the papers cited on each one. The colour layer is the model on its own; the two were not fitted to each other.</p>
-<h3>Sources</h3><ul class="src"><li><a href="https://doi.org/10.1038/nature19365" target="_blank" rel="noopener">Timmermann &amp; Friedrich 2016, Nature</a></li></ul>`);
+<h3>Sources</h3><ul class="src"><li><a href="https://doi.org/10.1038/nature19365" target="_blank" rel="noopener">Timmermann &amp; Friedrich 2016, Nature</a></li><li><a href="https://climatedata.ibs.re.kr/data/human-dispersal-simulation/human-density" target="_blank" rel="noopener">Model output: ICCP Climate Data, IBS Center for Climate Physics</a></li></ul>`);
 }
 $('infoBtn').onclick = () => $('about').showModal();
 

@@ -53,6 +53,8 @@ The shaded layer is the human dispersal model of Timmermann & Friedrich (2016, N
 
     python3 -m pip install numpy netCDF4 Pillow
     python3 build/build-density.py MODEL.nc --inspect
-    python3 build/build-density.py MODEL.nc --var <density variable> --time-origin bp
+    python3 build/build-density.py human_density.nc --var human_density_a --time-unit kyr --time-origin bp --scenario "A (early exit)"
+
+`human_density.nc` (about 130 MB) is the model's "human density" file from the ICCP Climate Data server; `human_density_a` is scenario A (early exit) and `human_density_b` scenario B (late exit), in individuals per 100 km², one snapshot per 1,000 years.
 
 The model data's licence is set by its authors' data server and must be checked before the frames are published.
