@@ -49,13 +49,13 @@ Code: MIT (see the repository licence). Data credits: see `DATA-LICENSES.md`.
 
 ## Model density layer
 
-The shaded layer is the human dispersal model of Timmermann & Friedrich (2016, Nature, doi:10.1038/nature19365), scenario A (early exit). It is a simulation, not evidence, and the map's card for it lists where it differs from the dated finds. The page shows the layer only when `data/density/` exists.
+The shaded layer is the human dispersal model of Timmermann & Friedrich (2016, Nature, doi:10.1038/nature19365), scenario B (late exit), the one closer to the evidence on when people left Africa. It is a simulation, not evidence, and the map's card for it lists where it differs from the dated finds. The page shows the layer only when `data/density/` exists.
 
-`data/human_density_a.json.gz` is a sparse copy of `human_density_a` from the model's `human_density.nc` (see `data/README.md`). The frames in `data/density/` are built from it:
+`data/human_density_b.json.gz` and `data/human_density_a.json.gz` are sparse copies of scenarios B (late exit) and A (early exit) from the model's `human_density.nc` (see `data/README.md`). The frames in `data/density/` are built from B:
 
     python3 -m pip install numpy Pillow
-    python3 build/build-density.py data/human_density_a.json.gz --min 0.01 --scenario "A, early exit"
+    python3 build/build-density.py data/human_density_b.json.gz --min 0.01 --scenario "B, late exit"
 
-The script also reads the original netCDF file (`--inspect` first, then `--var human_density_a --time-unit kyr --time-origin bp`; needs netCDF4).
+The script also reads the original netCDF file (`--inspect` first, then `--var human_density_b --time-unit kyr --time-origin bp`; needs netCDF4).
 
 The model data's source page gives no licence. Check it before the page is published.

@@ -660,9 +660,12 @@ function openModel() {
 <p>Timmermann and Friedrich (2016) simulated people spreading, growing and dying out under the climate of the past ${nf(Math.round(sp[1] * 1000))} years: temperature, plant growth, deserts and sea level, all from a climate model. Their run starts with people in Africa ${nf(Math.round(sp[1] * 1000))} years ago. Its last snapshot is ${nf(Math.round(sp[0] * 1000))} years ago, so after that the map keeps showing that snapshot. The colours show how many people per 100 km² the model gives for each place at the time on the slider${m.scenario ? ` (their scenario ${esc(m.scenario)})` : ''}.</p>
 <h3>Where it differs from the finds</h3>
 <ul class="plain">
-<li><b>Europe:</b> the model has a few people in southern Europe by about 90,000 to 80,000 years ago. The paper itself notes this is earlier than the evidence, which puts modern humans in Europe from about 45,000 years ago. The oldest accepted find on this map is Grotte Mandrin, about 54,000 years ago.</li>
-<li><b>Americas:</b> the model reaches Alaska about 12,000 to 10,000 years ago and the rest of the Americas about 9,000 to 5,000 years ago. That is later than Cooper's Ferry in Idaho, about 16,000 years ago, and Monte Verde in Chile, about 14,500 years ago.</li>
+<li><b>Leaving Africa:</b> this run has people spreading out through Arabia and the Levant from about 83,000 years ago. Most studies put the dispersal that left lasting descendants at about 70,000 to 50,000 years ago. Earlier groups, like those at Skhul and Qafzeh, are on the map as dated finds.</li>
+<li><b>Europe:</b> the model has people in southern Europe by about 80,000 years ago. The evidence puts modern humans in Europe from about 45,000 years ago, and the oldest accepted find on this map is Grotte Mandrin, about 54,000 years ago.</li>
+<li><b>Australia:</b> the model reaches Australia about 50,000 years ago. The oldest find on the map, Madjedbebe, is dated to about 65,000 years ago, though that date is debated.</li>
+<li><b>Americas:</b> the model reaches Alaska only about 9,000 years ago and the rest of the Americas about 4,000 to 2,000 years ago. That is much later than Cooper's Ferry in Idaho, about 16,000 years ago, and Monte Verde in Chile, about 14,500 years ago.</li>
 </ul>
+<p class="small">The paper also has an early exit run (scenario A), where people leave Africa about 105,000 years ago. This map shows the late exit run (scenario B) because its timing is closer to the evidence.</p>
 <p class="small">The dots on the map are dated finds from the papers cited on each one. The colour layer is the model on its own; the two were not fitted to each other.</p>
 <h3>Sources</h3><ul class="src"><li><a href="https://doi.org/10.1038/nature19365" target="_blank" rel="noopener">Timmermann &amp; Friedrich 2016, Nature</a></li><li><a href="https://climatedata.ibs.re.kr/data/human-dispersal-simulation/human-density" target="_blank" rel="noopener">Model output: ICCP Climate Data, IBS Center for Climate Physics</a></li></ul>`);
 }
@@ -722,7 +725,7 @@ async function init() {
       DEN = await r.json();
       buildDenMap(); paintKey();
       $('modelPill').hidden = false;
-      if (h == null) setPos(t2pos(Math.min(110, DEN.frames[0])), { noHash: true });
+      if (h == null) setPos(t2pos(Math.min(100, DEN.frames[0])), { noHash: true });
       else { updateKey(); draw(); }
       resize();
     }

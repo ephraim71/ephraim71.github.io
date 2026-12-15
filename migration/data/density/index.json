@@ -1,8 +1,8 @@
 {
  "source": "Timmermann & Friedrich 2016, Nature, doi:10.1038/nature19365",
- "scenario": "A, early exit",
- "file": "human_density_a.json.gz",
- "variable": "human_density_a",
+ "scenario": "B, late exit",
+ "file": "human_density_b.json.gz",
+ "variable": "human_density_b",
  "units": "people per 100 km\u00b2",
  "frames": [
   125.0,
