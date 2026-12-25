@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kailasapuram Simulator</title>
-<meta name="description" content="Farm, trade, drive and live in the village. A 3D simulator of S.Kailasapuram.">
+<title>GTA Kailasapuram</title>
+<meta name="description" content="GTA Kailasapuram. 10 story missions in the village of S.Kailasapuram, in 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&display=swap">
 <style>
@@ -29,7 +29,7 @@ h1{margin:0;font-size:clamp(32px,10cqw,58px);line-height:1.05;font-weight:800;te
 .osm{position:absolute;left:20px;bottom:8px;margin:0;font-size:13px;text-shadow:0 1px 3px #0a3440}.osm a{color:#fff}
 @container (min-aspect-ratio:1/1){#menu{grid-template:auto 1fr auto/minmax(0,1fr) minmax(0,1fr);column-gap:32cqmin;padding:18px max(4cqw,20px)}h1{font-size:clamp(30px,5cqw,60px)}.head{grid-area:1/1}.pick{grid-area:1/2/4/3;align-self:end;justify-self:end;width:min(100%,300px)}.dress{grid-template-columns:1fr}.dress button{min-height:50px}}
 </style>
-<div id="menu"><div class="head"><h1>Kailasapuram Simulator</h1><p class="goal">Farm, trade, drive and live in the village.</p></div>
+<div id="menu"><div class="head"><h1>GTA Kailasapuram</h1><p class="goal">10 story missions in one village. From one small field to the hero of Kailasapuram.</p></div>
 <p class="osm">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
 <div class="pick"><div class="dress" id="dress" role="group" aria-label="Costume"></div><div class="act"><button class="big" id="play" disabled>Loading…</button><button class="alt" id="snd" aria-pressed="true">Sound on</button></div></div></div>
 <style>
@@ -50,18 +50,31 @@ h1{margin:0;font-size:clamp(32px,10cqw,58px);line-height:1.05;font-weight:800;te
 #end section{display:grid;gap:10px;width:min(300px,84cqw);text-align:center}#end h2{margin:0;font-size:36px}
 @container (max-height:460px){#joy{bottom:16px}#gun{bottom:186px;height:44px}#scope{bottom:236px}}
 @media(hover:hover) and (pointer:fine){#joy{display:none}}
+#mis{top:10px;right:300px}.va #horn{right:122px;bottom:98px}#dist{margin-left:8px;font-weight:800;font-size:15px}
+#hurt{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,transparent 45%,#a01208)}
+#cap{position:absolute;left:0;right:0;bottom:0;height:23cqh;min-height:84px;padding:9px 12cqw;background:#000;text-align:center;pointer-events:auto;font-size:clamp(16px,2.5cqw,22px);line-height:1.25}#cw{display:block;color:var(--sun);font-size:15px}
+#hud.cine::before{content:"";position:absolute;left:0;right:0;top:0;height:12cqh;background:#000}#hud.cine>*:not(#cap):not(#hurt){visibility:hidden}
+#hud.duel>*:not(#duel):not(#joy):not(#msg):not(#stop):not(#hurt){visibility:hidden}
+#fade,#mt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;font-size:clamp(26px,5.4cqw,46px);opacity:0;pointer-events:none;transition:opacity .5s;line-height:1.1}#fade{background:#000}#mt{padding-top:26cqh}#fade.on,#mt.on{opacity:1}#mt{text-shadow:0 3px 0 var(--ink),0 0 16px var(--ink)}#mt small{display:block;font-size:.5em;color:var(--sun)}
+.bar{height:14px;border-radius:7px;background:#0a3440;border:2px solid #fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+#bossb{position:absolute;left:47%;bottom:16px;width:min(34cqw,300px);transform:translateX(-50%);text-align:center;font-size:15px;text-shadow:0 1px 3px #0a3440}
+#duel .f{position:absolute;top:10px;width:36cqw;font-size:17px;font-weight:800;text-shadow:0 2px 3px #0a3440}#duel .f:nth-child(1){left:14px}#hud.duel #stop{right:12px}#duel .f:nth-child(2){right:68px;text-align:right}#duel .f .bar{height:18px}#duel .st{height:8px;margin-top:4px;width:60%;border-width:1px}#duel .st i{background:var(--sun)}
+#duel .k{color:#fff;font-size:17px;font-weight:800;border:4px solid #fff}#dp{right:128px;bottom:22px;width:92px;height:92px;background:var(--sea)}#dk{right:20px;bottom:62px;width:100px;height:100px;background:var(--red)}#dj{right:124px;bottom:126px;width:76px;height:76px;background:var(--ink)}
 </style>
-<div id="hud" hidden><div id="lens" hidden></div>
-<div class="top"><b id="money"></b><p id="info"></p><span id="goal"></span></div>
+<div id="hud" hidden><div id="hurt"></div><div id="lens" hidden></div>
+<div class="top"><b id="money"></b><p id="info"></p><span id="goal"></span><span id="dist"></span></div>
+<button class="s" id="mis">Missions</button><div id="bossb" hidden><span id="bn"></span><div class="bar"><i id="bh"></i></div></div>
+<div id="duel" hidden><div class="f"><span id="dn1"></span><div class="bar"><i id="dh1"></i></div><div class="bar st"><i id="ds1"></i></div></div><div class="f"><span id="dn2"></span><div class="bar"><i id="dh2"></i></div></div><button class="k" id="dj">Jump</button><button class="k" id="dp">Peck</button><button class="k" id="dk">Kick</button></div>
 <button class="s" id="eye" aria-pressed="false">View</button><button class="s" id="bag">Bag</button><button class="s" id="stop" aria-label="Pause"><svg width="16" height="16"><path d="M2 1h4v14H2zM10 1h4v14h-4z" fill="#fff"/></svg></button><button class="s" id="song" hidden></button><canvas id="map" width="208" height="208"></canvas>
 <svg id="aim" viewBox="0 0 26 26" stroke="#fff" stroke-width="2"><path d="M13 1v7M13 18v7M1 13h7M18 13h7"/></svg><div id="msg" role="status"></div><div id="joy"><i id="nub"></i></div>
 <button class="s" id="scope" hidden>Scope</button><button class="s" id="gun"></button><button class="s" id="horn" hidden>Horn</button><button class="k" id="jump"><span><svg width="20" height="16"><path d="M10 0L20 11H14V16H6V11H0z" fill="#fff"/></svg>Fly</span></button>
-<button class="k" id="fire" aria-label="Fire" hidden><svg width="40" height="40" fill="none" stroke="#fff" stroke-width="4"><circle cx="20" cy="20" r="12"/><path d="M20 1v10M20 29v10M1 20h10M29 20h10"/></svg></button><button id="act" hidden></button></div>
+<button class="k" id="fire" aria-label="Fire" hidden><svg width="40" height="40" fill="none" stroke="#fff" stroke-width="4"><circle cx="20" cy="20" r="12"/><path d="M20 1v10M20 29v10M1 20h10M29 20h10"/></svg></button><button id="act" hidden></button><div id="cap" role="status" hidden><b id="cw"></b><span id="ct"></span></div></div>
+<div id="mt" role="status"></div><div id="fade"></div>
 <div id="pan" hidden><div id="box"></div></div>
 <div id="end" hidden><section><h2>Paused</h2><button class="big" id="again">Continue</button><button class="alt" id="home">Change costume</button></section></div>
 </div>
 <script>addEventListener('error',e=>{const p=document.getElementById('play');if(p&&p.disabled&&e.message)p.textContent='3D did not start'})</script>
 <script src="three.min.js"></script>
-<script src="crowd.js"></script><script src="beasts.js"></script><script src="world.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="sim1.js"></script><script src="sim2.js"></script><script src="sim3.js"></script><script src="sim4.js"></script><script src="main.js"></script>
+<script src="crowd.js"></script><script src="beasts.js"></script><script src="world.js"></script><script src="people.js"></script><script src="sound.js"></script><script src="sim1.js"></script><script src="sim2.js"></script><script src="sim3.js"></script><script src="sim4.js"></script><script src="sim5.js"></script><script src="sim6.js"></script><script src="sim7.js"></script><script src="main.js"></script>
 </body>
 </html>

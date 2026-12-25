@@ -7,7 +7,7 @@ for(const k in GOODS)G.bag[k]=0;for(const k of CK)G.seed[k]??=0;
 const NX=12,NZ=8,CS=3,FX=-70,FZ=98,cells=Array.from({length:NX*NZ},()=>({s:0,c:null,g:0,w:0}));
 let store={};try{store=JSON.parse(localStorage.getItem('kailasapuram-sim'))||{}}catch(e){}
 if(store.v===1){for(const k of['money','sel','can','day','goal','sold'])if(store[k]!=null)G[k]=store[k];Object.assign(G.bag,store.bag);Object.assign(G.seed,store.seed);store.cells?.forEach((q,i)=>{if(cells[i])[cells[i].s,cells[i].c,cells[i].g,cells[i].w]=q})}
-const keep=()=>{try{localStorage.setItem('kailasapuram-sim',JSON.stringify({v:1,dress:G.dress,snd,money:G.money,sel:G.sel,can:G.can,day:G.day,goal:G.goal,sold:G.sold,bag:G.bag,seed:G.seed,cells:cells.map(c=>[c.s,c.c,+c.g.toFixed(2),+c.w.toFixed(2)])}))}catch(e){}};
+const keep=()=>{try{localStorage.setItem('kailasapuram-sim',JSON.stringify({v:1,mi:store.mi,top:store.top,lost:store.lost,dress:G.dress,snd,money:G.money,sel:G.sel,can:G.can,day:G.day,goal:G.goal,sold:G.sold,bag:G.bag,seed:G.seed,cells:cells.map(c=>[c.s,c.c,+c.g.toFixed(2),+c.w.toFixed(2)])}))}catch(e){}};
 const newDay=()=>{G.day++;for(const d of G.drift)for(const k in GOODS)d[k]=rnd(.82,1.22)};newDay();G.day=store.day||1;
 const price=(m,k)=>Math.max(1,Math.round(GOODS[k][1]*MK[m].m[k]*(G.drift[m][k]||1))),buyP=(m,k)=>Math.ceil(price(m,k)*1.12)+1;
 const P={p:V(-14,0,51),v:V(),yaw:-1.2,face:-1.2,pitch:-.05,phase:0,run:0,ground:true,t:0,aimT:0,reload:0,kick:0,cd:0,fp:false,act:null,at:0,step:0,jet:false};
